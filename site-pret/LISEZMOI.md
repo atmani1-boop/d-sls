@@ -5,8 +5,8 @@ Faits à partir des fichiers EN LIGNE du 01/12/2026.
 | Fichier | Base en ligne | Changement |
 |---|---|---|
 | `assets/app.js` | `?v=202612010100` | Bloc 3 seulement : barre « Catalogue PDF · Photométrie LDT/IES · Devis » blanche, sans icônes, « Devis » en onglet orange |
-| `assets/dial2050.js` | `?v=11` | Cadran de l'accueil : centre au style catalogue (cases à icône, sans étoiles ni texte sur les arcs), réglage auto pour rester dans le disque |
-| `assets/dial2050.css` | `?v=10p` | Styles ajoutés en fin de fichier : disque blanc, bouton « Voir la fiche » plat à contour fin (modèle 1) |
+| `assets/dial2050.js` | `?v=11` | Cadran de l'accueil, modèle **B** : grande photo du luminaire dans le disque blanc, nom + chiffres sur une ligne dessous, sans étoiles ni texte sur les arcs, réglage auto pour rester dans le disque |
+| `assets/dial2050.css` | `?v=10p` | Styles ajoutés en fin de fichier : disque blanc, bouton « Voir la fiche » plat à contour fin (modèle 1), cadre foncé arrondi autour du tableau de bord (comme les pages catalogue), mise en page B |
 
 Mise en ligne (méthode du relais `api/deploy.php`) :
 1. Revérifier que les fichiers en ligne n'ont pas changé depuis.
