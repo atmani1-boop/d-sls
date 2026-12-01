@@ -13,3 +13,11 @@ Mise en ligne (méthode du relais `api/deploy.php`) :
 2. Envoyer les 3 fichiers `assets`.
 3. Changer le `?v=` : `app.js` sur toutes les pages qui l'appellent ; `dial2050.js` et `dial2050.css` sur les pages d'accueil des 5 langues.
 4. Relire en ligne et refaire les essais (iPhone + PC, jour/nuit, 5 langues).
+
+## Gestion : impression du devis / facture (non publié)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/app.js` | `?v=15.9.157` | Modèle d'en-tête « page complète » : seuls le bandeau du haut et le pied de page sont gardés, la zone du document est blanchie avant d'écrire (impression navigateur + PDF direct). Impression : `@page{size:A4;margin:0}` (plus de date / about:blank / 1/2, une seule page), prix sur une ligne. |
+
+Puis `app.js?v=15.9.157` → `?v=15.9.158` dans `gestion/index.html`, et une phrase dans `gestion/manuel.html`.
