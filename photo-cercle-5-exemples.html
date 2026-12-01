@@ -1,0 +1,161 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo dans le cercle</title>
+<style>
+:root{--o:#F68A00;--o2:#C46A00;--ink:#1E252C;--mut:#6B7480;--line:#E3E7EC;--bg:#EEF1F4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #D5DAE0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:16px;margin:0 12px 0 0}
+header a{font:700 13px system-ui;color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid #C9CED6;border-radius:6px;background:#fff;box-shadow:0 2px 0 #DDE1E6}
+section{max-width:900px;margin:18px auto;padding:0 16px}
+.lab{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.lab b{background:var(--o);color:#fff;border-radius:6px;padding:4px 10px;font-size:14px}.lab span{font-weight:700}.lab small{color:var(--mut)}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#031821 center/cover no-repeat;padding:clamp(14px,3vw,30px) 0;touch-action:pan-y}
+.dial{position:relative;width:min(640px,94vw);aspect-ratio:1;margin:0 auto}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.th{position:absolute;width:8.6%;aspect-ratio:1;margin:-4.3% 0 0 -4.3%;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .3s,border-color .3s}
+.th img{max-width:78%;max-height:78%;object-fit:contain}.th.on{border-color:var(--o);transform:scale(1.28);box-shadow:0 0 0 3px rgba(246,138,0,.45)}
+.core{position:absolute;left:22%;top:22%;width:56%;height:56%;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5% 9%;transition:opacity .3s}
+.core.out{opacity:0}
+.pic{height:30%;display:flex;align-items:center;justify-content:center;margin-bottom:3%}.pic img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.k{font:600 clamp(8px,1.4vw,11px)/1.2 system-ui;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.core h2{margin:2px 0 0;font:800 clamp(16px,3.6vw,30px)/1 system-ui;color:var(--ink)}
+.core h2.lg{font-size:clamp(12px,2.4vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.core h2:after{content:"";display:block;width:30px;height:3px;background:var(--o);border-radius:2px;margin:6px auto 0}
+.f{list-style:none;padding:0;margin:4% 0 0;width:100%}
+.f b{display:flex;align-items:center;justify-content:center;flex:none;width:clamp(20px,3.4vw,30px);height:clamp(20px,3.4vw,30px);border:1px solid #C9CED6;border-radius:7px;background:#fff;box-shadow:0 2px 0 #DDE1E6;font-size:clamp(11px,1.8vw,16px)}
+.f strong{display:block;font:800 clamp(9px,1.5vw,13px)/1.15 system-ui;white-space:nowrap}.f small{display:block;font:500 clamp(7px,1.1vw,10px)/1.2 system-ui;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{margin-top:4%;display:inline-block;background:var(--o);color:#fff;text-decoration:none;border-radius:6px;box-shadow:0 3px 0 var(--o2);font:700 clamp(9px,1.4vw,12px)/1 system-ui;padding:.65em 1.4em;white-space:nowrap}
+/* A : bandeau 3 colonnes */
+.vA .core{background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid #D5DAE0}
+.vA .f{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.vA .f li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px}.vA .f li+li{border-left:1px solid var(--line)}
+/* B : liste comme « Vue d'ensemble » */
+.vB .core{background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:4% 12%}
+.vB .pic{height:24%}
+.vB .core h2:after{margin-left:auto;margin-right:auto}
+.vB .f li{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 0;border-top:1px solid var(--line)}.vB .f li:last-child{border-bottom:1px solid var(--line)}.vB .f span{min-width:0}
+/* C : pied d'onglets du catalogue */
+.vC .core{background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);justify-content:flex-start;padding-top:9%}
+.vC .f{display:flex;gap:4px;justify-content:center}.vC .f li{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;flex:1}
+.vC .go{display:none}
+.tabs{display:flex;margin-top:5%;border-top:1px solid var(--line);padding-top:5px;gap:2px;max-width:100%}
+.tabs a{font:700 clamp(7px,1.15vw,10.5px)/1 system-ui;color:var(--ink);text-decoration:none;padding:.6em .7em;border-radius:5px;white-space:nowrap}.tabs a.on{background:var(--o);color:#fff}
+/* D : nuit ardoise, carte grise 3D */
+.vD .core{background:linear-gradient(180deg,#3A4552,#2B3440);border:2px solid #556170;box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.vD .k{color:#AFC0CF}.vD .core h2{color:#fff}
+.vD .f{display:flex;gap:5px}.vD .f li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(180deg,#4A5562,#3B4552);border-radius:8px;padding:6px 2px;box-shadow:0 3px 0 #1F262E}
+.vD .f b{background:#2B3440;border-color:#5E6B7A;box-shadow:none}.vD .f strong{color:#fff}.vD .f small{color:#AFC0CF}
+/* E : page de catalogue carrée */
+.vE .core{left:24%;top:24%;width:52%;height:52%;border-radius:10px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.5);justify-content:flex-start;padding:4% 6%;text-align:left;align-items:stretch}
+.vE .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
+.vE .hd i{font:900 italic clamp(9px,1.6vw,14px)/1 system-ui;color:var(--o)}.vE .hd em{font:600 clamp(6px,.95vw,8.5px)/1.1 system-ui;color:var(--mut);font-style:normal;text-align:right}
+.vE .row{display:flex;gap:6%;flex:1;min-height:0}.vE .pic{width:38%;height:auto;margin:0}.vE .col{flex:1;min-width:0;display:flex;flex-direction:column}
+.vE .core h2{font-size:clamp(13px,2.6vw,22px)}.vE .core h2:after{margin:4px 0 0}
+.vE .f{margin-top:5%}.vE .f li{display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px solid var(--line)}
+.vE .go{align-self:flex-start;margin-top:auto}
+.arc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:600px){.vA .f small,.vC .f small,.vD .f small{display:none}.vB .core{padding:3% 10%}.vB .f li{padding:2px 0}.vB .f small{display:none}.vB .pic{height:20%}}
+
+/* plat : plus de relief */
+.core .f strong{white-space:normal;text-align:center;overflow-wrap:anywhere}
+.core>*{flex-shrink:0}.vA .f li{padding-left:4px;padding-right:4px}
+@media(max-width:600px){.core .f strong{font-size:9.5px;letter-spacing:-.01em}.go{font-size:11px!important}.b1 .go,.b2 .go,.b3 .go,.b4 .go{padding:.6em 1.2em}.b5 .go{padding:.25em .25em .25em 1em}}
+.f b{box-shadow:none!important}
+.go{box-shadow:none!important;transition:background .2s,color .2s}
+.b1 .go{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:.75em 1.6em}
+.b1 .go:hover{background:var(--ink);color:#fff}
+.b2 .go{background:transparent;color:var(--o);border:1.5px solid var(--o);border-radius:10px;padding:.75em 1.6em}
+.b2 .go:hover{background:var(--o);color:#fff}
+.b3 .go{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:.7em 1.5em}
+.b3 .go:hover{border-color:var(--o);color:var(--o)}
+.b4 .go{background:transparent;color:var(--ink);border:1px solid #C9CED6;border-radius:10px;padding:.75em 1.6em;text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:2px;text-underline-offset:4px}
+.b4 .go:hover{border-color:var(--o)}
+.b5 .go{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:.35em .35em .35em 1.3em;display:inline-flex;align-items:center;gap:.7em}
+.b5 .go:after{content:"↑";transform:rotate(90deg);display:flex;align-items:center;justify-content:center;width:2em;height:2em;border-radius:50%;background:var(--o);color:#fff;font-weight:800}
+.b6 .go{background:transparent;color:var(--ink);border:0;border-radius:0;padding:.5em .2em;border-bottom:3px solid var(--o)}
+
+.frame{border-radius:30px;overflow:hidden;background:#fff}
+.frame .stage{border-radius:0}
+.f1{border:12px solid #2A2E35;box-shadow:0 0 0 1px #4A505A,inset 0 0 0 1px rgba(255,255,255,.35),0 10px 28px rgba(0,0,0,.28)}
+.f2{border:5px solid #2A2E35;border-radius:24px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.f3{border:14px solid #fff;border-radius:22px;box-shadow:0 0 0 1px #D5DAE0,0 10px 26px rgba(0,0,0,.15)}.f3 .stage{border-radius:10px}
+.f4,.f5{border:12px solid #2A2E35;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.fhd{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #E3E7EC}
+.fhd i{font:900 italic 22px/1 system-ui;color:#F68A00}.fhd em{font:600 11px/1.35 system-ui;color:#6B7480;font-style:normal;text-align:right}.fhd em b{color:#1E252C}
+.fft{display:flex;justify-content:space-around;gap:4px;padding:10px 10px;border-top:1px solid #E3E7EC;overflow:hidden}
+.fft a{font:700 12px/1 system-ui;color:#1E252C;padding:9px 12px;border-radius:6px;white-space:nowrap}.fft a.on{background:#F68A00;color:#fff}
+@media(max-width:600px){.frame{border-radius:22px}.f1,.f4,.f5{border-width:8px}.f3{border-width:9px}.fft a{font-size:10px;padding:7px 6px}.fft a:nth-child(3){display:none}.fhd{padding:9px 12px}.fhd i{font-size:18px}.fhd em{font-size:9.5px}}
+
+.card{display:none}
+.ln{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;font:800 clamp(9px,1.5vw,13px)/1.3 system-ui;color:#1E252C;margin-top:5px}.ln i{color:#F68A00;font-style:normal}
+/* A */
+.pA .pic{height:44%;margin-bottom:2%}.pA .pic img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.pA .core{padding-top:3%}
+/* B */
+.pB .core{padding:0;justify-content:flex-end}
+.pB .pic{position:absolute;inset:4% 10% 30% 10%;height:auto;margin:0}
+.pB .veil{position:relative;width:100%;padding:18% 12% 9%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%)}
+/* C */
+.pC .core{padding:6% 8%}
+.pC .row{display:flex;align-items:center;gap:4%;width:100%;height:100%}
+.pC .pic{width:44%;height:80%;margin:0}.pC .col{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column}
+.pC .core h2:after{margin:5px 0 0}.pC .f{margin-top:6%}.pC .f li{display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px solid var(--line);flex-direction:row}
+.pC .f li+li{border-left:0}.pC .f span{align-items:flex-start;text-align:left}.pC .vA .f,.pC .f{display:block;border:0}.pC .f small{display:none}.pC .go{align-self:flex-start}
+/* D */
+.pD .pic{height:56%;margin-bottom:2%}.pD .core{padding-top:2%}
+/* E */
+.pE .core{justify-content:flex-start;padding:5% 8% 0}.pE .pic{height:68%}
+.pE .card{display:block;position:absolute;left:27%;right:27%;top:61%;background:#fff;border:1px solid #D5DAE0;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35);padding:2.4% 3% 2.6%;text-align:center;z-index:3}
+.pE .card .go{margin-top:6px}
+@media(max-width:600px){.pE .card{left:20%;right:20%;top:60%}.pA .pic{height:40%}}
+
+.pA .pic{height:50%}.pA .f small{display:none}
+.pB .pic{inset:3% 12% 36% 12%}.pB .veil{padding:12% 12% 9%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%)}
+.pC .core h2{font-size:clamp(12px,2.4vw,22px);white-space:nowrap}.pC .pic{width:40%}
+.pC .f strong{font-size:clamp(9px,1.4vw,12px)}.pC .f b{width:clamp(18px,2.8vw,26px);height:clamp(18px,2.8vw,26px)}
+.pC .b1 .go,.b1.pC .go{padding:.55em 1.1em;font-size:clamp(9px,1.3vw,12px)}
+.pE .card .k{font:600 clamp(8px,1.2vw,11px)/1.2 system-ui;color:#6B7480}
+.pE .card h2{margin:2px 0 0;font:800 clamp(14px,2.6vw,24px)/1 system-ui;color:#1E252C}
+.pE .card h2:after{content:"";display:block;width:26px;height:3px;background:#F68A00;border-radius:2px;margin:5px auto 0}
+.pE .card .go{padding:.55em 1.2em;font-size:clamp(9px,1.3vw,12px)}
+.pC .core{padding:9% 13% 9% 8%}.pC .core h2{font-size:clamp(12px,2.2vw,20px)}
+</style></head><body>
+<header><h1>Grande photo dans le cercle · 5 exemples</h1><a href="#pA">A</a><a href="#pB">B</a><a href="#pC">C</a><a href="#pD">D</a><a href="#pE">E</a></header>
+<section id="pA"><div class="lab"><b>A</b><span>Grande photo en haut</span><small>photo sur la moitié du disque, puis nom, chiffres, bouton</small></div><div class="frame f1"><div class="stage"><div class="dial vA b1 pA"></div></div></div></section>
+<section id="pB"><div class="lab"><b>B</b><span>Photo plein disque</span><small>la photo remplit le disque, infos sur un voile blanc en bas</small></div><div class="frame f1"><div class="stage"><div class="dial vA b1 pB"></div></div></div></section>
+<section id="pC"><div class="lab"><b>C</b><span>Photo à gauche</span><small>photo à gauche, nom et chiffres à droite, comme la page LOTUS</small></div><div class="frame f1"><div class="stage"><div class="dial vA b1 pC"></div></div></div></section>
+<section id="pD"><div class="lab"><b>D</b><span>Photo + chiffres sur les arcs</span><small>photo très grande, les 3 chiffres écrits sur les arcs autour</small></div><div class="frame f1"><div class="stage"><div class="dial vA b1 pD"></div></div></div></section>
+<section id="pE"><div class="lab"><b>E</b><span>Photo + carte en dessous</span><small>photo très grande dans le disque, petite carte blanche qui déborde en bas</small></div><div class="frame f1"><div class="stage"><div class="dial vA b1 pE"></div></div></div></section>
+<script>
+var DATA={"p": [{"n": "LOTUS", "s": "D-SLS-14 · Éclairage routier", "c": "D-SLS-14", "u": "d-sls-14-lotus", "i": "https://www.d-sls.it/assets/img/hols/d-sls-14-lotus.webp?v=2", "k": [["flux maximal", "46 750 lm"], ["efficacité appareil", "187 lm/W"], ["puissances", "20 – 250 W"]]}, {"n": "D-SLS-4", "s": "Luminaire de place", "c": "D-SLS-4", "u": "d-sls-4", "i": "https://www.d-sls.it/assets/img/hols/d-sls-4.webp?v=2", "k": [["flux maximal", "22 440 lm"], ["efficacité appareil", "187 lm/W"], ["fixation", "Ø 60 mm"]]}, {"n": "D-SLS-03", "s": "Colonne lumineuse cigare", "c": "D-SLS-03", "u": "d-sls-03-colonne-cigare", "i": "https://www.d-sls.it/assets/img/hols/d-sls-03-colonne-cigare.webp?v=2", "k": [["flux maximal", "16 500 lm"], ["puissances", "20 – 150 W"], ["étanchéité · chocs", "IP66 · IK10"]]}, {"n": "Pointe lumineuse Ø60/75", "s": "Urbain & places", "c": "Ø60/75", "u": "pointe-lumineuse", "i": "https://www.d-sls.it/assets/img/hols/pointe-lumineuse.webp?v=2", "k": [["source LED", "RGBW + ambre"], ["puissances", "1 – 10 W"], ["fixation", "Ø 60 / 75 mm"]]}, {"n": "D-SLS-23", "s": "Lanterne couronne à vasque", "c": "D-SLS-23", "u": "d-sls-23-couronne-vasque", "i": "https://www.d-sls.it/assets/img/hols/d-sls-23-couronne-vasque.webp?v=2", "k": [["flux maximal", "28 050 lm"], ["efficacité appareil", "187 lm/W"], ["puissances", "20 – 150 W"]]}, {"n": "D-SLS-31", "s": "Lanterne Empire", "c": "D-SLS-31", "u": "d-sls-31-empire", "i": "https://www.d-sls.it/assets/img/hols/d-sls-31-empire.webp?v=2", "k": [["flux maximal", "28 050 lm"], ["efficacité appareil", "187 lm/W"], ["fabrication", "à l'unité"]]}, {"n": "D-SLS-22", "s": "Lanterne Couronne murale", "c": "D-SLS-22", "u": "d-sls-22-couronne-murale", "i": "https://www.d-sls.it/assets/img/hols/d-sls-22-couronne-murale.webp?v=2", "k": [["flux maximal", "28 050 lm"], ["efficacité appareil", "187 lm/W"], ["fabrication", "à l'unité"]]}, {"n": "D-SLS-18", "s": "Lanterne décorative", "c": "D-SLS-18", "u": "d-sls-18-lanterne", "i": "https://www.d-sls.it/assets/img/hols/d-sls-18-lanterne.webp?v=2", "k": [["flux maximal", "28 050 lm"], ["efficacité appareil", "187 lm/W"], ["puissances", "20 – 150 W"]]}, {"n": "D-SLS-33", "s": "Cloche Ø750", "c": "D-SLS-33", "u": "d-sls-33-cloche", "i": "https://www.d-sls.it/assets/img/hols/d-sls-33-cloche.webp?v=2", "k": [["flux maximal", "28 050 lm"], ["efficacité appareil", "187 lm/W"], ["puissances", "20 – 150 W"]]}, {"n": "D-SLS-34", "s": "Médina", "c": "D-SLS-34", "u": "d-sls-34-medina", "i": "https://www.d-sls.it/assets/img/hols/d-sls-34-medina.webp?v=2", "k": [["flux maximal", "28 050 lm"], ["efficacité appareil", "187 lm/W"], ["puissances", "20 – 150 W"]]}, {"n": "D-SLS-28 S", "s": "Lampadaire solaire", "c": "D-SLS-28 S", "u": "d-sls-28-s-lampadaire-solaire", "i": "https://www.d-sls.it/assets/img/hols/d-sls-28-s-lampadaire-solaire.webp?v=2", "k": [["puissances", "20 – 150 W"], ["efficacité appareil", "187 lm/W"], ["captage solaire", "360°"]]}, {"n": "Jupe royale", "s": "Embase décorative · noir & or", "c": "JUPROYEC", "u": "d-sls-28-s-lampadaire-solaire", "i": "https://www.d-sls.it/assets/img/hols/jupe-royale.webp?v=2", "k": [["modèle déposé", "n° 30164"], ["finition", "noir & or"], ["usage", "embase de candélabre"]]}, {"n": "Fût conique", "s": "Mât de candélabre", "c": "FÛT", "u": "d-sls-28-s-lampadaire-solaire", "i": "https://www.d-sls.it/assets/img/hols/fut-conique.webp?v=2", "k": [["usage", "candélabre"], ["fixation", "Ø 60 / 76 mm"], ["finition", "à la commande"]]}, {"n": "Embase royale", "s": "Embase de candélabre · armoiries du Royaume · noir & or", "c": "EMBASE", "u": "d-sls-28-s-lampadaire-solaire", "i": "https://www.d-sls.it/assets/img/hols/embase-royale-maroc.webp?v=2", "k": [["décor", "armoiries du Royaume"], ["motif", "zellige ajouré"], ["finition", "noir & or"]]}, {"n": "Borne globe", "s": "Borne lumineuse · globe opale", "c": "BORNE", "u": "produits", "i": "https://www.d-sls.it/assets/img/hols/borne-globe.webp?v=2", "k": [["usage", "allées & jardins"], ["diffuseur", "globe opale"], ["finition", "gris anthracite"]]}, {"n": "Éclairage solaire D-SLS", "s": "Solaire & énergie", "c": "SOLAR", "u": "eclairage-solaire", "i": "https://www.d-sls.it/assets/img/hols/eclairage-solaire.webp?v=2", "k": [["entrée photovoltaïque", "18 – 58 V"], ["stockage", "16S"], ["sortie LED", "20 – 150 W"]]}, {"n": "MPPT-ATMANI-AI", "s": "Contrôleur solaire", "c": "MPPT", "u": "mppt-atmani-ai", "i": "https://www.d-sls.it/assets/img/hols/mppt-atmani-ai.webp?v=2", "k": [["entrée photovoltaïque", "18 – 58 V"], ["stockage", "16S"], ["sortie LED", "400 W"]]}, {"n": "D-SLS-25M", "s": "Projecteur modulaire", "c": "D-SLS-25M", "u": "d-sls-25m-projecteur", "i": "https://www.d-sls.it/assets/img/hols/d-sls-25m-projecteur.webp?v=2", "k": [["flux maximal", "374 000 lm"], ["efficacité appareil", "187 lm/W"], ["puissances", "200 – 2 000 W"]]}, {"n": "Kit K4", "s": "D-SLS-K4 · Rénovation LED", "c": "D-SLS-K4", "u": "d-sls-k4-kit-renovation", "i": "https://www.d-sls.it/assets/img/hols/d-sls-k4-kit-renovation.webp?v=2", "k": [["flux maximal", "22 440 lm"], ["efficacité appareil", "187 lm/W"], ["modules LED", "1 – 4 · 20 – 120 W"]]}], "bg": "https://www.d-sls.it/assets/img/city-bg.webp?v=1"};
+function ico(v){return /lm\/W/.test(v)?"⚡":/\blm\b/.test(v)?"💡":/\bW\b/.test(v)?"🔌":/mm\b/.test(v)?"🔩":/IP\d/.test(v)?"🛡️":/RGB|LED/.test(v)?"🌈":"🛠️"}
+function arc(r,a0,a1){return"M"+(50+r*Math.sin(a0))+" "+(50-r*Math.cos(a0))+" A"+r+" "+r+" 0 "+((a1-a0)>Math.PI?1:0)+" 1 "+(50+r*Math.sin(a1))+" "+(50-r*Math.cos(a1))}
+var SEG=[[-150,-50],[-40,40],[50,150]].map(function(a){return[a[0]*Math.PI/180,a[1]*Math.PI/180]}),PCT=[.92,.78,.64];
+document.querySelectorAll(".stage").forEach(function(s){s.style.backgroundImage="url('"+DATA.bg+"')"});
+document.querySelectorAll(".dial").forEach(function(D,di){
+ var P=DATA.p,N=P.length,k=0,rot=0,rotT=0,tm=performance.now(),hov=false,v=D.className.match(/v([A-E])/)[1],bn=(D.className.match(/b(\d)/)||[0,0])[1],pv=(D.className.match(/p([A-E])/)||[0,'A'])[1];
+ var svg='<svg viewBox="0 0 100 100">'+SEG.map(function(g,j){var L=(g[1]-g[0])*32;return'<path d="'+arc(32,g[0],g[1])+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><path class="arc" d="'+arc(32,g[0],g[1])+'" fill="none" stroke="#F68A00" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="'+L+'" stroke-dashoffset="'+L+'" data-to="'+L*(1-PCT[j])+'"/>'}).join("")+(v===v?SEG.map(function(g,j){return'<path id="ap'+di+j+'" d="'+arc(36.4,g[0],g[1])+'" fill="none"/>'}).join(""):"")+'<g class="tx"></g></svg>';
+ D.innerHTML=svg+P.map(function(p,j){return'<button class="th" data-j="'+j+'" aria-label="'+p.n+'"><img src="'+p.i+'" alt="" loading="lazy"></button>'}).join("")+'<div class="core"></div><div class="card"></div>';
+ var TH=[].slice.call(D.querySelectorAll(".th")),C=D.querySelector(".core");
+ function place(){TH.forEach(function(b,j){var a=j/N*2*Math.PI+rot;b.style.left=(50+Math.sin(a)*45.5)+"%";b.style.top=(50-Math.cos(a)*45.5)+"%"})}
+ function ease(){var d=rotT-rot;rot=Math.abs(d)<.002?rotT:rot+d*.16;place();if(rot!==rotT)requestAnimationFrame(ease)}
+ function feats(p){return'<ul class="f">'+p.k.map(function(q){return'<li><b>'+ico(q[1])+'</b><span><strong>'+q[1]+'</strong><small>'+q[0]+'</small></span></li>'}).join("")+'</ul>'}
+ function line(p){return'<div class="ln">'+p.k.map(function(q){return'<span>'+q[1]+'</span>'}).join('<i>·</i>')+'</div>'}
+ function body(p){var gol='<a class="go" href="https://www.d-sls.it/fr/'+p.u+'" target="_blank" rel="noopener">Voir la fiche</a>',pic0='<div class="pic"><img src="'+p.i+'" alt=""></div>';
+  if(pv==="B")return pic0+'<div class="veil"><div class="k">'+p.s+'</div><h2>'+p.n+'</h2>'+line(p)+gol+'</div>';
+  if(pv==="C")return'<div class="row">'+pic0+'<div class="col"><div class="k">'+p.s+'</div><h2>'+p.n+'</h2>'+feats(p)+gol+'</div></div>';
+  if(pv==="D")return pic0+'<div class="k">'+p.s+'</div><h2>'+p.n+'</h2>'+gol;
+  if(pv==="E")return pic0;
+  return pic0+'<div class="k">'+p.s+'</div><h2>'+p.n+'</h2>'+feats(p)+gol;}
+ function bodyOld(p){var pic='<div class="pic"><img src="'+p.i+'" alt=""></div>',go='<a class="go" href="https://www.d-sls.it/fr/'+p.u+'" target="_blank" rel="noopener">Voir la fiche'+(bn==="3"?" ›":"")+'</a>';
+  if(v==="E")return'<div class="hd"><i>D-SLS</i><em>Catalogue 2026<br>Réf : '+p.c+'</em></div><div class="row">'+pic+'<div class="col"><div class="k">'+p.s+'</div><h2>'+p.n+'</h2>'+feats(p)+go+'</div></div>';
+  var t='';if(v==="C")t='<div class="tabs"><a class="on" href="https://www.d-sls.it/fr/'+p.u+'" target="_blank" rel="noopener">Produit</a><a href="#">Technique</a><a href="#">Photométrie</a><a href="#">Devis</a></div>';
+  return pic+'<div class="k">'+p.s+'</div><h2>'+p.n+'</h2>'+feats(p)+go+t}
+ function show(j,now){k=(j+N)%N;tm=performance.now();C.classList.add("out");D.querySelectorAll(".arc").forEach(function(a){a.style.strokeDashoffset=a.getAttribute("stroke-dasharray")});
+  setTimeout(function(){C.innerHTML=body(P[k]);if(pv==="D"){var tx=D.querySelector("svg .tx");tx.innerHTML=P[k].k.map(function(q,j){return'<text font-size="2.6" fill="#fff" font-weight="700" font-family="system-ui"><textPath href="#ap'+di+j+'" startOffset="50%" text-anchor="middle">'+q[1]+'  ·  '+q[0]+'</textPath></text>'}).join("")}
+   if(pv==="E"){var cd=D.querySelector(".card");cd.innerHTML='<div class="k">'+P[k].s+'</div><h2>'+P[k].n+'</h2>'+line(P[k])+'<a class="go" href="https://www.d-sls.it/fr/'+P[k].u+'" target="_blank" rel="noopener">Voir la fiche</a>'}var kids=[].slice.call(C.children);kids.forEach(function(e){e.style.zoom=1});for(var z=1;z>.6&&C.scrollHeight>C.clientHeight+1;z-=.04){kids.forEach(function(e){e.style.zoom=z})}C.classList.remove("out");TH.forEach(function(b,q){b.classList.toggle("on",q===k)});
+   var t=-k/N*2*Math.PI;while(t-rot>Math.PI)t-=2*Math.PI;while(t-rot<-Math.PI)t+=2*Math.PI;rotT=t;requestAnimationFrame(ease);
+   requestAnimationFrame(function(){requestAnimationFrame(function(){D.querySelectorAll(".arc").forEach(function(a){a.style.strokeDashoffset=a.dataset.to})})})},now?0:280)}
+ TH.forEach(function(b){b.onclick=function(){show(+b.dataset.j)}});
+ D.onmouseenter=function(){hov=true};D.onmouseleave=function(){hov=false;tm=performance.now()};
+ place();show(di%N,1);
+ setInterval(function(){if(!hov&&!document.hidden&&performance.now()-tm>4200)show(k+1)},500);
+});
+</script></body></html>
