@@ -33,3 +33,12 @@ Puis `app.js?v=202612011910` → nouvelle version sur toutes les pages qui l'app
 ## Gestion : nouvelle fenêtre d'envoi (exemple 1 choisi) — même fichier `gestion/app.js`
 
 `openSendDialog` : aperçu du document en haut (rendu par `generateDocFromView` dans un cadre), « Avec cachet / Sans cachet », 5 icônes (Email, WhatsApp, Signature/Portail, WeChat, Imprimer), un seul bouton orange. Les anciens boutons restent cachés et sont déclenchés par le bouton orange (mêmes fonctions d'envoi). `window._sendMode` est maintenant bien renseigné.
+
+## Vitesse de la Gestion (dossier `site-pret/vitesse/`)
+
+| Fichier | Changement |
+|---|---|
+| `fr|it|en|es|ar/gestion-dslsg.html` (page en ligne `/xx/gestion-dslsg`) | L'iframe intégrée ne charge plus `/gestion/` d'office (`src="about:blank" data-src="/gestion/"`) : le script du site l'ouvrait de toute façon dans son propre cadre → double chargement supprimé. Secours : si le script du site ne démarre pas, l'iframe se charge seule après 4 s. Seule cette ligne change dans chaque page. |
+| `gestion/guard.js` (base `?v=2`) | Un fichier externe (CDN) qui ne répond pas ne relance plus toute la Gestion. Puis `guard.js?v=2` → `?v=3` dans `gestion/index.html`. |
+
+Mesure (iPhone simulé) : Gestion chargée 3 fois → 1 fois, prête 6,4 s → 4,8 s, 1 972 Ko → 1 315 Ko.
