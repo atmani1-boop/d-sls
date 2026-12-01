@@ -29,3 +29,7 @@ Puis `app.js?v=15.9.157` → `?v=15.9.158` dans `gestion/index.html`, et une phr
 | `assets/app.js` (dossier `site-pret/zoom/`) | `?v=202612011910` | `window.__dsPinch2` ne s'installe plus pour le catalogue intégré à la page (`#flip`) : seul le zoom de toute la page (en-tête compris) agit. Avant, les pages du catalogue étaient zoomées deux fois et glissaient sous l'en-tête. Le lecteur PDF plein écran (`#dsPdfView`) ne change pas. |
 
 Puis `app.js?v=202612011910` → nouvelle version sur toutes les pages qui l'appellent.
+
+## Gestion : nouvelle fenêtre d'envoi (exemple 1 choisi) — même fichier `gestion/app.js`
+
+`openSendDialog` : aperçu du document en haut (rendu par `generateDocFromView` dans un cadre), « Avec cachet / Sans cachet », 5 icônes (Email, WhatsApp, Signature/Portail, WeChat, Imprimer), un seul bouton orange. Les anciens boutons restent cachés et sont déclenchés par le bouton orange (mêmes fonctions d'envoi). `window._sendMode` est maintenant bien renseigné.

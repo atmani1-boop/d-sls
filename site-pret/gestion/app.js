@@ -4292,85 +4292,70 @@ function openSendDialog(docType, docId, docRef, client) {
     return '<span style="font-size:12px;color:#EF4444">Non téléversé</span>';
   }
 
-  showModal('📤 Envoyer '+docRef, `
-    <div style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Client: <strong style="color:var(--text-primary)">${client}</strong> · Choisissez la version d'en-tête à utiliser</div>
+  var _isDev = docType === 'devis';
+  var _ico = {
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="#22A366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.1 1.6.8"/></svg>',
+    sign:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-4 6-4s1 3 3 3 3-3 5-3"/><path d="m15 3 6 6-9 9H6v-6z"/></svg>',
+    wc:'<svg viewBox="0 0 24 24" fill="none" stroke="#1AAD19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.5" cy="10" rx="6.5" ry="5.2"/><path d="M14.5 18.5a5.5 4.4 0 1 0-3.6-7.7"/></svg>',
+    print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+    send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>'};
+  var _modes = [['email','mail','Email','Envoyer par email'],['whatsapp','wa','WhatsApp','Envoyer sur WhatsApp'],['sign','sign',_isDev?'Signature':'Portail',_isDev?'Demander la signature':'Ouvrir le portail client'],['wechat','wc','WeChat','Envoyer sur WeChat'],['print','print','Imprimer','Imprimer / PDF']];
+  if(!document.getElementById('dsSendV2css')) { var _st = document.createElement('style'); _st.id = 'dsSendV2css';
+    _st.textContent = '.sv2{display:flex;flex-direction:column;gap:12px}.sv2-pv{background:#F1F3F6;border-radius:12px;height:min(52vh,560px);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}'
+      + '.sv2-pv .lbl{position:absolute;top:8px;left:10px;font:700 10.5px/1 system-ui;letter-spacing:.06em;color:#6B7480;background:rgba(255,255,255,.9);padding:4px 7px;border-radius:6px;z-index:2}'
+      + '.sv2-pv .hold{position:relative;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.14)}.sv2-pv iframe{position:absolute;left:0;top:0;width:794px;height:1123px;border:0;transform-origin:top left;pointer-events:none;background:#fff}'
+      + '.sv2-seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F3F6;border-radius:10px;padding:3px;gap:3px}.sv2-seg button{border:0;background:none;border-radius:8px;padding:10px;font:700 14px/1.15 system-ui;color:#6B7480;cursor:pointer}.sv2-seg button small{display:block;font:500 11.5px/1.3 system-ui;margin-top:2px}.sv2-seg button.on{background:#fff;color:#1E252C;box-shadow:0 1px 3px rgba(0,0,0,.12)}'
+      + '.sv2-ic{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sv2-ic button{border:1.5px solid #E3E7EC;background:#fff;border-radius:11px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#1E252C;font:700 12px/1 system-ui;cursor:pointer}.sv2-ic button svg{width:22px;height:22px}.sv2-ic button.on{border-color:#F68A00;background:#FFF8EE}'
+      + '.sv2-go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:12px;background:#F68A00;color:#fff;font:800 16px/1 system-ui;padding:14px;cursor:pointer}.sv2-go svg{width:20px;height:20px}'
+      + '.sv2-ft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6B7480}.sv2-ft a{color:#C46A00;font-weight:700}'
+      + 'body.dark-mode .sv2-seg,body.dark-mode .sv2-pv{background:rgba(255,255,255,.06)}body.dark-mode .sv2-seg button.on,body.dark-mode .sv2-ic button{background:rgba(255,255,255,.08);color:#fff}body.dark-mode .sv2-ic button{border-color:rgba(255,255,255,.15)}body.dark-mode .sv2-ic button.on{background:rgba(246,138,0,.18)}'
+      + '@media(max-width:600px){.sv2-pv{height:38vh}.sv2-ic button{font-size:11px}}';
+    document.head.appendChild(_st); }
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
-      <!-- AVEC CACHET -->
-      <div id="sendCachet" class="send-option" data-h-click="hd50e1105a4" style="background:var(--bg-glass);border:2px solid var(--border-subtle);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;position:relative" data-h-mouseover="_setStyle" data-style-prop="borderColor" data-style-val="${color}" data-h-mouseout="h7f7cce999f">
-        <div style="position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;border:2px solid var(--border-subtle);display:flex;align-items:center;justify-content:center" id="sendCachetRadio"></div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-          <div style="width:36px;height:36px;border-radius:8px;background:rgba(232,137,10,0.15);display:flex;align-items:center;justify-content:center;font-size:20px">🔏</div>
-          <div>
-            <div style="font-size:14px;font-weight:700;color:var(--gold)">Avec Cachet</div>
-            <div style="font-size:12px;color:var(--text-muted)">Version officielle</div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px">📕 PDF:</span> ${enteteTag(cachetPdf, 'pdf')}</div>
-          <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px">📗 Excel:</span> ${enteteTag(cachetXls, 'excel')}</div>
-        </div>
-      </div>
-
-      <!-- SANS CACHET -->
-      <div id="sendSimple" class="send-option" data-h-click="h24411b47ec" style="background:var(--bg-glass);border:2px solid var(--border-subtle);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;position:relative" data-h-mouseover="h8aa35927e3" data-h-mouseout="h7f7cce999f">
-        <div style="position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;border:2px solid var(--border-subtle);display:flex;align-items:center;justify-content:center" id="sendSimpleRadio"></div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-          <div style="width:36px;height:36px;border-radius:8px;background:rgba(148,163,184,0.15);display:flex;align-items:center;justify-content:center;font-size:20px">📋</div>
-          <div>
-            <div style="font-size:14px;font-weight:700;color:var(--text-secondary)">Sans Cachet</div>
-            <div style="font-size:12px;color:var(--text-muted)">Brouillon / révision</div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px">📕 PDF:</span> ${enteteTag(simplePdf, 'pdf')}</div>
-          <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px">📗 Excel:</span> ${enteteTag(simpleXls, 'excel')}</div>
-        </div>
-      </div>
-    </div>
-
-    <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Mode d'envoi</div>
-    <div id="sendActions" style="display:flex;gap:8px;flex-wrap:wrap;opacity:0.4;pointer-events:none;transition:opacity .2s">
+  showModal('Envoyer '+docRef, `
+    <div class="sv2">
+      <div style="font-size:13px;color:var(--text-muted)">${_cliLbl()} : <strong style="color:var(--text-primary)">${client}</strong></div>
+      <div class="sv2-pv" id="sv2Pv"><span class="lbl">APERÇU</span><div class="hold" id="sv2Hold"><iframe id="sv2Frame" title="Aperçu"></iframe></div></div>
+      <div class="sv2-seg"><button id="sendCachet" class="on" data-m="cachet">Avec cachet<small>${cachetPdf?'Version officielle':'En-tête non téléversé'}</small></button><button id="sendSimple" data-m="simple">Sans cachet<small>Brouillon / révision</small></button></div>
+      <div class="sv2-ic" id="sv2Ic">${_modes.map(function(m,i){ return '<button data-k="'+m[0]+'" data-l="'+m[3]+'"'+(i===0?' class="on"':'')+'>'+_ico[m[1]]+m[2]+'</button>'; }).join('')}</div>
+      <button class="sv2-go" id="sv2Go">${_ico.send}<span>Envoyer par email</span></button>
+      <div class="sv2-ft"><span>En-têtes : <a href="javascript:void(0)" data-h-click="hc96b33c4d2">${_uiIT()?'Impostazioni':'Paramètres'}</a></span></div>
+      <div id="sendActions" style="display:none">
       <button class="share-btn" data-h-click="_call1" data-fn="generateDocFromView" data-arg="${docType}" data-arg2="${docId}" data-modal="1" data-send-mode="1" style="color:var(--gold);padding:8px 16px">🖨 Imprimer / PDF</button>
       <button class="share-btn" data-h-click="_shareDoc" data-channel="email" data-type="${docType}" data-id="${docRef}" data-docid="${docId}" data-ref="${client}" style="color:#60A5FA;padding:8px 16px">📧 Email</button>
       <button class="share-btn" data-h-click="_shareDoc" data-channel="whatsapp" data-type="${docType}" data-id="${docRef}" data-docid="${docId}" data-ref="${client}" style="color:#25D366;padding:8px 16px">📱 WhatsApp</button>
       <button class="share-btn" data-h-click="_shareDoc" data-channel="wechat" data-type="${docType}" data-id="${docRef}" data-docid="${docId}" data-ref="${client}" style="color:#07C160;padding:8px 16px">💬 WeChat</button>
       <button class="share-btn" data-h-click="_call1" data-fn="ptSendDialog" data-arg="${docType}" data-arg2="${docId}" style="color:#F59E0B;padding:8px 16px">${docType==='devis' ? '✍️ Signature en ligne' : '🌐 Portail client'}</button>
     </div>
-
-    <div style="margin-top:12px;font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:6px">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      Gérez vos fichiers d'en-tête dans <a href="javascript:void(0)" data-h-click="hc96b33c4d2" style="color:var(--gold);text-decoration:underline">${_uiIT()?'Impostazioni':'Paramètres'}</a>
     </div>
-  `, '<button class="btn btn-ghost" data-h-click="h397aa38e6b">'+(_uiIT()?'Chiudi':'Fermer')+'</button>');
+  `, '');
+  function _cliLbl(){ return docType === 'commande' ? 'Fournisseur' : 'Client'; }
+  selectSendMode('cachet');
+  var _k = 'email', ov = document.getElementById('modal-overlay');
+  function _fitPv(){ var pv = document.getElementById('sv2Pv'), h = document.getElementById('sv2Hold'), f = document.getElementById('sv2Frame'); if(!pv||!f) return;
+    var sc = Math.min((pv.clientWidth-16)/794, (pv.clientHeight-16)/1123); f.style.transform = 'scale('+sc+')'; h.style.width = 794*sc+'px'; h.style.height = 1123*sc+'px'; }
+  function _renderPv(){ var f = document.getElementById('sv2Frame'); if(!f) return; var w0 = window.open;
+    window.open = function(){ window.open = w0; var w = f.contentWindow; try { w.document.open(); } catch(e) {} w.close = function(){}; w.print = function(){}; w.focus = function(){}; return w; };
+    Promise.resolve(generateDocFromView(docType, docId, _sendMode)).catch(function(){}).then(function(){ window.open = w0;
+      try { var d = f.contentWindow.document, st = d.createElement('style'); st.textContent = '.actions,.mode-bar{display:none!important}html,body{overflow:hidden!important}'; d.head.appendChild(st); } catch(e) {} _fitPv(); });
+    setTimeout(function(){ window.open = w0; }, 3000); }
+  if(ov) {
+    ov.querySelectorAll('.sv2-seg button').forEach(function(b){ b.addEventListener('click', function(){ selectSendMode(b.dataset.m); _renderPv(); }); });
+    ov.querySelectorAll('#sv2Ic button').forEach(function(b){ b.addEventListener('click', function(){ ov.querySelectorAll('#sv2Ic button').forEach(function(x){ x.classList.toggle('on', x===b); }); _k = b.dataset.k; ov.querySelector('#sv2Go span').textContent = b.dataset.l; }); });
+    ov.querySelector('#sv2Go').addEventListener('click', function(){ var acts = ov.querySelectorAll('#sendActions button'), map = {print:0,email:1,whatsapp:2,wechat:3,sign:4}; var bt = acts[map[_k]]; if(bt) bt.click(); });
+    addEventListener('resize', _fitPv);
+  }
+  _renderPv();
 }
 
 let _sendMode = '';
 function selectSendMode(mode) {
-  _sendMode = mode;
-  const color = DB.params.header_color || '#D4A017';
-  // Reset both
-  document.getElementById('sendCachet').style.borderColor = 'var(--border-subtle)';
-  document.getElementById('sendSimple').style.borderColor = 'var(--border-subtle)';
-  document.getElementById('sendCachet').classList.remove('selected');
-  document.getElementById('sendSimple').classList.remove('selected');
-  document.getElementById('sendCachetRadio').innerHTML = '';
-  document.getElementById('sendSimpleRadio').innerHTML = '';
-
-  // Highlight selected
-  if(mode === 'cachet') {
-    document.getElementById('sendCachet').style.borderColor = color;
-    document.getElementById('sendCachet').classList.add('selected');
-    document.getElementById('sendCachetRadio').innerHTML = '<div style="width:10px;height:10px;border-radius:50%;background:'+color+'"></div>';
-  } else {
-    document.getElementById('sendSimple').style.borderColor = '#9AA3AD';
-    document.getElementById('sendSimple').classList.add('selected');
-    document.getElementById('sendSimpleRadio').innerHTML = '<div style="width:10px;height:10px;border-radius:50%;background:#9AA3AD"></div>';
-  }
-
-  // Enable send actions
-  document.getElementById('sendActions').style.opacity = '1';
-  document.getElementById('sendActions').style.pointerEvents = 'auto';
+  _sendMode = mode; window._sendMode = mode;
+  var c = document.getElementById('sendCachet'), s = document.getElementById('sendSimple');
+  if(c) c.classList.toggle('on', mode === 'cachet');
+  if(s) s.classList.toggle('on', mode !== 'cachet');
+  var a = document.getElementById('sendActions'); if(a && a.style.display !== 'none') { a.style.opacity = '1'; a.style.pointerEvents = 'auto'; }
 }
 
 function downloadHeaderForDoc(mode, docType) {
