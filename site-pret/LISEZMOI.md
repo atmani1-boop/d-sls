@@ -1,0 +1,15 @@
+# Fichiers prêts à publier (non publiés)
+
+Faits à partir des fichiers EN LIGNE du 01/12/2026.
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `assets/app.js` | `?v=202612010100` | Bloc 3 seulement : barre « Catalogue PDF · Photométrie LDT/IES · Devis » blanche, sans icônes, « Devis » en onglet orange |
+| `assets/dial2050.js` | `?v=11` | Cadran de l'accueil : centre au style catalogue (cases à icône, sans étoiles ni texte sur les arcs), réglage auto pour rester dans le disque |
+| `assets/dial2050.css` | `?v=10p` | Styles ajoutés en fin de fichier : disque blanc, bouton « Voir la fiche » plat à contour fin (modèle 1) |
+
+Mise en ligne (méthode du relais `api/deploy.php`) :
+1. Revérifier que les fichiers en ligne n'ont pas changé depuis.
+2. Envoyer les 3 fichiers `assets`.
+3. Changer le `?v=` : `app.js` sur toutes les pages qui l'appellent ; `dial2050.js` et `dial2050.css` sur les pages d'accueil des 5 langues.
+4. Relire en ligne et refaire les essais (iPhone + PC, jour/nuit, 5 langues).
