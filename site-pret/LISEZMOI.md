@@ -21,3 +21,11 @@ Mise en ligne (méthode du relais `api/deploy.php`) :
 | `gestion/app.js` | `?v=15.9.157` | Modèle d'en-tête « page complète » : seuls le bandeau du haut et le pied de page sont gardés, la zone du document est blanchie avant d'écrire (impression navigateur + PDF direct). Impression : `@page{size:A4;margin:0}` (plus de date / about:blank / 1/2, une seule page), prix sur une ligne. |
 
 Puis `app.js?v=15.9.157` → `?v=15.9.158` dans `gestion/index.html`, et une phrase dans `gestion/manuel.html`.
+
+## Zoom à deux doigts du catalogue « Feuilleter » (non publié)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `assets/app.js` (dossier `site-pret/zoom/`) | `?v=202612011910` | `window.__dsPinch2` ne s'installe plus pour le catalogue intégré à la page (`#flip`) : seul le zoom de toute la page (en-tête compris) agit. Avant, les pages du catalogue étaient zoomées deux fois et glissaient sous l'en-tête. Le lecteur PDF plein écran (`#dsPdfView`) ne change pas. |
+
+Puis `app.js?v=202612011910` → nouvelle version sur toutes les pages qui l'appellent.
