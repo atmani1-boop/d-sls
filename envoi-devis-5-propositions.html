@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Envoi du devis · 5 propositions</title>
+<style>
+:root{--o:#F68A00;--o2:#C46A00;--ink:#1E252C;--mut:#6B7480;--line:#E3E7EC;--bg:#EEF1F4;--ok:#22A366}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #D5DAE0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:16px;margin:0 10px 0 0}
+header a{font:700 13px system-ui;color:var(--ink);text-decoration:none;padding:7px 12px;border:1px solid #C9CED6;border-radius:8px;background:#fff}
+section{max-width:980px;margin:22px auto;padding:0 16px}
+.lab{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.lab b{background:var(--o);color:#fff;border-radius:6px;padding:4px 10px;font-size:14px}
+.lab span{font-weight:800;font-size:17px}.lab small{color:var(--mut);font-size:13px}
+.stage{background:rgba(20,24,30,.55);border-radius:16px;padding:28px 14px;display:flex;justify-content:center}
+.m{background:#fff;border-radius:16px;width:100%;max-width:640px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.mh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font:800 19px/1.2 system-ui;flex:1}
+.mh h2 small{display:block;font:500 13px/1.4 system-ui;color:var(--mut);margin-top:2px}
+.x{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--mut);cursor:pointer}
+.mb{padding:18px 22px}
+.mf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#FAFBFC;flex-wrap:wrap}
+.k{font:700 11px/1 system-ui;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font:700 14px/1 system-ui;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--o);border-color:var(--o);color:#fff}
+.btn.ghost{border-color:transparent;background:none;color:var(--mut)}
+.link{color:var(--o2);font-weight:700;text-decoration:none}
+.file{display:flex;align-items:center;gap:8px;font:500 12.5px/1.35 system-ui;color:var(--mut);min-width:0}
+.file i{font-style:normal;font:800 10px/1 system-ui;color:#fff;border-radius:4px;padding:4px 5px;flex:none}
+.file i.pdf{background:#D64545}.file i.xls{background:var(--ok)}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font:500 12.5px/1.4 system-ui;color:var(--mut)}
+svg.ic{width:20px;height:20px;flex:none}
+/* 1 : deux étapes */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F3F6;border-radius:11px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:8px;padding:10px;font:700 14px/1.2 system-ui;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button small{display:block;font:500 11.5px/1.3 system-ui;margin-top:2px}
+.files{display:grid;gap:6px;margin:12px 0 20px;padding:10px 12px;border:1px dashed #D5DAE0;border-radius:10px}
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:13px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row:hover{background:#FFF8EE}
+.row .t{flex:1}.row .t b{display:block;font:700 14.5px/1.2 system-ui}.row .t small{color:var(--mut);font-size:12.5px}
+.row .r{width:18px;height:18px;border-radius:50%;border:2px solid #C9CED6;flex:none}
+.row.on{background:#FFF8EE}.row.on .r{border:5px solid var(--o)}
+.badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line);background:#fff}
+/* 2 : cartes */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;position:relative;min-width:0}
+.card.on{border-color:var(--o);box-shadow:0 0 0 3px rgba(246,138,0,.15)}
+.card .chk{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid #C9CED6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
+.card.on .chk{background:var(--o);border-color:var(--o)}
+.paper{height:92px;border-radius:6px;border:1px solid var(--line);background:linear-gradient(#fff,#fff) padding-box;position:relative;margin-bottom:10px;padding:10px}
+.paper:before{content:"";position:absolute;left:10px;top:10px;width:46px;height:8px;border-radius:2px;background:var(--o)}
+.paper:after{content:"";position:absolute;left:10px;right:10px;top:28px;height:44px;background:repeating-linear-gradient(#EEF1F4 0 4px,transparent 4px 10px)}
+.stamp{position:absolute;right:12px;bottom:8px;width:38px;height:38px;border-radius:50%;border:2px solid #2F6FD6;color:#2F6FD6;font:800 7px/1 system-ui;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);opacity:.85;z-index:1}
+.card h3{margin:0;font:800 15px/1.2 system-ui}.card p{margin:3px 0 8px;font-size:12.5px;color:var(--mut)}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{border:1.5px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;font:700 12.5px/1.2 system-ui;background:#fff}
+.tile svg{display:block;margin:0 auto 6px;width:22px;height:22px}
+.tile:hover,.tile.on{border-color:var(--ink)}
+/* 3 : aperçu + actions */
+.split{display:grid;grid-template-columns:200px 1fr;gap:20px}
+.a4{aspect-ratio:1/1.414;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.10);padding:12px;position:relative;background:#fff}
+.a4 .lg{font:900 italic 14px/1 system-ui;color:var(--o)}
+.a4 .tt{font:800 9px/1.3 system-ui;margin-top:10px}
+.a4 .ln{height:4px;background:#EEF1F4;border-radius:2px;margin-top:6px}
+.a4 .stamp{bottom:16px;right:14px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.sw b{font:700 14px/1.2 system-ui}.sw small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.tg{width:46px;height:26px;border-radius:13px;background:#C9CED6;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:var(--o)}.tg.on:after{left:23px}
+.list{display:grid;gap:8px}
+.list .btn{justify-content:flex-start;width:100%;border-color:var(--line);font-weight:600}
+.list .btn:hover{border-color:var(--ink)}
+/* 4 : feuille de partage */
+.share{display:flex;justify-content:space-between;gap:6px;padding:6px 0 4px;flex-wrap:wrap}
+.sh{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font:600 12.5px/1.2 system-ui;text-align:center}
+.sh .cir{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:#fff}
+.sh:hover .cir{border-color:var(--ink)}
+.sh .cir svg{width:24px;height:24px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font:600 13px/1 system-ui}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+/* 5 : assistant d'envoi */
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps span.on{background:var(--o)}
+.f{display:grid;gap:6px;margin-bottom:12px}
+.f label{font:700 12px/1 system-ui;color:var(--mut)}
+.f input,.f textarea{width:100%;border:1.5px solid #C9CED6;border-radius:10px;padding:11px 12px;font:500 15px/1.4 system-ui;color:var(--ink);background:#fff}
+.f textarea{min-height:84px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font:700 13px/1 system-ui;cursor:pointer;background:#fff;display:inline-flex;gap:7px;align-items:center}
+.chip.on{border-color:var(--o);color:var(--o2);background:#FFF8EE}
+@media(max-width:640px){
+ .stage{padding:14px 6px}.mh,.mb,.mf{padding-left:14px;padding-right:14px}
+ .cards{grid-template-columns:1fr}.grid5{grid-template-columns:repeat(3,1fr)}
+ .split{grid-template-columns:1fr}.a4{max-width:160px;margin:0 auto}
+ .mf .btn{flex:1}
+}
+</style></head><body>
+<header><h1>Envoi du devis · 5 propositions</h1><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a></header>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="#22A366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.1 1.6.8"/></symbol>
+<symbol id="i-wc" viewBox="0 0 24 24" fill="none" stroke="#1AAD19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.5" cy="10" rx="6.5" ry="5.2"/><path d="M14.5 18.5a5.5 4.4 0 1 0-3.6-7.7"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-4 6-4s1 3 3 3 3-3 5-3"/><path d="m15 3 6 6-9 9H6v-6z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+</defs></svg>
+
+<!-- 1 -->
+<section id="p1"><div class="lab"><b>1</b><span>Deux étapes, sobre</span><small>1. version · 2. mode d'envoi · un seul bouton orange « Envoyer »</small></div>
+<div class="stage"><div class="m" data-v="1">
+ <div class="mh"><h2>Envoyer le devis D-2026-00120<small>Client : Client SARL · CL165</small></h2><button class="x">✕</button></div>
+ <div class="mb">
+  <p class="k">1 · Version du document</p>
+  <div class="seg"><button class="on" data-ver="avec">Avec cachet<small>Version officielle</small></button><button data-ver="sans">Sans cachet<small>Brouillon / révision</small></button></div>
+  <div class="files" data-files></div>
+  <p class="k">2 · Mode d'envoi</p>
+  <div class="rows" data-pick>
+   <div class="row on"><span class="badge"><svg class="ic"><use href="#i-mail"/></svg></span><span class="t"><b>Email</b><small>PDF en pièce jointe, avec votre message</small></span><span class="r"></span></div>
+   <div class="row"><span class="badge"><svg class="ic"><use href="#i-wa"/></svg></span><span class="t"><b>WhatsApp</b><small>Lien du PDF au numéro du client</small></span><span class="r"></span></div>
+   <div class="row"><span class="badge"><svg class="ic"><use href="#i-sign"/></svg></span><span class="t"><b>Signature en ligne</b><small>Le client accepte et signe depuis son téléphone</small></span><span class="r"></span></div>
+   <div class="row"><span class="badge"><svg class="ic"><use href="#i-wc"/></svg></span><span class="t"><b>WeChat</b><small>Lien du PDF</small></span><span class="r"></span></div>
+   <div class="row"><span class="badge"><svg class="ic"><use href="#i-print"/></svg></span><span class="t"><b>Imprimer / PDF</b><small>Télécharger ou imprimer</small></span><span class="r"></span></div>
+  </div>
+ </div>
+ <div class="mf"><a class="link" href="#">⚙ En-têtes : Paramètres</a><span style="display:flex;gap:8px"><button class="btn ghost">Annuler</button><button class="btn pri"><svg class="ic"><use href="#i-send"/></svg>Envoyer</button></span></div>
+</div></div></section>
+
+<!-- 2 -->
+<section id="p2"><div class="lab"><b>2</b><span>Cartes avec aperçu</span><small>on voit la feuille avec ou sans tampon · 5 boutons d'envoi égaux</small></div>
+<div class="stage"><div class="m" data-v="2">
+ <div class="mh"><h2>Envoyer D-2026-00120<small>Client SARL · CL165 · 1 page · 12 480,00 MAD TTC</small></h2><button class="x">✕</button></div>
+ <div class="mb">
+  <div class="cards" data-cards>
+   <div class="card on" data-ver="avec"><span class="chk">✓</span><div class="paper"><span class="stamp">CACHET</span></div><h3>Avec cachet</h3><p>Version officielle, à envoyer au client</p><div class="file"><i class="pdf">PDF</i><span>Facture-LUSSOLIGHT_VIERGE_avec-cachet</span></div><div class="file" style="margin-top:4px"><i class="xls">XLS</i><span>entete lussolight AVEC-CACHET</span></div></div>
+   <div class="card" data-ver="sans"><span class="chk">✓</span><div class="paper"></div><h3>Sans cachet</h3><p>Brouillon ou révision interne</p><div class="file"><i class="pdf">PDF</i><span>Facture-LUSSOLIGHT_VIERGE_sans-cachet</span></div><div class="file" style="margin-top:4px"><i class="xls">XLS</i><span>entete lussolight SANS-CACHET</span></div></div>
+  </div>
+  <p class="k" style="margin-top:18px">Envoyer par</p>
+  <div class="grid5" data-tiles>
+   <div class="tile"><svg><use href="#i-mail"/></svg>Email</div><div class="tile"><svg><use href="#i-wa"/></svg>WhatsApp</div><div class="tile"><svg><use href="#i-sign"/></svg>Signature</div><div class="tile"><svg><use href="#i-wc"/></svg>WeChat</div><div class="tile"><svg><use href="#i-print"/></svg>Imprimer</div>
+  </div>
+ </div>
+ <div class="mf"><span class="note">Fichiers d'en-tête : <a class="link" href="#">Paramètres</a></span><button class="btn">Fermer</button></div>
+</div></div></section>
+
+<!-- 3 -->
+<section id="p3"><div class="lab"><b>3</b><span>Aperçu du document + actions</span><small>la feuille A4 à gauche, l'interrupteur « Cachet » et les actions à droite</small></div>
+<div class="stage"><div class="m" data-v="3" style="max-width:720px">
+ <div class="mh"><h2>Envoyer le devis<small>D-2026-00120 · Client SARL · CL165</small></h2><button class="x">✕</button></div>
+ <div class="mb"><div class="split">
+  <div class="a4"><div class="lg">D-SLS</div><div class="tt">DEVIS D-2026-00120</div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln"></div><div class="ln" style="width:60%"></div><span class="stamp" data-stamp>CACHET</span></div>
+  <div>
+   <div class="sw"><span><b>Cachet de l'entreprise</b><small data-swl>Version officielle · avec cachet</small></span><span class="tg on" data-tg></span></div>
+   <div class="files" data-files style="margin-top:0"></div>
+   <div class="list">
+    <button class="btn pri" style="justify-content:center"><svg class="ic"><use href="#i-mail"/></svg>Envoyer par email</button>
+    <button class="btn"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</button>
+    <button class="btn"><svg class="ic"><use href="#i-sign"/></svg>Demander une signature en ligne</button>
+    <button class="btn"><svg class="ic"><use href="#i-wc"/></svg>WeChat</button>
+    <button class="btn"><svg class="ic"><use href="#i-print"/></svg>Imprimer / télécharger le PDF</button>
+   </div>
+  </div>
+ </div></div>
+ <div class="mf"><a class="link" href="#">⚙ Gérer les en-têtes</a><button class="btn">Fermer</button></div>
+</div></div></section>
+
+<!-- 4 -->
+<section id="p4"><div class="lab"><b>4</b><span>Feuille de partage, compacte</span><small>comme le partage sur iPhone : une ligne de ronds, un seul réglage</small></div>
+<div class="stage"><div class="m" data-v="4" style="max-width:560px">
+ <div class="mh"><span class="badge" style="width:44px;height:44px"><svg class="ic"><use href="#i-send"/></svg></span><h2>Partager D-2026-00120<small>Client SARL · CL165</small></h2><button class="x">✕</button></div>
+ <div class="mb">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap"><span class="pill"><span class="dot"></span><span data-swl>Avec cachet</span></span><span style="display:flex;align-items:center;gap:10px;font:600 13px system-ui">Cachet <span class="tg on" data-tg></span></span></div>
+  <div class="share">
+   <div class="sh"><span class="cir"><svg><use href="#i-mail"/></svg></span>Email</div>
+   <div class="sh"><span class="cir"><svg><use href="#i-wa"/></svg></span>WhatsApp</div>
+   <div class="sh"><span class="cir"><svg><use href="#i-sign"/></svg></span>Signature</div>
+   <div class="sh"><span class="cir"><svg><use href="#i-wc"/></svg></span>WeChat</div>
+   <div class="sh"><span class="cir"><svg><use href="#i-print"/></svg></span>Imprimer</div>
+  </div>
+  <div class="files" data-files style="margin-bottom:0"></div>
+ </div>
+ <div class="mf"><a class="link" href="#">⚙ Paramètres</a><button class="btn">Fermer</button></div>
+</div></div></section>
+
+<!-- 5 -->
+<section id="p5"><div class="lab"><b>5</b><span>Assistant d'envoi complet</span><small>destinataire et message prêts, on relit puis on envoie</small></div>
+<div class="stage"><div class="m" data-v="5">
+ <div class="mh"><h2>Envoyer le devis D-2026-00120<small>Client SARL · CL165</small></h2><button class="x">✕</button></div>
+ <div class="mb">
+  <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+  <div class="chips" data-chips><span class="chip on"><svg class="ic" style="width:16px;height:16px"><use href="#i-mail"/></svg>Email</span><span class="chip"><svg class="ic" style="width:16px;height:16px"><use href="#i-wa"/></svg>WhatsApp</span><span class="chip"><svg class="ic" style="width:16px;height:16px"><use href="#i-sign"/></svg>Signature</span><span class="chip"><svg class="ic" style="width:16px;height:16px"><use href="#i-wc"/></svg>WeChat</span><span class="chip"><svg class="ic" style="width:16px;height:16px"><use href="#i-print"/></svg>Imprimer</span></div>
+  <div class="f"><label>À</label><input value="contact@client-sarl.ma"></div>
+  <div class="f"><label>Objet</label><input value="Devis D-2026-00120 — D-SLS"></div>
+  <div class="f"><label>Message</label><textarea>Bonjour,
+Veuillez trouver ci-joint notre devis D-2026-00120. Nous restons à votre disposition.
+Cordialement, D-SLS</textarea></div>
+  <div class="sw" style="margin-bottom:8px"><span><b>Pièce jointe</b><small data-swl>Version officielle · avec cachet</small></span><span class="tg on" data-tg></span></div>
+  <div class="files" data-files style="margin:0"></div>
+ </div>
+ <div class="mf"><a class="link" href="#">⚙ Paramètres</a><span style="display:flex;gap:8px"><button class="btn ghost">Fermer</button><button class="btn pri"><svg class="ic"><use href="#i-send"/></svg>Envoyer</button></span></div>
+</div></div></section>
+
+<script>
+var F={avec:['Facture-LUSSOLIGHT_VIERGE_avec-cachet','entete lussolight AVEC-CACHET'],sans:['Facture-LUSSOLIGHT_VIERGE_sans-cachet','entete lussolight SANS-CACHET']};
+function files(m,v){m.querySelectorAll('[data-files]').forEach(function(d){d.innerHTML='<div class="file"><i class="pdf">PDF</i><span>'+F[v][0]+'</span></div><div class="file"><i class="xls">XLS</i><span>'+F[v][1]+'</span></div>'})}
+document.querySelectorAll('.m').forEach(function(m){files(m,'avec');
+ m.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){m.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});files(m,b.dataset.ver)}});
+ m.querySelectorAll('[data-pick] .row').forEach(function(r){r.onclick=function(){m.querySelectorAll('[data-pick] .row').forEach(function(x){x.classList.toggle('on',x===r)})}});
+ m.querySelectorAll('[data-cards] .card').forEach(function(c){c.onclick=function(){m.querySelectorAll('[data-cards] .card').forEach(function(x){x.classList.toggle('on',x===c)})}});
+ m.querySelectorAll('[data-tiles] .tile').forEach(function(t){t.onclick=function(){m.querySelectorAll('[data-tiles] .tile').forEach(function(x){x.classList.toggle('on',x===t)})}});
+ m.querySelectorAll('[data-chips] .chip').forEach(function(t){t.onclick=function(){m.querySelectorAll('[data-chips] .chip').forEach(function(x){x.classList.toggle('on',x===t)})}});
+ m.querySelectorAll('[data-tg]').forEach(function(t){t.onclick=function(){var on=!t.classList.contains('on');t.classList.toggle('on',on);var v=on?'avec':'sans';files(m,v);
+  m.querySelectorAll('[data-swl]').forEach(function(l){l.textContent=on?(m.dataset.v==='4'?'Avec cachet':'Version officielle · avec cachet'):(m.dataset.v==='4'?'Sans cachet':'Brouillon · sans cachet')});
+  var st=m.querySelector('[data-stamp]');if(st)st.style.display=on?'':'none'}});
+});
+</script>
+</body></html>
