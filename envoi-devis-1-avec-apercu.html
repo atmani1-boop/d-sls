@@ -65,11 +65,12 @@ svg.ic{width:20px;height:20px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font:700 14px/1 system-ui;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink);white-space:nowrap}
 .btn.pri{background:var(--o);border-color:var(--o);color:#fff}.btn.ghost{border-color:transparent;background:none;color:var(--mut)}
 /* plein écran */
-.full .body{grid-template-columns:1fr}.full .side{display:none}.full .sheetwrap{max-height:none}
+.full .body{grid-template-columns:minmax(0,1fr)}.full .side{display:none}.full .sheetwrap{max-height:none}
 @media(max-width:860px){
  body{padding:0}.note{padding:10px 12px 0;margin-bottom:6px}.m{border-radius:0}
- .body{grid-template-columns:1fr}.pv{border-right:0;border-bottom:1px solid var(--line)}
- .sheetwrap{max-height:380px}.mh,.side,.mf{padding-left:14px;padding-right:14px}
+ .body{grid-template-columns:minmax(0,1fr)}.pv{border-right:0;border-bottom:1px solid var(--line);min-width:0}.side{min-width:0}
+ .sheetwrap{overflow:hidden}
+ .sheetwrap{max-height:none}.mh,.side,.mf{padding-left:14px;padding-right:14px}
  .mf .btn{flex:1}
 }
 </style></head><body>
@@ -130,7 +131,7 @@ var L={Email:'Envoyer par email',WhatsApp:'Envoyer sur WhatsApp','Signature en l
 document.querySelectorAll('#rows .row').forEach(function(r){r.onclick=function(){document.querySelectorAll('#rows .row').forEach(function(x){x.classList.toggle('on',x===r)});document.querySelector('#go span').textContent=L[r.querySelector('b').textContent]}});
 // mise à l'échelle de la feuille A4 dans la colonne
 var sw=document.getElementById('sw'),sh=document.getElementById('sheet');
-function fit(){var s=Math.min(1,(sw.clientWidth-2)/595);sh.style.transform='scale('+s+')';sh.style.marginBottom=(-(1-s)*sh.offsetHeight)+'px';sh.style.marginRight=(-(1-s)*595)+'px'}
+function fit(){var s=Math.min(1,(sw.clientWidth-2)/595);sw.style.height=(842*s+4)+'px';sh.style.transform='scale('+s+')';sh.style.marginBottom=(-(1-s)*sh.offsetHeight)+'px';sh.style.marginRight=(-(1-s)*595)+'px'}
 addEventListener('resize',fit);fit();
 document.getElementById('zoom').onclick=function(){var m=document.getElementById('m');m.classList.toggle('full');this.textContent=m.classList.contains('full')?'↙ Réduire':'⤢ Agrandir';fit()};
 </script>
