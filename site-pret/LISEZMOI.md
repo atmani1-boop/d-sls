@@ -43,10 +43,12 @@ Puis `app.js?v=202612011910` → nouvelle version sur toutes les pages qui l'app
 
 Mesure (iPhone simulé) : Gestion chargée 3 fois → 1 fois, prête 6,4 s → 4,8 s, 1 972 Ko → 1 315 Ko.
 
-## Gestion : devis hors taxes (dossier `site-pret/devis-ht/`)
+## Gestion : devis hors taxes — exemple 3 choisi (dossier `site-pret/devis-ht/`)
 
 | Fichier | Base en ligne | Changement |
 |---|---|---|
-| `gestion/app.js` | `?v=15.9.158` | Nouveau devis : liste « Montants » (Avec TVA (TTC) / Hors taxes (HT seul)). En HT seul : TVA à 0, total affiché « Total hors taxes (HT) », enregistré `ht_only:true`, impression / PDF / aperçu d'envoi sans ligne TVA, « Arrêté … HT ». Même logique que le BL hors taxes existant. |
+| `gestion/app.js` | `?v=15.9.158` | Devis : réglage `ht_only` (TVA 0, « Total hors taxes (HT) », impression / PDF / envoi sans TVA, « Arrêté … HT »). Liste cachée `#ndHt` pilotée par l'interrupteur. |
+| `gestion/montant-client.js` | `?v=1` | Devis : interrupteur « Devis hors taxes », case « Montant demandé » repliée derrière « ＋ Le client impose un montant », TTC grisé en HT seul, étiquette « HORS TAXES » dans le titre. Facture inchangée. |
+| `gestion/devis-mobile.js` | `?v=2` | Téléphone : interrupteur et lien visibles à l'étape « Client », barre du bas « Total HT » en mode hors taxes. |
 
-Puis `app.js?v=15.9.158` → `?v=15.9.159` dans `gestion/index.html`, et une phrase dans `gestion/manuel.html`.
+Versions dans `gestion/index.html` : `app.js?v=15.9.158` → `15.9.159`, `montant-client.js?v=1` → `2`, `devis-mobile.js?v=2` → `3`. Phrase pour `gestion/manuel.html` : « Devis hors taxes : activez l'interrupteur “Devis hors taxes” à l'étape Client ; le devis n'a pas de TVA et le total est en HT. Si le client impose un montant, touchez “Le client impose un montant”. »
