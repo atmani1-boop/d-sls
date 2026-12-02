@@ -31,7 +31,8 @@ h3{margin:4px 2px 10px;font-size:19px}
 .tot{display:flex;justify-content:space-between;padding:6px 2px;font-size:15px}.tot.big{font-size:20px;font-weight:900;color:var(--o2);border-top:2px solid var(--o);margin-top:4px;padding-top:10px}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.seg button{flex:1;border:0;background:none;padding:11px 0;font-weight:800}.seg button.on{background:var(--o);color:#fff}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;z-index:20}
-.bar .sum{flex:1;line-height:1.15}.bar .sum small{display:block;color:var(--mut);font-size:12px;font-weight:700}.bar .sum b{font-size:19px}
+.bar .back{padding:12px 12px;white-space:nowrap}
+.bar .sum{flex:1;min-width:0;line-height:1.15}.bar .sum small{display:block;color:var(--mut);font-size:12px;font-weight:700}.bar .sum b{font-size:19px}
 .note{font-size:13px;color:var(--mut);margin:6px 2px}
 .ok{background:#E8F6EF;border:1px solid #BFE5D1;color:#0F6E46;border-radius:12px;padding:12px;font-weight:700;margin-bottom:10px}
 /* fenêtre d'envoi */
@@ -137,16 +138,17 @@ function saveBlock(){if(S.saved)return '<div class="ok">✓ Devis <b>'+S.saved+'
  return '<div class="card"><div class="tot"><span>Client</span><b>'+(S.cl||'—')+'</b></div><div class="tot"><span>Articles</span><b>'+S.lines.length+'</b></div><div class="tot big"><span>'+(S.ht?'Total HT':'Total TTC')+'</span><span>'+fm(T().f)+' '+S.dev+'</span></div></div>'+(miss.length?'<div class="note" style="color:#B45309">Il manque : '+miss.join(' et ')+'.</div>':'')+'<button class="btn g w" data-a="save"'+(miss.length?' disabled style="opacity:.45"':'')+'>💾 Enregistrer le devis</button>'}
 function sendBtn(){return S.saved?'<button class="btn o w" data-a="send">📤 Envoyer / Imprimer</button>':'<div class="note">Enregistrez d\'abord le devis.</div>'}
 function bar(next){var t=T();return '<div class="bar"><div class="sum"><small>'+(S.ht?'Total HT':'Total TTC')+'</small><b>'+fm(t.f)+' '+S.dev+'</b></div>'+next+'</div>'}
+function backBtn(){return S.st>0?'<button class="btn back" data-go="'+(S.st-1)+'">← Retour</button>':''}
 function nextBtn(){if(S.st<3)return '<button class="btn o" data-go="'+(S.st+1)+'">Suivant →</button>';if(S.st===3)return S.saved?'<button class="btn o" data-a="send">Envoyer →</button>':'<button class="btn g" data-a="save">💾 Enregistrer</button>';return '<button class="btn o" data-a="send">📤 Envoyer</button>'}
 /* ---------- 6 variantes ---------- */
 var V={};
 V[1]=function(){var b=[clientBlock(),'<h3>Articles</h3>'+lineForm()+'<label class="lab">Lignes du devis</label>'+linesList(),'<h3>Totaux</h3>'+totBlock(),'<h3>Enregistrer</h3>'+saveBlock(),'<h3>Envoyer</h3>'+sendBtn()][S.st];
- return steps()+'<div class="body">'+(S.st===0?'<h3>Client</h3>':'')+b+'</div>'+bar(nextBtn())};
+ return steps()+'<div class="body">'+(S.st===0?'<h3>Client</h3>':'')+b+'</div>'+bar(backBtn()+nextBtn())};
 V[2]=function(){function sec(i,ic,t,em,c){return '<div class="sec'+(S.st===i?'':' shut')+'"><div class="h" data-st="'+i+'"><i>'+ic+'</i>'+t+'<em>'+em+'</em></div><div class="c">'+c+'</div></div>'}
  return '<div class="body"><h3>Nouveau devis</h3>'+sec(0,'1','Client',S.cl||'à choisir',clientBlock()+'<button class="btn o w" data-go="1" style="margin-top:10px">Continuer</button>')
  +sec(1,'2','Articles',S.lines.length+' ligne(s)',lineForm()+'<label class="lab">Lignes</label>'+linesList()+'<button class="btn o w" data-go="2" style="margin-top:10px">Continuer</button>')
  +sec(2,'3','Totaux',fm(T().f)+' '+S.dev+'',totBlock()+'<button class="btn o w" data-go="3" style="margin-top:10px">Continuer</button>')
- +sec(3,'4','Enregistrer & envoyer',S.saved||'',saveBlock())+'</div>'+bar(S.saved?'<button class="btn o" data-a="send">📤 Envoyer</button>':'<button class="btn g" data-a="save">💾 Enregistrer</button>')};
+ +sec(3,'4','Enregistrer & envoyer',S.saved||'',saveBlock())+'</div>'+bar(backBtn()+(S.saved?'<button class="btn o" data-a="send">📤 Envoyer</button>':'<button class="btn g" data-a="save">💾 Enregistrer</button>'))};
 V[3]=function(){var t=T(),adding=S.st===1;
  var h='<div class="hero"><small>'+(S.saved?'DEVIS '+S.saved:'NOUVEAU DEVIS')+' · '+(S.ht?'HORS TAXES':'TTC')+'</small><div class="amt">'+fm(t.f)+' '+S.dev+'</div><div class="seg" style="background:none;border-color:#6B7480"><button data-ht="0" class="'+(S.ht?'':'on')+'" style="color:#fff">TTC</button><button data-ht="1" class="'+(S.ht?'on':'')+'" style="color:#fff">HT</button></div><div class="cl"><span>👤 '+(S.cl||'Aucun client')+'</span><button data-st="0">'+(S.cl?'Changer':'Choisir')+'</button></div></div>';
  var body=S.st===0?'<div class="body">'+clientBlock()+'<button class="btn o w" data-go="1" style="margin-top:12px">OK</button></div>'
