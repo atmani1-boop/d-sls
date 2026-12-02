@@ -54,6 +54,9 @@ textarea.inp{font-family:inherit;min-height:64px;resize:vertical;font-size:15px}
 .line.ed{background:#FFF6EA;border-radius:10px;outline:2px solid var(--o);outline-offset:-2px;padding-left:8px;padding-right:8px}
 .lbtn{display:flex;gap:6px;justify-self:end}.lbtn button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}.lbtn .m{border-color:var(--o);color:var(--o2);background:#FFF6EA}
 .editbar{scroll-margin-top:110px;background:#FFF1DE;border:1px solid #F2B566;color:var(--o2);border-radius:10px;padding:8px 10px;font-weight:800;font-size:14px;margin:4px 0 8px}
+.demo{display:flex;gap:6px;margin-top:6px}.demo button{flex:1;border:0;border-radius:9px;padding:9px 0;font-weight:900;font-size:15px;background:#2B323A;color:#fff}.demo button.stop{background:#B42318}
+.dcap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;background:#2B323A;color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14.5px;z-index:70;box-shadow:0 6px 18px rgba(0,0,0,.25)}.dcap b{color:#FFB347}
+.hl{outline:3px solid #FFB347!important;outline-offset:2px;border-radius:12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:90px;background:#1E252C;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;z-index:60;font-size:14px}
 /* ===== variantes ===== */
 /* 2 une page */
@@ -85,7 +88,7 @@ textarea.inp{font-family:inherit;min-height:64px;resize:vertical;font-size:15px}
 .v6 .body .r{text-align:right}
 </style></head><body>
 <div class="shell">
- <div class="pick"><div class="row" id="pk"></div><div class="cap" id="cap"></div></div>
+ <div class="pick"><div class="row" id="pk"></div><div class="cap" id="cap"></div><div class="demo"><button id="dplay">▶ Démo automatique de cet exemple</button></div></div>
  <div class="app" id="app"></div>
 </div>
 <script>
@@ -231,4 +234,31 @@ document.addEventListener('change',function(e){var t=e.target;
 });
 document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;S.sel=null;var p=e.target.selectionStart;draw();var q=document.getElementById('q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
 draw();
+/* ---------- démo automatique ---------- */
+var DM=null;
+function cap(t){var c=document.querySelector('.dcap');if(!c){c=document.createElement('div');c.className='dcap';document.body.appendChild(c)}c.innerHTML=t}
+function hl(sel){setTimeout(function(){var e=document.querySelector(sel);if(e){e.classList.add('hl');try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}},40)}
+function demoSteps(){var v=S.v,cat0={r:'D-SLS-4-100W',d:'Luminaire de place',u:'Pièce',p:2450,q:20,w:100,x:''};
+ var L=[
+ ['<b>1. Client</b> — numéro du devis et date déjà remplis',function(){S.st=0;draw();hl('#rf')}],
+ ['On touche un <b>client récent</b>',function(){S.cl='Commune Urbaine Casablanca';if(v<=4)S.st=0;draw();hl('[data-cl="Commune Urbaine Casablanca"]')}],
+ ['<b>2. Articles</b> — choix dans le catalogue',function(){S.st=(v===4?1:1);S.free=false;S.sel={r:cat0.r,d:cat0.d,u:'Pièce',p:'',q:'',w:'',x:''};if(v>=5){S.fsheet=true}draw();hl('#ar')}],
+ ['On tape la <b>puissance</b>, la <b>quantité</b> et le <b>prix</b>',function(){S.sel.w=100;S.sel.q=20;S.sel.p=2450;draw();hl('#lq')}],
+ ['<b>＋ Ajouter la ligne</b>',function(){S.lines.push(JSON.parse(JSON.stringify(cat0)));S.sel=null;S.fsheet=false;toast('Ligne ajoutée');if(v===4)S.st=3;draw();hl('.line, .dl, .v6 .body tr:nth-child(2)')}],
+ ['<b>✏️ Hors catalogue</b> — référence, désignation, description, unité',function(){S.free=true;S.sel={r:'CABLE-3G2.5',d:'Câble 3G2,5 mm²',u:'ml (mètre linéaire)',p:18,q:150,w:0,x:'Gaine noire'};if(v>=5)S.fsheet=true;else S.st=1;draw();hl('#lu')}],
+ ['Ajoutée : <b>150 ml × 18</b>',function(){S.lines.push({r:'CABLE-3G2.5',d:'Câble 3G2,5 mm²',u:'ml (mètre linéaire)',p:18,q:150,w:0,x:'Gaine noire'});S.sel=null;S.free=false;S.fsheet=false;if(v===4)S.st=3;toast('Ligne ajoutée');draw()}],
+ ['Une erreur ? <b>✎ Modifier</b> remet tout dans le formulaire',function(){var i=1,l=S.lines[i];S.edit=i;S.sel=JSON.parse(JSON.stringify(l));S.free=true;if(v>=5)S.fsheet=true;else S.st=1;draw();hl('#edb')}],
+ ['On corrige 150 → <b>160 ml</b> puis « Enregistrer la modification »',function(){S.sel.q=160;draw();hl('#lq')}],
+ ['Ligne corrigée, total mis à jour',function(){S.lines[1].q=160;S.edit=-1;S.sel=null;S.free=false;S.fsheet=false;if(v===4)S.st=3;toast('✓ Ligne modifiée');draw();hl('.bar .sum, .v6 .card')}],
+ ['<b>3. Totaux</b> — TTC ou hors taxes',function(){if(v===1||v===2)S.st=2;if(v===4)S.st=2;draw();hl('.seg')}],
+ ['<b>4. Enregistrer</b> — le devis garde son numéro',function(){if(v===4)S.st=3;S.saved=S.ref;S.st=Math.max(S.st,3);toast('✓ Devis '+S.saved+' enregistré');draw();hl('.ok')}],
+ ['<b>5. Envoyer</b> — aperçu A4 d\'une page, avec ou sans cachet',function(){S.send=true;draw();hl('.a4')}],
+ ['On choisit <b>WhatsApp</b>, <b>E-mail</b>, <b>Signature</b> ou <b>Imprimer</b>',function(){S.ch='wa';draw();hl('[data-ch="wa"]')}],
+ ['C\'est fini ✓',function(){S.send=false;S.st=4;toast('WhatsApp s\'ouvre avec le PDF');draw()}]];
+ return L}
+function stopDemo(){if(DM){clearTimeout(DM.t);DM=null}var c=document.querySelector('.dcap');if(c)c.remove();var b=document.getElementById('dplay');b.textContent='▶ Démo automatique de cet exemple';b.classList.remove('stop')}
+function playDemo(){var v=S.v;reset();S.v=v;draw();var L=demoSteps(),i=0;DM={};var b=document.getElementById('dplay');b.textContent='■ Arrêter la démo';b.classList.add('stop');
+ (function next(){if(!DM)return;if(i>=L.length){DM.t=setTimeout(stopDemo,1500);return}cap((i+1)+'/'+L.length+' · '+L[i][0]);L[i][1]();i++;DM.t=setTimeout(next,2300)})()}
+document.getElementById('dplay').addEventListener('click',function(e){e.stopPropagation();if(DM)stopDemo();else playDemo()});
+document.addEventListener('click',function(e){if(e.target.closest('#pk button'))stopDemo()},true);
 </script></body></html>
