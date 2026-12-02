@@ -59,7 +59,7 @@ Versions dans `gestion/index.html` : `app.js?v=15.9.158` → `15.9.159`, `montan
 |---|---|---|
 | `gestion/app.js` | `?v=15.9.160` | Aperçu / impression : page A4 `#dsA4` réduite à la largeur du téléphone (plus de page coupée) ; message d'envoi « HT » pour un devis hors taxes. |
 | `gestion/qr-docs.js` | `?v=2` | QR signé en bas à gauche par défaut ; choix « En bas à gauche / En bas à droite / Place 5 » dans Paramètres. |
-| `gestion/fix-mobile.js` | `?v=9` | Bouton PDF de l'aperçu téléphone : **une seule page** (avant : 2 pages, la 2e vide, avec les boutons Imprimer / Fermer dans le PDF). |
+| `gestion/fix-mobile.js` | `?v=9` | Bouton PDF de l'aperçu téléphone : **une seule page** (avant : 2 pages, la 2e vide, avec les boutons Imprimer / Fermer dans le PDF). Et : Gestion dans la page du site (bandeau D-SLS au-dessus), menu ouvert = le doigt fait défiler le menu seulement (le bandeau ne bouge plus), menu accroché sous le bandeau et arrêté au bas de l'écran. |
 | `gestion/cat-picker.js` | `?v=1` | « Puissance (W) » : plus de liste de boutons 20 W…120 W, une case libre pleine largeur « Tapez la puissance (ex. 60) ». |
 | `gestion/ui2026-gestion.css` | `?v=10` | Téléphone : menu plus étroit (212 px au lieu de 240, boutons 40 px), la page derrière ne défile plus quand le menu est ouvert ; tableau de bord « CA réel vs pipeline » sur une colonne, « Par devise » dans le cadre. |
 | `gestion/index.html` | en ligne | `app.js?v=15.9.161`, `qr-docs.js?v=3`, `fix-mobile.js?v=10`, `cat-picker.js?v=2`, `ui2026-gestion.css?v=11` (seules ces 5 lignes changent). |

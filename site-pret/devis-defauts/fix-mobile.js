@@ -326,3 +326,30 @@
   var n = 0, t = setInterval(function () { init(); if (++n > 40) clearInterval(t); }, 250);
   if (MQ.addEventListener) MQ.addEventListener('change', function () { var sb = document.getElementById('sidebar'); side(MQ.matches && sb && sb.classList.contains('open')); });
 })();
+
+/* 2026-12-02 : Gestion dans la page du site (bandeau D-SLS au-dessus) — menu ouvert = colonne stable, accrochée sous le bandeau.
+   Le geste du doigt sur le menu fait défiler le menu seulement (il ne fait plus monter le bandeau),
+   et le menu s'arrête au bas de l'écran (Déconnexion visible). */
+(function () {
+  if (window.__fmSb) return; window.__fmSb = 1;
+  var P = null; try { if (window.parent === window) return; P = window.parent; void P.document; } catch (e) { return; }
+  function sb() { return document.getElementById('sidebar'); }
+  function isOpen() { var s = sb(); return !!(s && s.classList.contains('open') && innerWidth <= 900); }
+  function fit() {
+    var s = sb(); if (!s) return;
+    if (!isOpen()) { if (s.__fmB) { s.style.removeProperty('height'); s.style.removeProperty('max-height'); s.style.removeProperty('bottom'); s.__fmB = 0; } return; }
+    var fe = window.frameElement; if (!fe) return;
+    var r = fe.getBoundingClientRect(), hid = Math.max(0, Math.round(r.bottom - P.innerHeight)), vis = Math.max(220, innerHeight - hid);
+    s.style.setProperty('height', vis + 'px', 'important'); s.style.setProperty('max-height', vis + 'px', 'important'); s.style.setProperty('bottom', 'auto', 'important'); s.__fmB = 1;
+  }
+  function stop(e) { if (!isOpen()) return; var t = e.target; if (t && t.closest && (t.closest('#sidebar') || t.closest('.mobile-overlay'))) e.stopPropagation(); }
+  window.addEventListener('touchmove', stop, { capture: true, passive: true });
+  window.addEventListener('wheel', stop, { capture: true, passive: true });
+  function hook() {
+    var s = sb(); if (!s) { setTimeout(hook, 500); return; }
+    new MutationObserver(function () { fit(); setTimeout(fit, 120); }).observe(s, { attributes: true, attributeFilter: ['class'] });
+    try { P.addEventListener('resize', fit); var sc = P.document.getElementById('dsSc'); if (sc) sc.addEventListener('scroll', fit, { passive: true }); } catch (e) {}
+    addEventListener('resize', fit); fit();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+})();
