@@ -96,7 +96,7 @@ textarea.inp{font-family:inherit;min-height:64px;resize:vertical;font-size:15px}
 var CAP={1:'<b>1 · Étapes</b> — un écran par étape, barre du bas « Total + Suivant ».',2:'<b>2 · Une seule page</b> — 4 blocs qu\'on ouvre l\'un après l\'autre, tout sur la même page.',3:'<b>3 · Ticket</b> — gros total en haut, lignes comme un ticket, « + Article » en bas.',4:'<b>4 · Sur le devis</b> — on remplit directement le devis tel qu\'il sera imprimé.',5:'<b>5 · Rapide</b> — une seule case de recherche, quantités en un geste.',6:'<b>6 · Tableau</b> — tableau compact comme sur ordinateur, boutons fixes en haut.'};
 var CAT=[{r:'D-SLS-4-100W',d:'Luminaire de place',u:'Pièce',p:2450,w:100},{r:'LOTUS-60',d:'Lanterne LOTUS',u:'Pièce',p:1890,w:60},{r:'CTRL-SC32',d:'Smart Connect V3.2',u:'Pièce',p:970,w:0},{r:'MAT-8M',d:'Mât acier galvanisé 8 m',u:'Pièce',p:3200,w:0},{r:'POSE',d:'Pose et raccordement',u:'Forfait',p:350,w:0}];
 var CLI=['Commune Urbaine Casablanca','Hotel Sofitel Marrakech','Great Desert Works'];
-var S;function reset(){S={v:S?S.v:1,st:0,cl:'',ref:'D-2026-002',date:'2026-12-02',dev:'MAD',etat:'En cours',ncl:false,nc:{},lines:[],free:false,fsheet:false,edit:-1,ht:false,imp:'',saved:'',send:false,cachet:true,ch:'wa',q:'',sel:null,qq:1,edit:-1}}
+var S;function reset(){S={v:S?S.v:1,st:0,cl:'',ref:'D-2026-002',date:'2026-12-02',dev:'MAD',etat:'En cours',ncl:false,nc:{},lines:[],free:false,fsheet:false,edit:-1,delask:-1,ht:false,imp:'',saved:'',send:false,cachet:true,ch:'wa',q:'',sel:null,qq:1,edit:-1}}
 reset();
 function fm(n){return Math.round(n).toLocaleString('fr-FR').replace(/ /g,' ')}
 function T(){var h=S.lines.reduce(function(a,l){return a+(l.q||0)*(l.p||0)},0),t=S.ht?0:h*.2;return {h:h,t:t,c:h+t,f:S.ht?h:h+t}}
@@ -180,6 +180,7 @@ V[6]=function(){var t=T();
  +'<label class="lab">Montant imposé (facultatif)</label><div class="g2" style="grid-template-columns:1fr auto"><input class="inp" id="imp" inputmode="decimal" placeholder="ex. 80 000" value="'+S.imp+'"><button class="btn" data-a="imp">Calculer</button></div>'
  +(S.saved?'<div class="ok" style="margin-top:10px">✓ Devis '+S.saved+' enregistré</div>':'')+'</div>'};
 /* ---------- fenêtre d'envoi (même pour les 6) ---------- */
+function delSheet(){var l=S.lines[S.delask];return '<div class="sheet" data-close="del"><div class="in"><div class="grab"></div><h4>Retirer cette ligne ?</h4><div class="card" style="border-color:#F2B566;background:#FFFAF2"><b>'+des(l)+'</b><br><small style="color:var(--mut)">'+(l.r?l.r+' · ':'')+l.q+' '+ush(l.u)+' × '+fm(l.p)+'</small><div class="tot" style="padding:6px 0 0"><span>Montant de la ligne</span><b>'+fm(l.q*l.p)+' '+S.dev+'</b></div></div><div class="note" style="margin:0 0 10px">Les autres lignes ne changent pas.</div><div class="g2"><button class="btn" data-a="delx">Annuler</button><button class="btn" data-a="delok" style="background:#B42318;border-color:#B42318;color:#fff">🗑 Oui, retirer</button></div></div></div>'}
 function sendSheet(){var t=T();var rows=S.lines.map(function(l){return '<tr><td>'+(l.r||'—')+'</td><td>'+des(l)+(l.x?'<br><i style="color:#888">'+l.x+'</i>':'')+'</td><td class="r">'+l.q+' '+ush(l.u)+'</td><td class="r">'+fm(l.p)+'</td><td class="r">'+fm(l.q*l.p)+'</td></tr>'}).join('');
  var CH={wa:['💬','WhatsApp','Envoyer sur WhatsApp'],em:['✉️','E-mail','Envoyer par e-mail'],sg:['✍️','Signature','Envoyer pour signature'],pr:['🖨️','Imprimer','Imprimer / PDF (1 page)']};
  return '<div class="sheet" data-close="send"><div class="in"><div class="grab"></div><h4>Envoyer '+S.saved+'<button class="chip" data-a="closesend">✕</button></h4><div class="note" style="margin:0 0 8px">Client : <b>'+S.cl+'</b></div>'
@@ -190,7 +191,7 @@ function sendSheet(){var t=T();var rows=S.lines.map(function(l){return '<tr><td>
  +'<button class="btn o w" data-a="go">'+CH[S.ch][2]+'</button></div></div>'}
 /* ---------- rendu & actions ---------- */
 function draw(){document.getElementById('pk').innerHTML=[1,2,3,4,5,6].map(function(i){return '<button data-v="'+i+'" class="'+(S.v===i?'on':'')+'">'+i+'</button>'}).join('');
- document.getElementById('cap').innerHTML=CAP[S.v];var a=document.getElementById('app');a.className='app v'+S.v;a.innerHTML=V[S.v]()+(S.fsheet?'<div class="sheet" data-close="fs"><div class="in"><div class="grab"></div><h4>'+(S.edit>=0?'Modifier l\'article':'Article hors catalogue')+'<button class="chip" data-a="edx">✕</button></h4>'+lineForm()+'</div></div>':'')+(S.send?sendSheet():'')}
+ document.getElementById('cap').innerHTML=CAP[S.v];var a=document.getElementById('app');a.className='app v'+S.v;a.innerHTML=V[S.v]()+(S.fsheet?'<div class="sheet" data-close="fs"><div class="in"><div class="grab"></div><h4>'+(S.edit>=0?'Modifier l\'article':'Article hors catalogue')+'<button class="chip" data-a="edx">✕</button></h4>'+lineForm()+'</div></div>':'')+(S.delask>=0&&S.lines[S.delask]?delSheet():'')+(S.send?sendSheet():'')}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function num(x){return parseFloat(String(x).replace(/\s/g,'').replace(',','.'))||0}
@@ -198,7 +199,7 @@ function grab(){var c=document.getElementById('cl');if(c)S.cl=c.value.trim();[['
  if((S.free||S.fsheet)&&!S.sel)S.sel={r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''};
  if(S.sel){['lr','ld','lx'].forEach(function(id){var e=document.getElementById(id);if(e)S.sel[{lr:'r',ld:'d',lx:'x'}[id]]=e.value.trim()});var u=document.getElementById('lu'),u2=document.getElementById('lu2');if(u)S.sel.u=u.value==='__autre'?(u2?u2.value.trim()||'__autre':'__autre'):u.value;var w=document.getElementById('lw'),q=document.getElementById('lq'),p=document.getElementById('lp');if(w)S.sel.w=w.value.trim()===''?'':num(w.value);if(q){S.sel.q=num(q.value);S.qq=S.sel.q||S.qq}if(p)S.sel.p=num(p.value)}}
 document.addEventListener('click',function(e){var b=e.target.closest('button,[data-st],[data-ed],.sheet');if(!b)return;var d=b.dataset;
- if(b.classList.contains('sheet')&&e.target===b){if(d.close==='send')S.send=false;else if(d.close==='fs'){S.fsheet=false;S.free=false;S.sel=null;S.edit=-1}else S.st=+d.close;draw();return}
+ if(b.classList.contains('sheet')&&e.target===b){if(d.close==='send')S.send=false;else if(d.close==='del')S.delask=-1;else if(d.close==='fs'){S.fsheet=false;S.free=false;S.sel=null;S.edit=-1}else S.st=+d.close;draw();return}
  if(!b.matches('button,[data-st],[data-ed]'))return;grab();
  if(d.v){S.v=+d.v;var keep=S;reset();S.v=keep.v;draw();scrollTo(0,0);return}
  if(d.st!=null){S.st=+d.st;draw();return}if(d.go!=null){S.st=+d.go;if(S.v===5&&S.st===1)S.st=1;draw();scrollTo(0,0);return}
@@ -208,7 +209,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,[da
  if(d.fs!=null){S.fsheet=d.fs==='1';S.free=S.fsheet;S.sel=S.fsheet?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;draw();return}
  if(d.ed!=null){var i=+d.ed,l=S.lines[i];S.edit=i;S.sel=JSON.parse(JSON.stringify(l));S.free=!CAT.some(function(c){return c.r===l.r&&c.d===l.d});
   if(S.v===5||S.v===6){S.fsheet=true}else{S.st=1}draw();setTimeout(function(){var e=document.getElementById('edb');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},30);return}
- if(d.del!=null){var k=+d.del;S.lines.splice(k,1);if(S.edit===k){S.edit=-1;S.sel=null}else if(S.edit>k)S.edit--;draw();return}
+ if(d.del!=null){S.delask=+d.del;draw();return}
+ if(d.a==='delx'){S.delask=-1;draw();return}
+ if(d.a==='delok'){var k=S.delask;S.delask=-1;if(k<0){draw();return}S.lines.splice(k,1);toast('Ligne retirée');if(S.edit===k){S.edit=-1;S.sel=null}else if(S.edit>k)S.edit--;draw();return}
  if(d.pick!=null){var c=CAT[+d.pick];S.sel={r:c.r,d:c.d,u:c.u,p:c.p,w:c.w?'':0,q:1};S.qq=1;draw();return}
  if(d.qq){S.qq=Math.max(1,(S.qq||1)+(+d.qq));if(S.sel)S.sel.q=S.qq;draw();return}
  var a=d.a;
