@@ -354,13 +354,33 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
 })();
 
-/* 2026-12-02 : zoom à deux doigts dans la page du site — la Gestion grossit vers le bas en restant accrochée sous le bandeau D-SLS
-   (le zoom du site part du point entre les doigts ; ici le haut reste fixe, seule la position gauche/droite suit les doigts) */
+/* 2026-12-02 : zoom à deux doigts dans la page du site — le bandeau D-SLS et la Gestion grossissent ensemble, comme un seul bloc collé
+   (le zoom du site ne grossissait que la Gestion, qui passait sous le bandeau). Le haut de l'écran reste fixe, la position gauche/droite suit les doigts. */
 (function () {
   if (window.__fmPz) return; window.__fmPz = 1;
-  try { if (window.parent === window) return; } catch (e) { return; }
+  var P; try { if (window.parent === window) return; P = window.parent; void P.document; } catch (e) { return; }
   var busy = false;
-  function fix(el) { if (busy) return; var o = el.style.transformOrigin; if (!o) return; var p = o.split(/\s+/); if (p.length < 2 || p[1] === '0px') return; busy = true; el.style.transformOrigin = p[0] + ' 0px'; busy = false; }
+  function sc() { var b = P.document.getElementById('dsSc'); return b && P.document.documentElement.classList.contains('ds-sc') ? b : null; }
+  function fix(el) {
+    if (busy) return; var tr = el.style.transform || '', m = /scale\(([\d.]+)\)/.exec(tr), box = sc();
+    busy = true;
+    try {
+      if (box) {
+        var fe = window.frameElement, ox = 0; var o = (el.style.transformOrigin || '').split(/\s+/); ox = parseFloat(o[0]) || 0;
+        try { ox += el.getBoundingClientRect().left + (fe ? fe.getBoundingClientRect().left : 0); } catch (e) {}
+        box.style.transition = (el.style.transition && el.style.transition !== 'none') ? el.style.transition : 'none';
+        if (m) {
+          /* le site mesure l'écart des doigts dans la Gestion déjà grossie : on multiplie par le zoom en cours pour retrouver le vrai rapport */
+          var K0 = box.__fmK || 1, K = Math.max(1, Math.min(4, parseFloat(m[1]) * K0));
+          if (!box.__fmK) box.style.transformOrigin = Math.round(ox) + 'px ' + box.scrollTop + 'px';
+          box.__fmK = K; box.style.transform = 'scale(' + K.toFixed(3) + ')'; box.style.willChange = 'transform'; }
+        else if (el.style.transition && el.style.transition !== 'none') { box.__fmK = 0; box.style.transform = ''; setTimeout(function () { if (!box.style.transform) { box.style.transition = ''; box.style.willChange = ''; box.style.transformOrigin = ''; } }, 320); }
+        if (tr) el.style.transform = '';
+      } else {
+        var p = (el.style.transformOrigin || '').split(/\s+/); if (p.length > 1 && p[1] !== '0px') el.style.transformOrigin = p[0] + ' 0px';
+      }
+    } finally { busy = false; }
+  }
   function watch(el) { if (!el || el.__fmPz) return; el.__fmPz = 1; new MutationObserver(function () { fix(el); }).observe(el, { attributes: true, attributeFilter: ['style'] }); }
   function hook() { ['page', 'app', 'root'].forEach(function (id) { watch(document.getElementById(id)); }); watch(document.querySelector('main')); watch(document.body); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
