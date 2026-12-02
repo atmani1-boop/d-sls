@@ -116,3 +116,12 @@ Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manue
 | `gestion/index.html` | en ligne | `qr-docs.js?v=3` → `?v=4` (seule ligne qui change). |
 
 Ordre : `qr-docs.js`, le vérifier en ligne, PUIS `index.html`.
+
+## Gestion : « Avec cachet / Sans cachet » (dossier `site-pret/cachet/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/devis-mobile.js` | `?v=6` | Fenêtre « Envoyer » : le choix « Sans cachet » marchait (mode simple) mais la peinture des boutons gardait « Avec cachet » en orange — on croyait que rien ne changeait. Les deux boutons sont repeints à chaque choix. Ajout en fin de fichier seulement. |
+| `gestion/index.html` | en ligne | `devis-mobile.js?v=6` → `?v=7` (seule ligne qui change). |
+
+Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`.
