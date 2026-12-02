@@ -97,3 +97,13 @@ Ordre : `ui2026-gestion.css`, le vérifier en ligne, PUIS `index.html`, puis `ma
 | `gestion/manuel.html` | en ligne | Chapitre 06, « Remplir le devis » : description des 5 étapes. |
 
 Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
+
+## Gestion : hors catalogue, Modifier, Coller (dossier `site-pret/devis-ex1b/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/devis-mobile.js` | `?v=5` | Étape Articles (téléphone) : boutons « 📦 Catalogue / ✏️ Hors catalogue » (hors catalogue : pas d'ajout au catalogue produits), case « Description » (ajoutée à la désignation : « désignation — description ») ; bouton « ✎ Modifier » sur chaque ligne (remet tout dans le formulaire, « ✓ » remplace la ligne à sa place) ; « 📋 Coller les coordonnées » dans « Nouveau client » (téléphone et PC) : nom, ICE, téléphone, e-mail, adresse remplis depuis un texte copié ; l'unité d'une ligne (ex. ml) reste affichée. |
+| `gestion/index.html` | en ligne | `devis-mobile.js?v=5` → `?v=6` (seule ligne qui change). |
+| `gestion/manuel.html` | en ligne | Chapitre 06 : une phrase sur ces 3 ajouts. |
+
+Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
