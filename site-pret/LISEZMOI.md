@@ -125,3 +125,12 @@ Ordre : `qr-docs.js`, le vérifier en ligne, PUIS `index.html`.
 | `gestion/index.html` | en ligne | `devis-mobile.js?v=6` → `?v=7` (seule ligne qui change). |
 
 Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`.
+
+## Gestion : zoom élastique sur toute la page (dossier `site-pret/zoom-page/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/fix-mobile.js` | `?v=12` | Le « zoom élastique » (v12) n'agrandissait que la Gestion dans son cadre : bandeau du site non agrandi, Gestion coupée à droite. v13 : même geste (deux doigts, suit les doigts, revient au relâché), mais c'est le bloc `#dsSc` du site (bandeau + Gestion) qui grossit ; marche aussi si le geste commence sur le bandeau. Hors page du site (`/gestion/` seule) : comme v12. Seul ce bloc change. |
+| `gestion/index.html` | en ligne | `fix-mobile.js?v=12` → `?v=13` (seule ligne qui change). |
+
+Ordre : `fix-mobile.js`, le vérifier en ligne, PUIS `index.html`.
