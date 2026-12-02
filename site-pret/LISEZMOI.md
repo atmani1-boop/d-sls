@@ -143,3 +143,11 @@ Ordre : `fix-mobile.js`, le vérifier en ligne, PUIS `index.html`.
 | `gestion/index.html` | en ligne | `ui2026-gestion.css?v=12` → `?v=13` (seule ligne qui change). |
 
 Ordre : `ui2026-gestion.css`, le vérifier en ligne, PUIS `index.html`.
+
+## Site entier : zoom élastique comme la Gestion (dossier `site-pret/zoom-site/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `assets/app.js` | `?v=202612012300` | Seul le bloc « 2026-11-07 — téléphone : zoom en pinçant » (M15) est remplacé. Avant : il n'agrandissait que `#page`, sans pouvoir se déplacer, et ne se déclenchait pas sur l'accueil (l'animation 3D gardait les doigts). Maintenant (téléphone ≤ 1024 px) : deux doigts agrandissent TOUTE la page — bandeau `.topbar` + `#page` + pied ensemble, ou `#dsSc` (bandeau + plateforme) quand une plateforme est ouverte (Marchés publics, Calcul photométrique, CMS TALQ…) ; tant qu'un doigt touche l'écran la page suit les doigts (lecture du catalogue « Feuilleter ») ; retour en place au relâché. Écouteurs sur `window` en capture. Le lecteur PDF `#dsPdfView` garde son zoom à lui. La Gestion garde le sien (`fix-mobile.js?v=13`, même principe). |
+
+Mise en ligne : envoyer `assets/app.js`, le relire en ligne, PUIS changer `app.js?v=202612012300` → `app.js?v=202612021900` sur toutes les pages qui l'appellent (5 langues), puis vérifier une page par langue.
