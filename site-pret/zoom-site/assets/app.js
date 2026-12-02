@@ -3516,7 +3516,12 @@ window.__DS_CAT = { fr: {
           g.onload = function () { add(i + 1); }; g.onerror = function () { d.remove(); };
           g.src = base + ('0' + i).slice(-2) + '.webp?hq=3'; d.appendChild(g); box.appendChild(d); }
         add(1); };
-      im0.onerror = function () { if (V === me) pdfv(); }; im0.src = base + '01.webp?hq=3'; return; }
+      im0.onerror = function () { if (V === me) pdfv(); };
+      /* 2026-12-02 : les images de pages ne servent que si elles sont aussi récentes que le PDF ; sinon (catalogue mis à jour) on affiche le PDF lui-même */
+      Promise.all([fetch(href, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' }), fetch(base + '01.webp?hq=3', { method: 'HEAD', cache: 'no-store' })]).then(function (rs) {
+        var a = Date.parse(rs[0].headers.get('last-modified') || ''), b = Date.parse(rs[1].headers.get('last-modified') || '');
+        if (V !== me) return; if (rs[1].ok && !(a > b + 60000)) im0.src = base + '01.webp?hq=3'; else pdfv();
+      }).catch(function () { if (V === me) im0.src = base + '01.webp?hq=3'; }); return; }
     pdfv(); function pdfv() {
     pj().then(function (lib) { return lib.getDocument({ url: href, withCredentials: true, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144 }).promise; }).then(function (doc) { if (V !== me) { doc.destroy(); return; }
       me.doc = doc; box.innerHTML = ''; var W = Math.min(box.clientWidth - 16, 900), dpr = Math.min((window.devicePixelRatio || 1) * 1.5, 4), slots = [];

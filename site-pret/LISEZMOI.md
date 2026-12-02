@@ -161,3 +161,9 @@ Téléphone : quand on fait défiler, toucher une option n'ouvre plus rien. Un c
 | `gestion/fix-mobile.js` | `?v=13` | + verrou de défilement. |
 | `gestion/index.html` | en ligne | `fix-mobile.js?v=13` → `?v=14` (seule ligne qui change). |
 | `assets/app.js` (site) | `?v=202612012300` | Le fichier de `site-pret/zoom-site/` contient maintenant aussi le verrou (zoom élastique + verrou, une seule publication). |
+
+## Site : « Télécharger le PDF » montrait l'ancienne version du catalogue (ajouté à `site-pret/zoom-site/assets/app.js`)
+
+Cause : la visionneuse affiche les images de pages `/assets/img/pages/<CATALOGUE…>/p-NN.webp` (faites le 29/10/2026) au lieu du PDF (mis à jour le 29/11/2026) ; WhatsApp et e-mail envoient le PDF, donc la nouvelle version.
+Correction (bloc `view()` de la visionneuse) : comparaison de la date du PDF et de `p-01.webp` (requêtes HEAD) ; si le PDF est plus récent, la visionneuse affiche le PDF lui-même (pdf.js) ; sinon les images, comme avant.
+À faire plus tard (côté serveur, sur accord) : régénérer les images de pages des catalogues mis à jour pour retrouver l'affichage rapide — et changer `?hq=3` en `?hq=4` dans ce bloc, car ces images sont en cache 30 jours.
