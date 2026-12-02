@@ -48,6 +48,9 @@ h3{margin:4px 2px 10px;font-size:19px}
 .ico{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
 .ico button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ico button span{font-size:20px}.ico button.on{border-color:var(--o);background:#FFF1DE}
+.mode{display:flex;gap:6px;margin:2px 0 4px}.mode button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 4px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}.mode button.on{border-color:var(--o);background:#FFF1DE;color:var(--o2)}
+textarea.inp{font-family:inherit;min-height:64px;resize:vertical;font-size:15px}
+.freebtn{border:1.5px dashed var(--o);background:#FFFAF2;color:var(--o2);border-radius:11px;padding:11px;font-weight:800;width:100%;margin-top:8px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:90px;background:#1E252C;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;z-index:60;font-size:14px}
 /* ===== variantes ===== */
 /* 2 une page */
@@ -86,19 +89,30 @@ h3{margin:4px 2px 10px;font-size:19px}
 var CAP={1:'<b>1 · Étapes</b> — un écran par étape, barre du bas « Total + Suivant ».',2:'<b>2 · Une seule page</b> — 4 blocs qu\'on ouvre l\'un après l\'autre, tout sur la même page.',3:'<b>3 · Ticket</b> — gros total en haut, lignes comme un ticket, « + Article » en bas.',4:'<b>4 · Sur le devis</b> — on remplit directement le devis tel qu\'il sera imprimé.',5:'<b>5 · Rapide</b> — une seule case de recherche, quantités en un geste.',6:'<b>6 · Tableau</b> — tableau compact comme sur ordinateur, boutons fixes en haut.'};
 var CAT=[{r:'D-SLS-4-100W',d:'Luminaire de place',u:'Pièce',p:2450,w:100},{r:'LOTUS-60',d:'Lanterne LOTUS',u:'Pièce',p:1890,w:60},{r:'CTRL-SC32',d:'Smart Connect V3.2',u:'Pièce',p:970,w:0},{r:'MAT-8M',d:'Mât acier galvanisé 8 m',u:'Pièce',p:3200,w:0},{r:'POSE',d:'Pose et raccordement',u:'Forfait',p:350,w:0}];
 var CLI=['Commune Urbaine Casablanca','Hotel Sofitel Marrakech','Great Desert Works'];
-var S;function reset(){S={v:S?S.v:1,st:0,cl:'',lines:[],ht:false,imp:'',saved:'',send:false,cachet:true,ch:'wa',q:'',sel:null,qq:1,edit:-1}}
+var S;function reset(){S={v:S?S.v:1,st:0,cl:'',lines:[],free:false,fsheet:false,ht:false,imp:'',saved:'',send:false,cachet:true,ch:'wa',q:'',sel:null,qq:1,edit:-1}}
 reset();
 function fm(n){return Math.round(n).toLocaleString('fr-FR').replace(/ /g,' ')}
 function T(){var h=S.lines.reduce(function(a,l){return a+(l.q||0)*(l.p||0)},0),t=S.ht?0:h*.2;return {h:h,t:t,c:h+t,f:S.ht?h:h+t}}
 function des(l){return l.d+(l.w?' '+l.w+' W':'')}
+var UN=['Pièce','ml (mètre linéaire)','m²','m³','kg','Litre','Heure','Jour','Forfait','Lot','Ensemble'];
+function ush(u){return String(u||'Pièce').replace(' (mètre linéaire)','')}
+function unitSel(u){var known=UN.some(function(x){return ush(x)===ush(u)});return '<label class="lab">Unité</label><select class="inp" id="lu">'+UN.map(function(x){return '<option'+(ush(x)===ush(u)?' selected':'')+'>'+x+'</option>'}).join('')+'<option value="__autre"'+(!known&&u?' selected':'')+'>Autre…</option></select>'+(!known&&u?'<input class="inp" id="lu2" placeholder="Votre unité (ex. rouleau)" value="'+(u==='__autre'?'':u)+'" style="margin-top:6px">':'')}
 var ST=['Client','Articles','Totaux','Enregistrer','Envoyer'];
 function steps(){return '<div class="steps">'+ST.map(function(s,i){return '<button data-st="'+i+'" class="'+(i===S.st?'on':i<S.st?'done':'')+'"><i>'+(i<S.st?'✓':i+1)+'</i>'+s+'</button>'}).join('')+'</div>'}
 function clientBlock(){return '<label class="lab">Client</label><input class="inp" id="cl" placeholder="Tapez le nom du client" value="'+S.cl+'"><div class="chips" style="margin-top:8px">'+CLI.map(function(c){return '<button class="chip'+(S.cl===c?' on':'')+'" data-cl="'+c+'">'+c+'</button>'}).join('')+'</div><div class="note">Numéro client donné tout seul (CL-0042). Nouveau client : tapez simplement son nom.</div>'}
-function lineForm(){var l=S.sel||{};return '<label class="lab">Article (référence ou nom)</label><select class="inp" id="ar"><option value="">— Choisir dans le catalogue —</option>'+CAT.map(function(c,i){return '<option value="'+i+'"'+(S.sel&&S.sel.r===c.r?' selected':'')+'>'+c.r+' — '+c.d+'</option>'}).join('')+'</select>'
- +(S.sel&&S.sel.w!==0?'<label class="lab">⚡ Puissance (W)</label><input class="inp" id="lw" inputmode="decimal" placeholder="Tapez la puissance (ex. 60)" value="'+(l.w||'')+'">':'')
+function lineForm(){var l=S.sel||{};
+ var mode='<div class="mode"><button data-free="0" class="'+(S.free?'':'on')+'">📦 Catalogue</button><button data-free="1" class="'+(S.free?'on':'')+'">✏️ Hors catalogue</button></div>';
+ var top=S.free
+  ?'<label class="lab">Référence (facultatif)</label><input class="inp" id="lr" placeholder="ex. CABLE-3G2.5" value="'+(l.r||'')+'">'
+   +'<label class="lab">Désignation</label><input class="inp" id="ld" placeholder="ex. Câble 3G2,5 mm²" value="'+(l.d||'')+'">'
+   +'<label class="lab">Description (facultatif)</label><textarea class="inp" id="lx" placeholder="Détails, marque, couleur, conditions…">'+(l.x||'')+'</textarea>'
+  :'<label class="lab">Article du catalogue</label><select class="inp" id="ar"><option value="">— Choisir dans le catalogue —</option>'+CAT.map(function(c,i){return '<option value="'+i+'"'+(S.sel&&S.sel.r===c.r?' selected':'')+'>'+c.r+' — '+c.d+'</option>'}).join('')+'</select>'
+   +(S.sel&&S.sel.w!==0?'<label class="lab">⚡ Puissance (W)</label><input class="inp" id="lw" inputmode="decimal" placeholder="Tapez la puissance (ex. 60)" value="'+(l.w||'')+'">':'')
+   +(S.sel?'<label class="lab">Description (facultatif)</label><textarea class="inp" id="lx" placeholder="Détails ajoutés sur le devis">'+(l.x||'')+'</textarea>':'');
+ return mode+top+((S.free||S.sel)?unitSel(l.u):'')
  +'<div class="g2"><div><label class="lab">Quantité</label><input class="inp" id="lq" inputmode="decimal" placeholder="Qté" value="'+(l.q||'')+'"></div><div><label class="lab">Prix unitaire HT</label><input class="inp" id="lp" inputmode="decimal" placeholder="Prix" value="'+(l.p||'')+'"></div></div>'
  +'<button class="btn o w" data-a="addline" style="margin-top:12px">＋ Ajouter la ligne</button>'}
-function linesList(){if(!S.lines.length)return '<div class="note">Aucun article pour l\'instant.</div>';return S.lines.map(function(l,i){return '<div class="line"><b>'+des(l)+'</b><span class="t">'+fm(l.q*l.p)+'</span><small>'+l.r+' · '+l.q+' × '+fm(l.p)+'</small><button class="chip" data-del="'+i+'" style="justify-self:end;padding:3px 9px;font-size:12px">Retirer</button></div>'}).join('')}
+function linesList(){if(!S.lines.length)return '<div class="note">Aucun article pour l\'instant.</div>';return S.lines.map(function(l,i){return '<div class="line"><b>'+des(l)+'</b><span class="t">'+fm(l.q*l.p)+'</span><small>'+(l.r?l.r+' · ':'')+l.q+' '+ush(l.u)+' × '+fm(l.p)+(l.x?'<br><i>'+l.x+'</i>':'')+'</small><button class="chip" data-del="'+i+'" style="justify-self:end;padding:3px 9px;font-size:12px">Retirer</button></div>'}).join('')}
 function totBlock(){var t=T();return '<div class="seg" style="margin-bottom:10px"><button data-ht="0" class="'+(S.ht?'':'on')+'">Avec TVA (TTC)</button><button data-ht="1" class="'+(S.ht?'on':'')+'">Hors taxes (HT)</button></div>'
  +'<div class="card"><div class="tot"><span>Total HT</span><b>'+fm(t.h)+' MAD</b></div>'+(S.ht?'':'<div class="tot"><span>TVA 20 %</span><b>'+fm(t.t)+' MAD</b></div>')+'<div class="tot big"><span>'+(S.ht?'Total HT':'Total TTC')+'</span><span>'+fm(t.f)+' MAD</span></div></div>'
  +'<label class="lab">Le client impose un montant ? (facultatif)</label><div class="g2" style="grid-template-columns:1fr auto"><input class="inp" id="imp" inputmode="decimal" placeholder="ex. 80 000" value="'+S.imp+'"><button class="btn" data-a="imp">Calculer</button></div><div class="note">Les prix sont ajustés pour tomber exactement sur ce montant.</div>'}
@@ -134,21 +148,21 @@ V[4]=function(){var t=T(),ed=S.st===1||S.st===0;
 V[5]=function(){var q=S.q.toLowerCase(),res=q?CAT.filter(function(c){return (c.r+' '+c.d).toLowerCase().indexOf(q)>=0}):[];
  var top='<div class="body"><label class="lab">Client</label><div class="chips">'+CLI.map(function(c){return '<button class="chip'+(S.cl===c?' on':'')+'" data-cl="'+c+'">'+c+'</button>'}).join('')+'<button class="chip" data-st="0">＋ Autre</button></div>'+(S.st===0?'<input class="inp" id="cl" placeholder="Nom du nouveau client" value="'+S.cl+'" style="margin-top:8px">':'')
  +'<label class="lab">Ajouter un article</label><div class="sr"><input class="inp" id="q" placeholder="Tapez « lotus », « 100W », « mât »…" value="'+S.q+'"></div>'
- +(res.length&&!S.sel?'<div class="sug">'+res.map(function(c){return '<button data-pick="'+CAT.indexOf(c)+'"><b>'+c.r+'</b> — '+c.d+'<small>'+fm(c.p)+' MAD HT</small></button>'}).join('')+'</div>':'')
- +(S.sel?'<div class="card" style="margin-top:8px"><b>'+S.sel.r+' — '+S.sel.d+'</b>'+(S.sel.w!==0?'<label class="lab">⚡ Puissance (W)</label><input class="inp" id="lw" inputmode="decimal" placeholder="Tapez la puissance (ex. 60)" value="'+(S.sel.w||'')+'">':'')+'<div class="qtyrow"><span class="lab" style="margin:0">Qté</span><button class="chip" data-qq="-1">−</button><input class="inp" id="lq" inputmode="decimal" value="'+S.qq+'"><button class="chip" data-qq="1">＋</button></div><label class="lab">Prix unitaire HT</label><input class="inp" id="lp" inputmode="decimal" value="'+S.sel.p+'"><button class="btn o w" data-a="addline" style="margin-top:10px">＋ Ajouter</button></div>':'')
- +'<label class="lab">Lignes ('+S.lines.length+')</label>'+linesList()+'<details style="margin-top:10px"><summary class="note" style="font-weight:700">TVA / montant imposé</summary>'+totBlock()+'</details>'+(S.saved?'<div style="margin-top:10px">'+saveBlock()+'</div>':'')+'</div>';
+ +(res.length&&!S.sel&&!S.fsheet?'<div class="sug">'+res.map(function(c){return '<button data-pick="'+CAT.indexOf(c)+'"><b>'+c.r+'</b> — '+c.d+'<small>'+fm(c.p)+' MAD HT</small></button>'}).join('')+'</div>':'')
+ +(S.sel&&!S.fsheet?'<div class="card" style="margin-top:8px"><b>'+S.sel.r+' — '+S.sel.d+'</b>'+(S.sel.w!==0?'<label class="lab">⚡ Puissance (W)</label><input class="inp" id="lw" inputmode="decimal" placeholder="Tapez la puissance (ex. 60)" value="'+(S.sel.w||'')+'">':'')+unitSel(S.sel.u)+'<div class="qtyrow"><span class="lab" style="margin:0">Qté</span><button class="chip" data-qq="-1">−</button><input class="inp" id="lq" inputmode="decimal" value="'+S.qq+'"><button class="chip" data-qq="1">＋</button></div><label class="lab">Prix unitaire HT</label><input class="inp" id="lp" inputmode="decimal" value="'+S.sel.p+'"><button class="btn o w" data-a="addline" style="margin-top:10px">＋ Ajouter</button></div>':'')
+ +'<button class="freebtn" data-fs="1">✏️ Article hors catalogue (réf, désignation, unité…)</button>'+'<label class="lab">Lignes ('+S.lines.length+')</label>'+linesList()+'<details style="margin-top:10px"><summary class="note" style="font-weight:700">TVA / montant imposé</summary>'+totBlock()+'</details>'+(S.saved?'<div style="margin-top:10px">'+saveBlock()+'</div>':'')+'</div>';
  return top+bar(S.saved?'<button class="btn o" data-a="send">📤 Envoyer</button>':'<button class="btn g" data-a="save"'+((!S.cl||!S.lines.length)?' disabled style="opacity:.45"':'')+'>💾 Enregistrer</button>')};
 V[6]=function(){var t=T();
  return '<div class="tb"><button data-a="save" class="'+(S.saved?'':'o')+'">💾 '+(S.saved?S.saved:'Enregistrer')+'</button><button data-a="send" class="'+(S.saved?'o':'')+'">📤 Envoyer</button><button data-a="new">＋ Nouveau</button></div>'
  +'<div class="body" style="padding:10px"><div class="g2" style="grid-template-columns:1fr 1fr"><div><label class="lab">Client</label><input class="inp" id="cl" list="cll" placeholder="Client" value="'+S.cl+'"><datalist id="cll">'+CLI.map(function(c){return '<option value="'+c+'">'}).join('')+'</datalist></div><div><label class="lab">Type</label><div class="seg"><button data-ht="0" class="'+(S.ht?'':'on')+'">TTC</button><button data-ht="1" class="'+(S.ht?'on':'')+'">HT</button></div></div></div>'
  +'<table style="margin-top:10px"><tr><th>Article</th><th style="width:52px">Qté</th><th style="width:74px">PU HT</th><th class="r" style="width:70px">Total</th></tr>'
  +S.lines.map(function(l,i){return '<tr><td><b>'+l.r+'</b><br><small style="color:#888">'+des(l)+'</small></td><td><input data-lq="'+i+'" inputmode="decimal" value="'+l.q+'"></td><td><input data-lp="'+i+'" inputmode="decimal" value="'+l.p+'"></td><td class="r"><b>'+fm(l.q*l.p)+'</b></td></tr>'}).join('')
- +'<tr><td colspan="4"><select class="inp" id="ar6" style="min-height:40px;padding:8px;font-size:15px"><option value="">＋ Ajouter une ligne…</option>'+CAT.map(function(c,i){return '<option value="'+i+'">'+c.r+' — '+c.d+'</option>'}).join('')+'</select></td></tr></table>'
+ +'<tr><td colspan="4"><select class="inp" id="ar6" style="min-height:40px;padding:8px;font-size:15px"><option value="">＋ Ajouter une ligne…</option><option value="free">✏️ Article hors catalogue…</option>'+CAT.map(function(c,i){return '<option value="'+i+'">'+c.r+' — '+c.d+'</option>'}).join('')+'</select></td></tr></table>'
  +'<div class="card" style="margin-top:10px"><div class="tot"><span>Total HT</span><b>'+fm(t.h)+'</b></div>'+(S.ht?'':'<div class="tot"><span>TVA 20 %</span><b>'+fm(t.t)+'</b></div>')+'<div class="tot big"><span>'+(S.ht?'Total HT':'Total TTC')+'</span><span>'+fm(t.f)+' MAD</span></div></div>'
  +'<label class="lab">Montant imposé (facultatif)</label><div class="g2" style="grid-template-columns:1fr auto"><input class="inp" id="imp" inputmode="decimal" placeholder="ex. 80 000" value="'+S.imp+'"><button class="btn" data-a="imp">Calculer</button></div>'
  +(S.saved?'<div class="ok" style="margin-top:10px">✓ Devis '+S.saved+' enregistré</div>':'')+'</div>'};
 /* ---------- fenêtre d'envoi (même pour les 6) ---------- */
-function sendSheet(){var t=T();var rows=S.lines.map(function(l){return '<tr><td>'+l.r+'</td><td>'+des(l)+'</td><td class="r">'+l.q+'</td><td class="r">'+fm(l.p)+'</td><td class="r">'+fm(l.q*l.p)+'</td></tr>'}).join('');
+function sendSheet(){var t=T();var rows=S.lines.map(function(l){return '<tr><td>'+(l.r||'—')+'</td><td>'+des(l)+(l.x?'<br><i style="color:#888">'+l.x+'</i>':'')+'</td><td class="r">'+l.q+' '+ush(l.u)+'</td><td class="r">'+fm(l.p)+'</td><td class="r">'+fm(l.q*l.p)+'</td></tr>'}).join('');
  var CH={wa:['💬','WhatsApp','Envoyer sur WhatsApp'],em:['✉️','E-mail','Envoyer par e-mail'],sg:['✍️','Signature','Envoyer pour signature'],pr:['🖨️','Imprimer','Imprimer / PDF (1 page)']};
  return '<div class="sheet" data-close="send"><div class="in"><div class="grab"></div><h4>Envoyer '+S.saved+'<button class="chip" data-a="closesend">✕</button></h4><div class="note" style="margin:0 0 8px">Client : <b>'+S.cl+'</b></div>'
  +'<div class="a4"><div class="pg"><div class="hd"><span><b>LUSSOLIGHT</b><br>Casablanca</span><span style="text-align:right"><b>DEVIS</b><br>'+S.saved+'<br>'+S.cl+'</span></div><table><tr><th>Réf</th><th>Désignation</th><th class="r">Qté</th><th class="r">PU</th><th class="r">Total</th></tr>'+rows+'</table><div style="text-align:right;margin-top:5px">HT '+fm(t.h)+(S.ht?'':'<br>TVA '+fm(t.t))+'<br><b style="color:#C46A00">'+(S.ht?'TOTAL HT ':'TOTAL TTC ')+fm(t.f)+' MAD</b></div>'+(S.cachet?'<div class="qr"></div>':'')+'<div class="pgn">page 1 / 1</div></div></div>'
@@ -158,24 +172,27 @@ function sendSheet(){var t=T();var rows=S.lines.map(function(l){return '<tr><td>
  +'<button class="btn o w" data-a="go">'+CH[S.ch][2]+'</button></div></div>'}
 /* ---------- rendu & actions ---------- */
 function draw(){document.getElementById('pk').innerHTML=[1,2,3,4,5,6].map(function(i){return '<button data-v="'+i+'" class="'+(S.v===i?'on':'')+'">'+i+'</button>'}).join('');
- document.getElementById('cap').innerHTML=CAP[S.v];var a=document.getElementById('app');a.className='app v'+S.v;a.innerHTML=V[S.v]()+(S.send?sendSheet():'')}
+ document.getElementById('cap').innerHTML=CAP[S.v];var a=document.getElementById('app');a.className='app v'+S.v;a.innerHTML=V[S.v]()+(S.fsheet?'<div class="sheet" data-close="fs"><div class="in"><div class="grab"></div><h4>Article hors catalogue<button class="chip" data-fs="0">✕</button></h4>'+lineForm()+'</div></div>':'')+(S.send?sendSheet():'')}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function num(x){return parseFloat(String(x).replace(/\s/g,'').replace(',','.'))||0}
 function grab(){var c=document.getElementById('cl');if(c)S.cl=c.value.trim();var i=document.getElementById('imp');if(i)S.imp=i.value.trim();
- if(S.sel){var w=document.getElementById('lw'),q=document.getElementById('lq'),p=document.getElementById('lp');if(w)S.sel.w=num(w.value);if(q){S.sel.q=num(q.value);S.qq=S.sel.q||S.qq}if(p)S.sel.p=num(p.value)}}
+ if((S.free||S.fsheet)&&!S.sel)S.sel={r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''};
+ if(S.sel){['lr','ld','lx'].forEach(function(id){var e=document.getElementById(id);if(e)S.sel[{lr:'r',ld:'d',lx:'x'}[id]]=e.value.trim()});var u=document.getElementById('lu'),u2=document.getElementById('lu2');if(u)S.sel.u=u.value==='__autre'?(u2?u2.value.trim()||'__autre':'__autre'):u.value;var w=document.getElementById('lw'),q=document.getElementById('lq'),p=document.getElementById('lp');if(w)S.sel.w=w.value.trim()===''?'':num(w.value);if(q){S.sel.q=num(q.value);S.qq=S.sel.q||S.qq}if(p)S.sel.p=num(p.value)}}
 document.addEventListener('click',function(e){var b=e.target.closest('button,[data-st],.sheet');if(!b)return;var d=b.dataset;
- if(b.classList.contains('sheet')&&e.target===b){if(d.close==='send')S.send=false;else S.st=+d.close;draw();return}
+ if(b.classList.contains('sheet')&&e.target===b){if(d.close==='send')S.send=false;else if(d.close==='fs'){S.fsheet=false;S.free=false;S.sel=null}else S.st=+d.close;draw();return}
  if(!b.matches('button,[data-st]'))return;grab();
  if(d.v){S.v=+d.v;var keep=S;reset();S.v=keep.v;draw();scrollTo(0,0);return}
  if(d.st!=null){S.st=+d.st;draw();return}if(d.go!=null){S.st=+d.go;if(S.v===5&&S.st===1)S.st=1;draw();scrollTo(0,0);return}
  if(d.cl){S.cl=d.cl;if(S.v===1||S.v===2||S.v===3||S.v===4)S.st=1;draw();return}
  if(d.ht!=null){S.ht=d.ht==='1';draw();return}if(d.ca!=null){S.cachet=d.ca==='1';draw();return}if(d.ch){S.ch=d.ch;draw();return}
+ if(d.free!=null){S.free=d.free==='1';S.sel=S.free?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;draw();return}
+ if(d.fs!=null){S.fsheet=d.fs==='1';S.free=S.fsheet;S.sel=S.fsheet?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;draw();return}
  if(d.del!=null){S.lines.splice(+d.del,1);draw();return}
  if(d.pick!=null){var c=CAT[+d.pick];S.sel={r:c.r,d:c.d,u:c.u,p:c.p,w:c.w?'':0,q:1};S.qq=1;draw();return}
  if(d.qq){S.qq=Math.max(1,(S.qq||1)+(+d.qq));if(S.sel)S.sel.q=S.qq;draw();return}
  var a=d.a;
- if(a==='addline'){var s=S.sel;if(!s){toast('Choisissez un article');return}if(!s.q){toast('Tapez la quantité');return}if(!s.p){toast('Tapez le prix');return}S.lines.push({r:s.r,d:s.d,u:s.u,p:s.p,q:s.q,w:s.w||0});S.sel=null;S.q='';S.qq=1;toast('Ligne ajoutée');draw();return}
+ if(a==='addline'){var s=S.sel;if(!s){toast('Choisissez un article');return}if(S.free&&!s.d){toast('Tapez la désignation');return}if(s.u==='__autre'){toast('Tapez votre unité');return}if(!s.q){toast('Tapez la quantité');return}if(!s.p){toast('Tapez le prix');return}S.lines.push({r:s.r,d:s.d,u:s.u||'Pièce',p:s.p,q:s.q,w:s.w||0,x:s.x||''});S.sel=S.free?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;if(S.fsheet){S.fsheet=false;S.free=false;S.sel=null}S.q='';S.qq=1;toast('Ligne ajoutée');draw();return}
  if(a==='imp'){var m=num(S.imp),t=T();if(!m||!t.f){toast('Tapez le montant');return}var k=m/t.f;S.lines.forEach(function(l){l.p=Math.round(l.p*k*100)/100});var d2=m-T().f;if(Math.abs(d2)>=.01&&S.lines.length){var L=S.lines[S.lines.length-1];L.p=Math.round((L.p+d2/(S.ht?1:1.2)/L.q)*100)/100}toast('Prix ajustés : '+fm(T().f)+' MAD');draw();return}
  if(a==='save'){if(!S.cl||!S.lines.length){toast('Il manque le client ou un article');return}if(!S.saved)S.saved='D-2026-121';S.st=Math.max(S.st,3);toast('✓ Devis '+S.saved+' enregistré');draw();return}
  if(a==='send'){if(!S.saved){toast('Enregistrez d\'abord');return}S.send=true;draw();return}
@@ -185,11 +202,13 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,[da
 });
 document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='ar'||t.id==='ar6'){if(t.value===''){S.sel=null;draw();return}var c=CAT[+t.value];
+  if(t.id==='ar6'&&t.value==='free'){S.fsheet=true;S.free=true;S.sel={r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''};draw();return}
   if(t.id==='ar6'){S.lines.push({r:c.r,d:c.d,u:c.u,p:c.p,q:1,w:c.w});draw();return}
-  S.sel={r:c.r,d:c.d,u:c.u,p:'',w:c.w?'':0,q:''};draw();return}
+  S.sel={r:c.r,d:c.d,u:c.u,p:'',w:c.w?'':0,q:'',x:''};draw();return}
  if(t.dataset.lq!=null){S.lines[+t.dataset.lq].q=num(t.value);draw();return}
  if(t.dataset.lp!=null){S.lines[+t.dataset.lp].p=num(t.value);draw();return}
  if(t.id==='cl'){S.cl=t.value.trim();draw()}
+ if(t.id==='lu'){grab();draw()}
 });
 document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;S.sel=null;var p=e.target.selectionStart;draw();var q=document.getElementById('q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
 draw();
