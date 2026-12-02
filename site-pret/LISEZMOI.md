@@ -61,8 +61,9 @@ Versions dans `gestion/index.html` : `app.js?v=15.9.158` → `15.9.159`, `montan
 | `gestion/qr-docs.js` | `?v=2` | QR signé en bas à gauche par défaut ; choix « En bas à gauche / En bas à droite / Place 5 » dans Paramètres. |
 | `gestion/fix-mobile.js` | `?v=9` | Bouton PDF de l'aperçu téléphone : **une seule page** (avant : 2 pages, la 2e vide, avec les boutons Imprimer / Fermer dans le PDF). |
 | `gestion/cat-picker.js` | `?v=1` | « Puissance (W) » : plus de liste de boutons 20 W…120 W, une case libre pleine largeur « Tapez la puissance (ex. 60) ». |
-| `gestion/index.html` | en ligne | `app.js?v=15.9.161`, `qr-docs.js?v=3`, `fix-mobile.js?v=10`, `cat-picker.js?v=2` (seules ces 4 lignes changent). |
-| `gestion/manuel.html` | en ligne (`/gestion/manuel`) | Chapitre 06, « Remplir le devis » : phrase sur la case puissance libre et le PDF d'une page. |
+| `gestion/ui2026-gestion.css` | `?v=10` | Téléphone : menu plus étroit (212 px au lieu de 240, boutons 40 px), la page derrière ne défile plus quand le menu est ouvert ; tableau de bord « CA réel vs pipeline » sur une colonne, « Par devise » dans le cadre. |
+| `gestion/index.html` | en ligne | `app.js?v=15.9.161`, `qr-docs.js?v=3`, `fix-mobile.js?v=10`, `cat-picker.js?v=2`, `ui2026-gestion.css?v=11` (seules ces 5 lignes changent). |
+| `gestion/manuel.html` | en ligne (`/gestion/manuel`) | Chapitre 06, « Remplir le devis » : phrase sur la case puissance libre et le PDF d'une page. Chapitre 02, « Utiliser le menu » : phrase sur le menu stable au téléphone. |
 
-Ordre : les 4 scripts d'abord, les vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
+Ordre : les 4 scripts et la feuille de style d'abord, les vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
 Après la mise en ligne : Paramètres → QR signé → choisir « En bas à gauche » (le compte a encore l'ancienne « place »).
