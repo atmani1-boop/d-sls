@@ -77,3 +77,13 @@ Après la mise en ligne : Paramètres → QR signé → choisir « En bas à gau
 | `gestion/manuel.html` | en ligne | Chapitre 02, « Jour / nuit et plein écran » : une phrase sur le zoom. |
 
 Ordre : `fix-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
+
+## Gestion : menu « exemple 3 » (dossier `site-pret/menu-ex3/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/ui2026-gestion.css` | `?v=11` | Menu de gauche comme le menu du site (exemple 3) : une colonne, rond orange + pastille, titre + petite ligne (français ; masquée dans les autres langues), flèche ronde, nombre orange (ex. Devis), rubriques groupées dans un cadre arrondi. Téléphone (menu 330 px max) et ordinateur (236 px, inchangé), jour et nuit. CSS seulement, ajouté en fin de fichier. |
+| `gestion/index.html` | en ligne | `ui2026-gestion.css?v=11` → `?v=12` (seule ligne qui change). |
+| `gestion/manuel.html` | en ligne | Chapitre 02, « Utiliser le menu » : description du nouveau menu. |
+
+Ordre : `ui2026-gestion.css`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
