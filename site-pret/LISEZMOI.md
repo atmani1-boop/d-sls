@@ -52,3 +52,17 @@ Mesure (iPhone simulé) : Gestion chargée 3 fois → 1 fois, prête 6,4 s → 4
 | `gestion/devis-mobile.js` | `?v=2` | Téléphone : interrupteur et lien visibles à l'étape « Client », barre du bas « Total HT » en mode hors taxes. |
 
 Versions dans `gestion/index.html` : `app.js?v=15.9.158` → `15.9.159`, `montant-client.js?v=1` → `2`, `devis-mobile.js?v=2` → `3`. Phrase pour `gestion/manuel.html` : « Devis hors taxes : activez l'interrupteur “Devis hors taxes” à l'étape Client ; le devis n'a pas de TVA et le total est en HT. Si le client impose un montant, touchez “Le client impose un montant”. »
+
+## Gestion : devis propre sur téléphone (dossier `site-pret/devis-defauts/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/app.js` | `?v=15.9.160` | Aperçu / impression : page A4 `#dsA4` réduite à la largeur du téléphone (plus de page coupée) ; message d'envoi « HT » pour un devis hors taxes. |
+| `gestion/qr-docs.js` | `?v=2` | QR signé en bas à gauche par défaut ; choix « En bas à gauche / En bas à droite / Place 5 » dans Paramètres. |
+| `gestion/fix-mobile.js` | `?v=9` | Bouton PDF de l'aperçu téléphone : **une seule page** (avant : 2 pages, la 2e vide, avec les boutons Imprimer / Fermer dans le PDF). |
+| `gestion/cat-picker.js` | `?v=1` | « Puissance (W) » : plus de liste de boutons 20 W…120 W, une case libre pleine largeur « Tapez la puissance (ex. 60) ». |
+| `gestion/index.html` | en ligne | `app.js?v=15.9.161`, `qr-docs.js?v=3`, `fix-mobile.js?v=10`, `cat-picker.js?v=2` (seules ces 4 lignes changent). |
+| `gestion/manuel.html` | en ligne (`/gestion/manuel`) | Chapitre 06, « Remplir le devis » : phrase sur la case puissance libre et le PDF d'une page. |
+
+Ordre : les 4 scripts d'abord, les vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
+Après la mise en ligne : Paramètres → QR signé → choisir « En bas à gauche » (le compte a encore l'ancienne « place »).
