@@ -82,7 +82,7 @@ var CAPS={1:'<b>Parcours 1 choisi</b> — client avec son numéro, montant impos
 4:'<b>4 · Catalogue à toucher</b> — on touche les produits du catalogue pour les ajouter ; la quantité se règle dans la liste du dessous.',
 5:'<b>5 · Une seule page</b> — pas d\'étapes : client, produits et envoi l\'un sous l\'autre, le total reste collé en bas.'};
 var V=1,S;
-function init(){S={fi:0,fq:1,fp:null,fu:null,fdet:'',step:0,cli:'',ht:false,amtOpen:false,amt:'',amtU:'TTC',lines:[],cachet:true,mode:'Email',saved:false,ref:'D-2026-0'+(60+Math.floor(Math.random()*30))}}
+function init(){S={fi:0,fq:0,fp:null,fu:null,fdet:'',step:0,cli:'',ht:false,amtOpen:false,amt:'',amtU:'TTC',lines:[],cachet:true,mode:'Email',saved:false,ref:'D-2026-0'+(60+Math.floor(Math.random()*30))}}
 function fm(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2}).replace(/ /g,' ')}
 function tot(){var ht=S.lines.reduce(function(a,l){return a+l.q*l.p},0),tva=S.ht?0:ht*.2;return{ht:ht,tva:tva,ttc:ht+tva}}
 function amtV(){return parseFloat(String(S.amt).replace(/\s/g,'').replace(',','.'))||0}
@@ -105,11 +105,11 @@ function stepClient(){return '<div class="g2"><div class="f"><label>Réf devis</
 function lineHead(l,i){return '<div class="ln-h"><span><b>'+esc(l.r)+'</b><small>'+esc(l.d)+'</small>'+(l.det?'<span class="det">'+esc(l.det)+'</span>':'')+'</span><button class="del" data-del="'+i+'" aria-label="Supprimer">✕</button></div>'}
 function ltot(l){return '<div class="lt"><span>'+fm(l.q)+' '+(l.u||'Pièce')+' × '+fm(l.p)+(l.p0!=null&&Math.abs(l.p0-l.p)>.004?'<span class="was">'+fm(l.p0)+'</span>':'')+'</span><b>'+fm(l.q*l.p)+' MAD</b></div>'}
 function prodBtn(){return '<button class="btn pri" data-a="sheet" style="width:100%">＋ Ajouter un produit</button>'}
-function inlineAdd(){var c=CAT[S.fi||0],q=S.fq||1,p=S.fp!=null?S.fp:c.p,u=S.fu||uOf(c);
+function inlineAdd(){var c=CAT[S.fi||0],q=S.fq||0,p=S.fp!=null?S.fp:0,u=S.fu||uOf(c);
  return '<div class="card" style="border-color:var(--o)"><div style="font:800 16px system-ui;margin-bottom:8px">Premier article</div><div class="f"><label>Produit</label><select data-fi>'+CAT.map(function(x,k){return '<option value="'+k+'"'+(k===(S.fi||0)?' selected':'')+'>'+esc(x.r)+' — '+esc(x.d)+'</option>'}).join('')+'</select></div>'
  +'<div style="margin-top:10px">'+detBox(S.fdet,'data-fdet')+'</div><div class="mini" style="margin-top:10px">Type d\'article (unité)</div>'+unitRow(u,'data-fu')
- +'<div class="g2" style="margin-top:10px"><div><div class="mini">Quantité ('+u+')</div><div class="step"><button data-fd="-1">−</button><input inputmode="numeric" data-fq value="'+q+'"><button data-fd="1">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input inputmode="decimal" data-fp value="'+p+'"><span>MAD</span></div></div></div>'
- +'<div class="lt"><span>Total de la ligne</span><b>'+fm(q*p)+' MAD</b></div><button class="btn pri" data-a="fok" style="width:100%;margin-top:10px">Valider la ligne</button></div>'}
+ +'<div class="g2" style="margin-top:10px"><div><div class="mini">Quantité ('+u+')</div><div class="step"><button data-fd="-1">−</button><input inputmode="numeric" data-fq value="'+(q||'')+'" placeholder="Qté"><button data-fd="1">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input inputmode="decimal" data-fp value="'+(S.fp!=null?p:'')+'" placeholder="'+fm(c.p)+'"><span>MAD</span></div></div></div>'
+ +'<div class="lt"><span>Total de la ligne</span><b>'+(q&&S.fp!=null?fm(q*p)+' MAD':'—')+'</b></div><button class="btn pri" data-a="fok" style="width:100%;margin-top:10px">Valider la ligne</button></div>'}
 function goal(){var v=amtV();if(!v)return '';var t=tot(),cur=S.ht?t.ht:(S.amtU==='HT'?t.ht:t.ttc);return '<div class="okb">🎯 Montant du client : '+fm(v)+' '+((S.ht||S.amtU==='HT')?'HT':'TTC')+(S.lines.length?' — devis actuel : '+fm(cur)+(Math.abs(cur-v)<.01?' ✔':''):'')+'</div>'}
 function step2(){var L=S.lines,h=goal();if(!L.length&&V!==4)return h+inlineAdd();
  if(V===1){h=L.length?L.map(function(l,i){return '<div class="card">'+lineHead(l,i)+'<div class="g2" style="margin-top:8px"><div><div class="mini">Quantité</div><div class="step"><button data-dq="'+i+'" data-d="-1">−</button><input inputmode="numeric" data-q="'+i+'" value="'+l.q+'"><button data-dq="'+i+'" data-d="1">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input inputmode="decimal" data-p="'+i+'" value="'+l.p+'"><span>MAD</span></div></div></div>'+ltot(l)+'</div>'}).join(''):'<div class="empty">Aucun produit pour l\'instant.</div>';h+=prodBtn()}
@@ -150,9 +150,9 @@ function bind(){var m=document.getElementById('app');
  m.querySelectorAll('[data-fi]').forEach(function(e){e.onchange=function(){S.fi=+e.value;S.fp=null;S.fu=null;render()}});
  m.querySelectorAll('[data-fu]').forEach(function(b){b.onclick=function(){S.fu=b.dataset.fu;render()}});
  m.querySelectorAll('[data-fdet]').forEach(function(e){e.oninput=function(){S.fdet=e.value}});
- m.querySelectorAll('[data-fd]').forEach(function(b){b.onclick=function(){S.fq=Math.max(1,(S.fq||1)+(+b.dataset.fd));render()}});
- m.querySelectorAll('[data-fq]').forEach(function(e){e.onchange=function(){S.fq=Math.max(1,parseInt(e.value)||1);render()}});
- m.querySelectorAll('[data-fp]').forEach(function(e){e.onchange=function(){S.fp=Math.max(0,parseFloat(String(e.value).replace(',','.'))||0);render()}});
+ m.querySelectorAll('[data-fd]').forEach(function(b){b.onclick=function(){S.fq=Math.max(1,(S.fq||0)+(+b.dataset.fd));render()}});
+ m.querySelectorAll('[data-fq]').forEach(function(e){e.onchange=function(){S.fq=e.value===''?0:Math.max(1,parseInt(e.value)||1);render()}});
+ m.querySelectorAll('[data-fp]').forEach(function(e){e.onchange=function(){S.fp=e.value===''?null:Math.max(0,parseFloat(String(e.value).replace(',','.'))||0);render()}});
  m.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){S.cachet=b.dataset.c==='1';render()}});
  m.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;render()}});
  m.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var a=b.dataset.a;
@@ -160,20 +160,20 @@ function bind(){var m=document.getElementById('app');
   else if(a==='amt'){S.amtOpen=!S.amtOpen;render()}
   else if(a==='calc'){var i=document.querySelector('[data-k=amt]');if(i)S.amt=i.value;fit();render();toast(amtV()?'✔ Montant calculé':'Tapez un montant')}
   else if(a==='sheet')openSheet(-1);
-  else if(a==='fok'){var c=CAT[S.fi||0];S.lines.push({r:c.r,d:c.d,q:S.fq||1,p:S.fp!=null?S.fp:c.p,u:S.fu||uOf(c),det:S.fdet||''});S.fi=0;S.fq=1;S.fp=null;S.fu=null;S.fdet='';fit();toast('✔ Ligne ajoutée');render()}
+  else if(a==='fok'){var c=CAT[S.fi||0];if(!S.fq){toast('Tapez la quantité');return}if(S.fp==null){toast('Tapez le prix');return}S.lines.push({r:c.r,d:c.d,q:S.fq||1,p:S.fp!=null?S.fp:c.p,u:S.fu||uOf(c),det:S.fdet||''});S.fi=0;S.fq=0;S.fp=null;S.fu=null;S.fdet='';fit();toast('✔ Ligne ajoutée');render()}
   else if(a==='next'){if(S.step===0&&!S.cli){toast('Choisissez un client');return}if(S.step===1&&!S.lines.length){toast('Ajoutez au moins un produit');return}S.step++;render()}
   else if(a==='prev'){S.step--;render()}
   else if(a==='save'){var p=problem();if(p){toast(p);return}S.saved=true;render()}}})}
-function openSheet(i){var sh=document.getElementById('sheet'),bg=document.getElementById('sbg'),l=i>=0?S.lines[i]:null,ci=0,q=l?l.q:1,p=l?l.p:CAT[0].p,u=l?(l.u||'Pièce'):uOf(CAT[0]),det=l?(l.det||''):'';
+function openSheet(i){var sh=document.getElementById('sheet'),bg=document.getElementById('sbg'),l=i>=0?S.lines[i]:null,ci=0,q=l?l.q:0,p=l?l.p:null,u=l?(l.u||'Pièce'):uOf(CAT[0]),det=l?(l.det||''):'';
  function draw(){sh.innerHTML='<h3>'+(l?'Modifier la ligne':'Ajouter un produit')+'</h3>'+(l?'<div style="font-weight:800">'+esc(l.r)+'</div>':'<div class="f"><label>Produit</label><select id="sP">'+CAT.map(function(c,k){return '<option value="'+k+'"'+(k===ci?' selected':'')+'>'+esc(c.r)+' — '+esc(c.d)+'</option>'}).join('')+'</select></div>')
   +detBox(det,'id="sDet"')+'<div class="mini">Type d\'article (unité)</div>'+unitRow(u,'data-su')
-  +'<div class="g2"><div><div class="mini">Quantité ('+u+')</div><div class="step"><button id="qm">−</button><input id="sQ" inputmode="numeric" value="'+q+'"><button id="qp">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input id="sPr" inputmode="decimal" value="'+p+'"><span>MAD</span></div></div></div>'
-  +'<div class="lt"><span>Total de la ligne</span><b>'+fm(q*p)+' MAD</b></div><div class="g2"><button class="btn" id="sX">Annuler</button><button class="btn pri" id="sOk">Valider la ligne</button></div>';
-  var sp=document.getElementById('sP');if(sp)sp.onchange=function(){ci=+sp.value;p=CAT[ci].p;u=uOf(CAT[ci]);draw()};
+  +'<div class="g2"><div><div class="mini">Quantité ('+u+')</div><div class="step"><button id="qm">−</button><input id="sQ" inputmode="numeric" value="'+(q||'')+'" placeholder="Qté"><button id="qp">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input id="sPr" inputmode="decimal" value="'+(p==null?'':p)+'" placeholder="'+fm(l?l.p:CAT[ci].p)+'"><span>MAD</span></div></div></div>'
+  +'<div class="lt"><span>Total de la ligne</span><b>'+(q&&p!=null?fm(q*p)+' MAD':'—')+'</b></div><div class="g2"><button class="btn" id="sX">Annuler</button><button class="btn pri" id="sOk">Valider la ligne</button></div>';
+  var sp=document.getElementById('sP');if(sp)sp.onchange=function(){ci=+sp.value;u=uOf(CAT[ci]);draw()};
   sh.querySelectorAll('[data-su]').forEach(function(b){b.onclick=function(){u=b.dataset.su;draw()}});document.getElementById('sDet').oninput=function(e){det=e.target.value};
-  document.getElementById('qm').onclick=function(){q=Math.max(1,q-1);draw()};document.getElementById('qp').onclick=function(){q++;draw()};
-  document.getElementById('sQ').onchange=function(e){q=Math.max(1,parseInt(e.target.value)||1);draw()};document.getElementById('sPr').onchange=function(e){p=Math.max(0,parseFloat(String(e.target.value).replace(',','.'))||0);draw()};
-  document.getElementById('sX').onclick=close;document.getElementById('sOk').onclick=function(){if(l){l.q=q;l.p=p;l.u=u;l.det=det}else{var c=CAT[ci];var ex=S.lines.find(function(x){return x.r===c.r});if(ex){ex.q+=q;ex.p=p;ex.u=u;if(det)ex.det=det}else S.lines.push({r:c.r,d:c.d,q:q,p:p,u:u,det:det});toast('✔ Ligne ajoutée')}fit();close();render()}}
+  document.getElementById('qm').onclick=function(){q=Math.max(1,(q||1)-1);draw()};document.getElementById('qp').onclick=function(){q=(q||0)+1;draw()};
+  document.getElementById('sQ').onchange=function(e){q=e.target.value===''?0:Math.max(1,parseInt(e.target.value)||1);draw()};document.getElementById('sPr').onchange=function(e){p=e.target.value===''?null:Math.max(0,parseFloat(String(e.target.value).replace(',','.'))||0);draw()};
+  document.getElementById('sX').onclick=close;document.getElementById('sOk').onclick=function(){if(!q){toast('Tapez la quantité');return}if(p==null){toast('Tapez le prix');return}if(l){l.q=q;l.p=p;l.u=u;l.det=det}else{var c=CAT[ci];var ex=S.lines.find(function(x){return x.r===c.r});if(ex){ex.q+=q;ex.p=p;ex.u=u;if(det)ex.det=det}else S.lines.push({r:c.r,d:c.d,q:q,p:p,u:u,det:det});toast('✔ Ligne ajoutée')}fit();close();render()}}
  function close(){sh.classList.remove('on');bg.classList.remove('on')}
  bg.onclick=close;draw();sh.classList.add('on');bg.classList.add('on')}
 document.getElementById('steps').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;var s=+b.dataset.s;if(s>0&&!S.cli){toast('Choisissez un client');return}if(s>1&&!S.lines.length){toast('Ajoutez au moins un produit');return}S.step=s;render()};
