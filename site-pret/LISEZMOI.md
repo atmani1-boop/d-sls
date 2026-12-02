@@ -67,3 +67,13 @@ Versions dans `gestion/index.html` : `app.js?v=15.9.158` → `15.9.159`, `montan
 
 Ordre : les 4 scripts et la feuille de style d'abord, les vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
 Après la mise en ligne : Paramètres → QR signé → choisir « En bas à gauche » (le compte a encore l'ancienne « place »).
+
+## Gestion : zoom à deux doigts accroché en haut (dossier `site-pret/zoom-haut/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/fix-mobile.js` | `?v=10` | Dans la page du site, le zoom à deux doigts (code du site, `assets/app.js`) grossit la Gestion vers le bas : le haut reste accroché sous le bandeau D-SLS (avant : la Gestion glissait sous le bandeau). |
+| `gestion/index.html` | en ligne | `fix-mobile.js?v=10` → `?v=11` (seule ligne qui change). |
+| `gestion/manuel.html` | en ligne | Chapitre 02, « Jour / nuit et plein écran » : une phrase sur le zoom. |
+
+Ordre : `fix-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
