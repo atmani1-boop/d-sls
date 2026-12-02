@@ -58,6 +58,8 @@ textarea.inp{font-family:inherit;min-height:64px;resize:vertical;font-size:15px}
 .demo{display:flex;gap:6px;margin-top:6px}.demo button{flex:1;border:0;border-radius:9px;padding:9px 0;font-weight:900;font-size:15px;background:#2B323A;color:#fff}.demo button.stop{background:#B42318}
 .dcap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;background:#2B323A;color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14.5px;z-index:70;box-shadow:0 6px 18px rgba(0,0,0,.25)}.dcap b{color:#FFB347}
 .hl{outline:3px solid #FFB347!important;outline-offset:2px;border-radius:12px}
+.inp.err{border-color:#D92D20!important;background:#FFF5F4;box-shadow:0 0 0 3px rgba(217,45,32,.15)}
+.errbox{background:#FEF3F2;border:1.5px solid #FDA29B;color:#B42318;border-radius:11px;padding:10px 12px;font-weight:800;font-size:15px;margin-top:10px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:90px;background:#1E252C;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;z-index:60;font-size:14px}
 /* ===== variantes ===== */
 /* 2 une page */
@@ -96,7 +98,7 @@ textarea.inp{font-family:inherit;min-height:64px;resize:vertical;font-size:15px}
 var CAP={1:'<b>1 · Étapes</b> — un écran par étape, barre du bas « Total + Suivant ».',2:'<b>2 · Une seule page</b> — 4 blocs qu\'on ouvre l\'un après l\'autre, tout sur la même page.',3:'<b>3 · Ticket</b> — gros total en haut, lignes comme un ticket, « + Article » en bas.',4:'<b>4 · Sur le devis</b> — on remplit directement le devis tel qu\'il sera imprimé.',5:'<b>5 · Rapide</b> — une seule case de recherche, quantités en un geste.',6:'<b>6 · Tableau</b> — tableau compact comme sur ordinateur, boutons fixes en haut.'};
 var CAT=[{r:'D-SLS-4-100W',d:'Luminaire de place',u:'Pièce',p:2450,w:100},{r:'LOTUS-60',d:'Lanterne LOTUS',u:'Pièce',p:1890,w:60},{r:'CTRL-SC32',d:'Smart Connect V3.2',u:'Pièce',p:970,w:0},{r:'MAT-8M',d:'Mât acier galvanisé 8 m',u:'Pièce',p:3200,w:0},{r:'POSE',d:'Pose et raccordement',u:'Forfait',p:350,w:0}];
 var CLI=['Commune Urbaine Casablanca','Hotel Sofitel Marrakech','Great Desert Works'];
-var S;function reset(){S={v:S?S.v:1,st:0,cl:'',ref:'D-2026-002',date:'2026-12-02',dev:'MAD',etat:'En cours',ncl:false,nc:{},lines:[],free:false,fsheet:false,edit:-1,delask:-1,ht:false,imp:'',saved:'',send:false,cachet:true,ch:'wa',q:'',sel:null,qq:1,edit:-1}}
+var S;function reset(){S={v:S?S.v:1,st:0,cl:'',ref:'D-2026-002',date:'2026-12-02',dev:'MAD',etat:'En cours',ncl:false,nc:{},lines:[],free:false,fsheet:false,edit:-1,delask:-1,err:null,ht:false,imp:'',saved:'',send:false,cachet:true,ch:'wa',q:'',sel:null,qq:1,edit:-1}}
 reset();
 function fm(n){return Math.round(n).toLocaleString('fr-FR').replace(/ /g,' ')}
 function T(){var h=S.lines.reduce(function(a,l){return a+(l.q||0)*(l.p||0)},0),t=S.ht?0:h*.2;return {h:h,t:t,c:h+t,f:S.ht?h:h+t}}
@@ -167,7 +169,7 @@ V[5]=function(){var q=S.q.toLowerCase(),res=q?CAT.filter(function(c){return (c.r
  var top='<div class="body">'+(S.st===0||!S.cl?clientBlock()+(S.cl?'<button class="btn o w" data-go="1" style="margin-top:10px">OK</button>':''):'<div class="card" style="display:flex;align-items:center;gap:8px"><span style="flex:1"><b>'+S.ref+'</b> · '+S.cl+'<br><small style="color:var(--mut)">'+S.date.split('-').reverse().join('/')+' · '+S.dev+' · '+S.etat+'</small></span><button class="chip" data-st="0">Modifier</button></div>')
  +'<label class="lab">Ajouter un article</label><div class="sr"><input class="inp" id="q" placeholder="Tapez « lotus », « 100W », « mât »…" value="'+S.q+'"></div>'
  +(res.length&&!S.sel&&!S.fsheet?'<div class="sug">'+res.map(function(c){return '<button data-pick="'+CAT.indexOf(c)+'"><b>'+c.r+'</b> — '+c.d+'<small>'+fm(c.p)+' '+S.dev+' HT</small></button>'}).join('')+'</div>':'')
- +(S.sel&&!S.fsheet?'<div class="card" style="margin-top:8px"><b>'+S.sel.r+' — '+S.sel.d+'</b>'+(S.sel.w!==0?'<label class="lab">⚡ Puissance (W)</label><input class="inp" id="lw" inputmode="decimal" placeholder="Tapez la puissance (ex. 60)" value="'+(S.sel.w||'')+'">':'')+unitSel(S.sel.u)+'<div class="qtyrow"><span class="lab" style="margin:0">Qté</span><button class="chip" data-qq="-1">−</button><input class="inp" id="lq" inputmode="decimal" value="'+S.qq+'"><button class="chip" data-qq="1">＋</button></div><label class="lab">Prix unitaire HT</label><input class="inp" id="lp" inputmode="decimal" value="'+S.sel.p+'"><button class="btn o w" data-a="addline" style="margin-top:10px">＋ Ajouter</button></div>':'')
+ +(S.sel&&!S.fsheet?'<div class="card" style="margin-top:8px"><b>'+S.sel.r+' — '+S.sel.d+'</b>'+(S.sel.w!==0?'<label class="lab">⚡ Puissance (W)</label><input class="inp" id="lw" inputmode="decimal" placeholder="Tapez la puissance (ex. 60)" value="'+(S.sel.w||'')+'">':'')+unitSel(S.sel.u)+'<div class="qtyrow"><span class="lab" style="margin:0">Qté</span><button class="chip" data-qq="-1">−</button><input class="inp" id="lq" inputmode="decimal" value="'+S.qq+'"><button class="chip" data-qq="1">＋</button></div><label class="lab">Prix unitaire HT</label><input class="inp" id="lp" inputmode="decimal" placeholder="Prix" value="'+(S.sel.p||'')+'"><button class="btn o w" data-a="addline" style="margin-top:10px">＋ Ajouter</button></div>':'')
  +'<button class="freebtn" data-fs="1">✏️ Article hors catalogue (réf, désignation, unité…)</button>'+'<label class="lab">Lignes ('+S.lines.length+')</label>'+linesList()+'<details style="margin-top:10px"><summary class="note" style="font-weight:700">TVA / montant imposé</summary>'+totBlock()+'</details>'+(S.saved?'<div style="margin-top:10px">'+saveBlock()+'</div>':'')+'</div>';
  return top+bar(S.saved?'<button class="btn o" data-a="send">📤 Envoyer</button>':'<button class="btn g" data-a="save"'+((!S.cl||!S.lines.length)?' disabled style="opacity:.45"':'')+'>💾 Enregistrer</button>')};
 V[6]=function(){var t=T();
@@ -190,8 +192,9 @@ function sendSheet(){var t=T();var rows=S.lines.map(function(l){return '<tr><td>
  +'<div class="note" style="margin:0 0 8px">Message : « Bonjour, voici notre devis '+S.saved+' de '+fm(t.f)+' '+S.dev+' '+(S.ht?'HT':'TTC')+'. »</div>'
  +'<button class="btn o w" data-a="go">'+CH[S.ch][2]+'</button></div></div>'}
 /* ---------- rendu & actions ---------- */
+function showErr(){if(!S.err)return;S.err.ids=S.err.ids.filter(function(id){var e=document.getElementById(id);var v=String(e&&e.value||'').trim();if(id==='_')return true;return e&&(!v||((id==='lq'||id==='lp')&&!num(v)))});if(!S.err.ids.length){S.err=null;return}var first=null;S.err.ids.forEach(function(id){var e=document.getElementById(id);if(e){e.classList.add('err');if(!first)first=e}});var bs=document.querySelectorAll('[data-a="addline"]'),bt=bs[bs.length-1];if(bt){var box=document.createElement('div');box.className='errbox';box.textContent=S.err.msg;var host=bt.parentNode.classList.contains('g2')?bt.parentNode:bt;host.parentNode.insertBefore(box,host)}if(first){try{first.scrollIntoView({block:'center'});first.focus({preventScroll:true})}catch(x){}}}
 function draw(){document.getElementById('pk').innerHTML=[1,2,3,4,5,6].map(function(i){return '<button data-v="'+i+'" class="'+(S.v===i?'on':'')+'">'+i+'</button>'}).join('');
- document.getElementById('cap').innerHTML=CAP[S.v];var a=document.getElementById('app');a.className='app v'+S.v;a.innerHTML=V[S.v]()+(S.fsheet?'<div class="sheet" data-close="fs"><div class="in"><div class="grab"></div><h4>'+(S.edit>=0?'Modifier l\'article':'Article hors catalogue')+'<button class="chip" data-a="edx">✕</button></h4>'+lineForm()+'</div></div>':'')+(S.delask>=0&&S.lines[S.delask]?delSheet():'')+(S.send?sendSheet():'')}
+ document.getElementById('cap').innerHTML=CAP[S.v];var a=document.getElementById('app');a.className='app v'+S.v;a.innerHTML=V[S.v]()+(S.fsheet?'<div class="sheet" data-close="fs"><div class="in"><div class="grab"></div><h4>'+(S.edit>=0?'Modifier l\'article':'Article hors catalogue')+'<button class="chip" data-a="edx">✕</button></h4>'+lineForm()+'</div></div>':'')+(S.delask>=0&&S.lines[S.delask]?delSheet():'')+(S.send?sendSheet():'');showErr()}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function num(x){return parseFloat(String(x).replace(/\s/g,'').replace(',','.'))||0}
@@ -202,10 +205,11 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,[da
  if(b.classList.contains('sheet')&&e.target===b){if(d.close==='send')S.send=false;else if(d.close==='del')S.delask=-1;else if(d.close==='fs'){S.fsheet=false;S.free=false;S.sel=null;S.edit=-1}else S.st=+d.close;draw();return}
  if(!b.matches('button,[data-st],[data-ed]'))return;grab();
  if(d.v){S.v=+d.v;var keep=S;reset();S.v=keep.v;draw();scrollTo(0,0);return}
- if(d.st!=null){S.st=+d.st;draw();return}if(d.go!=null){S.st=+d.go;if(S.v===5&&S.st===1)S.st=1;draw();scrollTo(0,0);return}
+ if(d.st!=null){S.st=+d.st;draw();return}if(d.go!=null&&S.st===1&&+d.go===2&&(S.v===1||S.v===2)){var sl=S.sel;if(sl&&(sl.q||sl.p||sl.d&&S.free)){S.err={ids:['_'],msg:'⚠️ Cet article n\'est pas encore ajouté : touchez « Ajouter la ligne » avant « Suivant ».'};draw();return}if(!S.lines.length){S.err={ids:['_'],msg:'⚠️ Ajoutez au moins un article avant « Suivant ».'};draw();return}}
+ if(d.go!=null){S.err=null;S.st=+d.go;if(S.v===5&&S.st===1)S.st=1;draw();scrollTo(0,0);return}
  if(d.cl){S.cl=d.cl;if(S.v===1||S.v===2||S.v===3||S.v===4)S.st=1;draw();return}
  if(d.ht!=null){S.ht=d.ht==='1';draw();return}if(d.ca!=null){S.cachet=d.ca==='1';draw();return}if(d.ch){S.ch=d.ch;draw();return}
- if(d.free!=null){S.free=d.free==='1';var o=S.sel||{};S.sel=S.free?{r:S.edit>=0?o.r||'':'',d:S.edit>=0?o.d||'':'',u:o.u||'Pièce',p:S.edit>=0?o.p:'',q:S.edit>=0?o.q:'',w:0,x:o.x||''}:(S.edit>=0?null:null);draw();return}
+ if(d.free!=null){S.err=null;S.free=d.free==='1';var o=S.sel||{};S.sel=S.free?{r:S.edit>=0?o.r||'':'',d:S.edit>=0?o.d||'':'',u:o.u||'Pièce',p:S.edit>=0?o.p:'',q:S.edit>=0?o.q:'',w:0,x:o.x||''}:(S.edit>=0?null:null);draw();return}
  if(d.fs!=null){S.fsheet=d.fs==='1';S.free=S.fsheet;S.sel=S.fsheet?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;draw();return}
  if(d.ed!=null){var i=+d.ed,l=S.lines[i];S.edit=i;S.sel=JSON.parse(JSON.stringify(l));S.free=!CAT.some(function(c){return c.r===l.r&&c.d===l.d});
   if(S.v===5||S.v===6){S.fsheet=true}else{S.st=1}draw();setTimeout(function(){var e=document.getElementById('edb');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},30);return}
@@ -218,8 +222,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,[da
  if(a==='newcl'){S.ncl=!S.ncl;S.nc={n:S.cl&&CLI.indexOf(S.cl)<0?S.cl:''};draw();return}
  if(a==='nclx'){S.ncl=false;draw();return}
  if(a==='nclok'){if(!S.nc.n){toast('Tapez le nom du client');return}if(CLI.indexOf(S.nc.n)<0)CLI.push(S.nc.n);S.cl=S.nc.n;S.ncl=false;toast('✓ Client CL-0043 créé');draw();return}
- if(a==='edx'){if(S.v===4&&S.edit>=0)S.st=3;S.edit=-1;S.sel=null;S.free=false;S.fsheet=false;draw();return}
- if(a==='addline'){var s=S.sel;if(!s){toast('Choisissez un article');return}if(S.free&&!s.d){toast('Tapez la désignation');return}if(s.u==='__autre'){toast('Tapez votre unité');return}if(!s.q){toast('Tapez la quantité');return}if(!s.p){toast('Tapez le prix');return}var L1={r:s.r,d:s.d,u:s.u||'Pièce',p:s.p,q:s.q,w:s.w||0,x:s.x||''};if(S.edit>=0){S.lines[S.edit]=L1;S.edit=-1;S.sel=null;S.free=false;S.fsheet=false;if(S.v===4)S.st=3;toast('✓ Ligne modifiée');draw();return}S.lines.push(L1);S.sel=S.free?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;if(S.fsheet){S.fsheet=false;S.free=false;S.sel=null}S.q='';S.qq=1;toast('Ligne ajoutée');draw();return}
+ if(a==='edx'){S.err=null;if(S.v===4&&S.edit>=0)S.st=3;S.edit=-1;S.sel=null;S.free=false;S.fsheet=false;draw();return}
+ if(a==='addline'){var s=S.sel,ms=[],ids=[];if(!s){ms.push('l\'article');ids.push('ar')}else{if(S.free&&!s.d){ms.push('la désignation');ids.push('ld')}if(s.u==='__autre'){ms.push('l\'unité');ids.push('lu2')}if(!s.q){ms.push('la quantité');ids.push('lq')}if(!s.p){ms.push('le prix');ids.push('lp')}}
+  if(ms.length){S.err={ids:ids,msg:'⚠️ Il manque : '+ms.join(', ').replace(/, ([^,]*)$/,' et $1')+'.'};draw();return}S.err=null;var L1={r:s.r,d:s.d,u:s.u||'Pièce',p:s.p,q:s.q,w:s.w||0,x:s.x||''};if(S.edit>=0){S.lines[S.edit]=L1;S.edit=-1;S.sel=null;S.free=false;S.fsheet=false;if(S.v===4)S.st=3;toast('✓ Ligne modifiée');draw();return}S.lines.push(L1);S.sel=S.free?{r:'',d:'',u:'Pièce',p:'',q:'',w:0,x:''}:null;if(S.fsheet){S.fsheet=false;S.free=false;S.sel=null}S.q='';S.qq=1;toast('Ligne ajoutée');draw();return}
  if(a==='imp'){var m=num(S.imp),t=T();if(!m||!t.f){toast('Tapez le montant');return}var k=m/t.f;S.lines.forEach(function(l){l.p=Math.round(l.p*k*100)/100});var d2=m-T().f;if(Math.abs(d2)>=.01&&S.lines.length){var L=S.lines[S.lines.length-1];L.p=Math.round((L.p+d2/(S.ht?1:1.2)/L.q)*100)/100}toast('Prix ajustés : '+fm(T().f)+' '+S.dev+'');draw();return}
  if(a==='save'){if(!S.cl||!S.lines.length){toast('Il manque le client ou un article');return}if(!S.saved)S.saved=S.ref||'D-2026-002';S.st=Math.max(S.st,3);toast('✓ Devis '+S.saved+' enregistré');draw();return}
  if(a==='send'){if(!S.saved){toast('Enregistrez d\'abord');return}S.send=true;draw();return}
@@ -237,7 +242,7 @@ document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='cl'){S.cl=t.value.trim();draw()}
  if(t.id==='lu'||t.id==='dv'||t.id==='et'||t.id==='rf'||t.id==='dt'){grab();draw()}
 });
-document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;S.sel=null;var p=e.target.selectionStart;draw();var q=document.getElementById('q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
+document.addEventListener('input',function(e){if(S.err&&e.target.classList.contains('err')){e.target.classList.remove('err');S.err.ids=S.err.ids.filter(function(x){return x!==e.target.id});if(!S.err.ids.length){S.err=null;var bx=document.querySelector('.errbox');if(bx)bx.remove()}}if(e.target.id==='q'){S.q=e.target.value;S.sel=null;var p=e.target.selectionStart;draw();var q=document.getElementById('q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
 draw();
 /* ---------- démo automatique ---------- */
 var DM=null;
