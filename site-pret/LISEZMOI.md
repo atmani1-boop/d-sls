@@ -151,3 +151,13 @@ Ordre : `ui2026-gestion.css`, le vérifier en ligne, PUIS `index.html`.
 | `assets/app.js` | `?v=202612012300` | Seul le bloc « 2026-11-07 — téléphone : zoom en pinçant » (M15) est remplacé. Avant : il n'agrandissait que `#page`, sans pouvoir se déplacer, et ne se déclenchait pas sur l'accueil (l'animation 3D gardait les doigts). Maintenant (téléphone ≤ 1024 px) : deux doigts agrandissent TOUTE la page — bandeau `.topbar` + `#page` + pied ensemble, ou `#dsSc` (bandeau + plateforme) quand une plateforme est ouverte (Marchés publics, Calcul photométrique, CMS TALQ…) ; tant qu'un doigt touche l'écran la page suit les doigts (lecture du catalogue « Feuilleter ») ; retour en place au relâché. Écouteurs sur `window` en capture. Le lecteur PDF `#dsPdfView` garde son zoom à lui. La Gestion garde le sien (`fix-mobile.js?v=13`, même principe). |
 
 Mise en ligne : envoyer `assets/app.js`, le relire en ligne, PUIS changer `app.js?v=202612012300` → `app.js?v=202612021900` sur toutes les pages qui l'appellent (5 langues), puis vérifier une page par langue.
+
+## Verrou de défilement (Gestion : `site-pret/verrou-defilement/` ; site : ajouté à `site-pret/zoom-site/assets/app.js`)
+
+Téléphone : quand on fait défiler, toucher une option n'ouvre plus rien. Un clic est annulé si la page défilait dans les 220 ms avant le toucher (le toucher qui arrête un défilement lancé), si le doigt a bougé de plus de 10 px, ou pendant un geste à deux doigts. Les cases de saisie restent utilisables. Bloc ajouté en fin de fichier.
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/fix-mobile.js` | `?v=13` | + verrou de défilement. |
+| `gestion/index.html` | en ligne | `fix-mobile.js?v=13` → `?v=14` (seule ligne qui change). |
+| `assets/app.js` (site) | `?v=202612012300` | Le fichier de `site-pret/zoom-site/` contient maintenant aussi le verrou (zoom élastique + verrou, une seule publication). |

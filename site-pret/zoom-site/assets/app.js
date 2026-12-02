@@ -3686,3 +3686,33 @@ window.__dsPinch2 = function (box, root) { if (!box || box.__dsPinch2) return; r
   function go() { var S = F.querySelector('.flip-stage'); if (!S) return;
     window.__dsPinch2(S, F); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
+
+/* 2026-12-02 : « verrou de défilement » (téléphone) — quand on fait défiler, toucher une option n'ouvre rien.
+   Un toucher n'agit que si le doigt est resté immobile (moins de 10 px) et que la page ne défilait pas juste avant
+   (le toucher qui arrête un défilement lancé ne compte pas). Les cases de saisie restent utilisables. */
+(function () {
+  if (window.__dsTapLock) return; window.__dsTapLock = 1;
+  var lastScroll = 0, st = null, lastEnd = 0, block = false, MOVE = 10;
+  function noteScroll() { lastScroll = Date.now(); }
+  function watch(d) { try { if (d && !d.__dsTapLockS) { d.__dsTapLockS = 1; d.addEventListener('scroll', noteScroll, { capture: true, passive: true }); } } catch (e) {} }
+  watch(document); try { if (window.parent !== window) watch(window.parent.document); } catch (e) {}
+  setInterval(function () { [].forEach.call(document.querySelectorAll('iframe'), function (f) { try { watch(f.contentDocument); } catch (e) {} }); }, 1500);
+  function isField(t) { return t && t.closest && t.closest('input,textarea,select,[contenteditable="true"],label'); }
+  addEventListener('touchstart', function (e) {
+    if (e.touches.length > 1) { block = true; st = null; return; }
+    var t = e.touches[0]; st = { x: t.clientX, y: t.clientY, moved: false, stopper: Date.now() - lastScroll < 220 };
+  }, { capture: true, passive: true });
+  addEventListener('touchmove', function (e) {
+    if (!st || !e.touches.length) return; var t = e.touches[0];
+    if (Math.abs(t.clientX - st.x) > MOVE || Math.abs(t.clientY - st.y) > MOVE) st.moved = true;
+  }, { capture: true, passive: true });
+  addEventListener('touchend', function (e) {
+    if (e.touches && e.touches.length) return;
+    block = block || !!(st && (st.moved || st.stopper || Date.now() - lastScroll < 120)); lastEnd = Date.now(); st = null;
+    if (block) setTimeout(function () { block = false; }, 650);
+  }, { capture: true, passive: true });
+  addEventListener('click', function (e) {
+    if (!block || Date.now() - lastEnd > 700 || isField(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); block = false;
+  }, true);
+})();
