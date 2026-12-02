@@ -42,3 +42,11 @@ Puis `app.js?v=202612011910` → nouvelle version sur toutes les pages qui l'app
 | `gestion/guard.js` (base `?v=2`) | Un fichier externe (CDN) qui ne répond pas ne relance plus toute la Gestion. Puis `guard.js?v=2` → `?v=3` dans `gestion/index.html`. |
 
 Mesure (iPhone simulé) : Gestion chargée 3 fois → 1 fois, prête 6,4 s → 4,8 s, 1 972 Ko → 1 315 Ko.
+
+## Gestion : devis hors taxes (dossier `site-pret/devis-ht/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/app.js` | `?v=15.9.158` | Nouveau devis : liste « Montants » (Avec TVA (TTC) / Hors taxes (HT seul)). En HT seul : TVA à 0, total affiché « Total hors taxes (HT) », enregistré `ht_only:true`, impression / PDF / aperçu d'envoi sans ligne TVA, « Arrêté … HT ». Même logique que le BL hors taxes existant. |
+
+Puis `app.js?v=15.9.158` → `?v=15.9.159` dans `gestion/index.html`, et une phrase dans `gestion/manuel.html`.
