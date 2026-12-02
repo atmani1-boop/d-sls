@@ -71,7 +71,7 @@ var CAPS={1:'<b>1 · Cartes avec + / −</b> — chaque ligne est une carte : qu
 4:'<b>4 · Catalogue à toucher</b> — on touche les produits du catalogue pour les ajouter ; la quantité se règle dans la liste du dessous.',
 5:'<b>5 · Une seule page</b> — pas d\'étapes : client, produits et envoi l\'un sous l\'autre, le total reste collé en bas.'};
 var V=1,S;
-function init(){S={step:0,cli:'',ht:false,amtOpen:false,amt:'',amtU:'TTC',lines:[],cachet:true,mode:'Email',saved:false,ref:'D-2026-0'+(60+Math.floor(Math.random()*30))}}
+function init(){S={fi:0,fq:1,fp:null,step:0,cli:'',ht:false,amtOpen:false,amt:'',amtU:'TTC',lines:[],cachet:true,mode:'Email',saved:false,ref:'D-2026-0'+(60+Math.floor(Math.random()*30))}}
 function fm(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2}).replace(/ /g,' ')}
 function tot(){var ht=S.lines.reduce(function(a,l){return a+l.q*l.p},0),tva=S.ht?0:ht*.2;return{ht:ht,tva:tva,ttc:ht+tva}}
 function fit(){var v=parseFloat(String(S.amt).replace(/\s/g,'').replace(',','.'))||0;if(!v||!S.lines.length)return;var target=(S.ht||S.amtU==='HT')?v:v/1.2,cur=tot().ht;if(cur<=0)return;var f=target/cur;S.lines.forEach(function(l){l.p=Math.round(l.p*f*100)/100})}
@@ -90,7 +90,11 @@ function stepClient(){return '<div class="g2"><div class="f"><label>Réf devis</
 function lineHead(l,i){return '<div class="ln-h"><span><b>'+esc(l.r)+'</b><small>'+esc(l.d)+'</small></span><button class="del" data-del="'+i+'" aria-label="Supprimer">✕</button></div>'}
 function ltot(l){return '<div class="lt"><span>'+fm(l.q)+' × '+fm(l.p)+'</span><b>'+fm(l.q*l.p)+' MAD</b></div>'}
 function prodBtn(){return '<button class="btn pri" data-a="sheet" style="width:100%">＋ Ajouter un produit</button>'}
-function step2(){var L=S.lines,h='';
+function inlineAdd(){var c=CAT[S.fi||0],q=S.fq||1,p=S.fp!=null?S.fp:c.p;
+ return '<div class="card" style="border-color:var(--o)"><div style="font:800 16px system-ui;margin-bottom:8px">Premier article</div><div class="f"><label>Produit</label><select data-fi>'+CAT.map(function(x,k){return '<option value="'+k+'"'+(k===(S.fi||0)?' selected':'')+'>'+esc(x.r)+' — '+esc(x.d)+'</option>'}).join('')+'</select></div>'
+ +'<div class="g2" style="margin-top:10px"><div><div class="mini">Quantité</div><div class="step"><button data-fd="-1">−</button><input inputmode="numeric" data-fq value="'+q+'"><button data-fd="1">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input inputmode="decimal" data-fp value="'+p+'"><span>MAD</span></div></div></div>'
+ +'<div class="lt"><span>Total de la ligne</span><b>'+fm(q*p)+' MAD</b></div><button class="btn pri" data-a="fok" style="width:100%;margin-top:10px">Valider la ligne</button></div>'}
+function step2(){var L=S.lines,h='';if(!L.length&&V!==4)return inlineAdd();
  if(V===1){h=L.length?L.map(function(l,i){return '<div class="card">'+lineHead(l,i)+'<div class="g2" style="margin-top:8px"><div><div class="mini">Quantité</div><div class="step"><button data-dq="'+i+'" data-d="-1">−</button><input inputmode="numeric" data-q="'+i+'" value="'+l.q+'"><button data-dq="'+i+'" data-d="1">+</button></div></div><div><div class="mini">Prix U. HT</div><div class="pin"><input inputmode="decimal" data-p="'+i+'" value="'+l.p+'"><span>MAD</span></div></div></div>'+ltot(l)+'</div>'}).join(''):'<div class="empty">Aucun produit pour l\'instant.</div>';h+=prodBtn()}
  if(V===2){h=L.length?'<table class="tbl"><thead><tr><th>Produit</th><th style="width:64px">Qté</th><th style="width:96px">Prix U.</th><th style="text-align:right">Total</th><th></th></tr></thead><tbody>'+L.map(function(l,i){return '<tr><td><b style="font-size:13px">'+esc(l.r)+'</b></td><td><input inputmode="numeric" data-q="'+i+'" value="'+l.q+'"></td><td><input inputmode="decimal" data-p="'+i+'" value="'+l.p+'"></td><td class="num" style="text-align:right;font-weight:800">'+fm(l.q*l.p)+'</td><td><button class="del" data-del="'+i+'">✕</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Aucun produit pour l\'instant.</div>';h+=prodBtn()}
  if(V===3){h=L.length?L.map(function(l,i){return '<div class="card">'+lineHead(l,i)+ltot(l)+'<button class="link" data-edit="'+i+'" style="margin-top:6px">✎ Modifier quantité / prix</button></div>'}).join(''):'<div class="empty">Touchez « Ajouter un produit » en bas.</div>';h+='<div class="sticky-add">'+prodBtn()+'</div>'}
@@ -126,12 +130,17 @@ function bind(){var m=document.getElementById('app');
  m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){S.lines.splice(+b.dataset.del,1);fit();render()}});
  m.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){add(CAT[+b.dataset.cat],1);render()}});
  m.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){openSheet(+b.dataset.edit)}});
+ m.querySelectorAll('[data-fi]').forEach(function(e){e.onchange=function(){S.fi=+e.value;S.fp=null;render()}});
+ m.querySelectorAll('[data-fd]').forEach(function(b){b.onclick=function(){S.fq=Math.max(1,(S.fq||1)+(+b.dataset.fd));render()}});
+ m.querySelectorAll('[data-fq]').forEach(function(e){e.onchange=function(){S.fq=Math.max(1,parseInt(e.value)||1);render()}});
+ m.querySelectorAll('[data-fp]').forEach(function(e){e.onchange=function(){S.fp=Math.max(0,parseFloat(String(e.value).replace(',','.'))||0);render()}});
  m.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){S.cachet=b.dataset.c==='1';render()}});
  m.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;render()}});
  m.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var a=b.dataset.a;
   if(a==='ht'){S.ht=!S.ht;if(S.ht)S.amtU='HT';fit();render()}
   else if(a==='amt'){S.amtOpen=!S.amtOpen;render()}
   else if(a==='sheet')openSheet(-1);
+  else if(a==='fok'){var c=CAT[S.fi||0];S.lines.push({r:c.r,d:c.d,q:S.fq||1,p:S.fp!=null?S.fp:c.p});S.fi=0;S.fq=1;S.fp=null;fit();toast('✔ Ligne ajoutée');render()}
   else if(a==='next'){if(S.step===0&&!S.cli){toast('Choisissez un client');return}if(S.step===1&&!S.lines.length){toast('Ajoutez au moins un produit');return}S.step++;render()}
   else if(a==='prev'){S.step--;render()}
   else if(a==='save'){var p=problem();if(p){toast(p);return}S.saved=true;render()}}})}
