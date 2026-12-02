@@ -87,3 +87,13 @@ Ordre : `fix-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.
 | `gestion/manuel.html` | en ligne | Chapitre 02, « Utiliser le menu » : description du nouveau menu. |
 
 Ordre : `ui2026-gestion.css`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
+
+## Gestion : devis téléphone « exemple 1 » (dossier `site-pret/devis-ex1/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/devis-mobile.js` | `?v=4` | Téléphone (devis et facture) : 5 étapes Client / Articles / Totaux / Enregistrer / Envoyer ; bouton « ‹ Retour » ; HT et montant imposé passent à l'étape Totaux ; aperçu du PDF à l'étape Enregistrer ; après l'enregistrement la fenêtre d'envoi (WhatsApp, e-mail, signature, imprimer) s'ouvre seule ; case manquante en rouge + message qui reste ; « Suivant » bloqué si un article tapé n'est pas ajouté ou s'il n'y a aucun article ; confirmation avant « Retirer » (aussi sur PC) ; unités en plus (ml, m², m³, kg, litre, heure, jour, forfait, ensemble). PC inchangé sinon. |
+| `gestion/index.html` | en ligne | `devis-mobile.js?v=4` → `?v=5` (seule ligne qui change). |
+| `gestion/manuel.html` | en ligne | Chapitre 06, « Remplir le devis » : description des 5 étapes. |
+
+Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
