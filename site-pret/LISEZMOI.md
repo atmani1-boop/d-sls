@@ -134,3 +134,12 @@ Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`.
 | `gestion/index.html` | en ligne | `fix-mobile.js?v=12` → `?v=13` (seule ligne qui change). |
 
 Ordre : `fix-mobile.js`, le vérifier en ligne, PUIS `index.html`.
+
+## Gestion : aperçu encadré comme les boutons (dossier `site-pret/apercu-cadre/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/ui2026-gestion.css` | `?v=12` | Aperçu du document (fenêtre « Envoyer », étape « Enregistrer », grand aperçu) : contour foncé fin + coins arrondis 12 px, comme les boutons. CSS ajouté en fin de fichier. |
+| `gestion/index.html` | en ligne | `ui2026-gestion.css?v=12` → `?v=13` (seule ligne qui change). |
+
+Ordre : `ui2026-gestion.css`, le vérifier en ligne, PUIS `index.html`.
