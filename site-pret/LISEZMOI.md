@@ -107,3 +107,12 @@ Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manue
 | `gestion/manuel.html` | en ligne | Chapitre 06 : une phrase sur ces 3 ajouts. |
 
 Ordre : `devis-mobile.js`, le vérifier en ligne, PUIS `index.html`, puis `manuel.html`.
+
+## Gestion : QR signé en bas à gauche (dossier `site-pret/qr-bas-gauche/`)
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `gestion/qr-docs.js` | `?v=3` | L'ancienne place enregistrée en haut à droite (x 170.5, y 14 — sur l'adresse de l'en-tête) n'est plus suivie d'office : QR signé en bas à gauche. Elle ne revient que si « Place 5 » est choisie de nouveau dans Paramètres (marque `qr_place_ok`). Aucune donnée modifiée. |
+| `gestion/index.html` | en ligne | `qr-docs.js?v=3` → `?v=4` (seule ligne qui change). |
+
+Ordre : `qr-docs.js`, le vérifier en ligne, PUIS `index.html`.
