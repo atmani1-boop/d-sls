@@ -72,7 +72,7 @@ Après la mise en ligne : Paramètres → QR signé → choisir « En bas à gau
 
 | Fichier | Base en ligne | Changement |
 |---|---|---|
-| `gestion/fix-mobile.js` | `?v=10` | Dans la page du site, le zoom à deux doigts (code du site, `assets/app.js`) grossissait seulement la Gestion, qui passait sous le bandeau. Maintenant le bandeau D-SLS et la Gestion grossissent ensemble (le conteneur `#dsSc` du site est agrandi, haut de l'écran fixe) ; au relâchement tout revient en place. |
+| `gestion/fix-mobile.js` | `?v=10` | Dans la page du site, le zoom à deux doigts (code du site, `assets/app.js`) grossissait seulement la Gestion, qui passait sous le bandeau. Maintenant le bandeau D-SLS et la Gestion grossissent ensemble (le conteneur `#dsSc` du site est agrandi, haut de l'écran fixe) ; au relâchement tout revient en place. Et : téléphone, bouton « Envoyer / Imprimer » — la visionneuse ne s'ouvre plus par-dessus la fenêtre d'envoi (son aperçu `#sv2Frame` est dessiné normalement), donc le choix Email / WhatsApp / Signature / Imprimer est de nouveau visible ; « Imprimer » ouvre toujours la visionneuse. |
 | `gestion/index.html` | en ligne | `fix-mobile.js?v=10` → `?v=11` (seule ligne qui change). |
 | `gestion/manuel.html` | en ligne | Chapitre 02, « Jour / nuit et plein écran » : une phrase sur le zoom. |
 

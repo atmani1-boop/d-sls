@@ -248,6 +248,9 @@
     if (typeof window.generateDocFromView !== 'function' || window.generateDocFromView.__fm) return;
     var orig = window.generateDocFromView;
     var f = async function () {
+      /* 2026-12-02 : aperçu de la fenêtre « Envoyer / Imprimer » (cadre #sv2Frame) : on la laisse dessiner son aperçu elle-même,
+         sinon la visionneuse téléphone s'ouvrait par-dessus et on ne voyait plus le choix WhatsApp / e-mail / imprimer */
+      try { if (document.getElementById('sv2Frame') && /contentWindow/.test(String(window.open))) return await orig.apply(this, arguments); } catch (e) {}
       var wo = window.open, buf = '', title = '', made = null;
       window.open = function (u, n, o) {
         if (u) return wo.apply(window, arguments);
