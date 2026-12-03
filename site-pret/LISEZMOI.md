@@ -214,3 +214,9 @@ Ordre : `devis-mobile.js` d'abord (vérifier en ligne), puis `index.html`, puis 
 L'utilisateur a demandé de supprimer la flèche orange en bas à droite (bouton `#dsTop`), visible par-dessus la Gestion et les autres plateformes.
 - `assets/app.js` (base `?v=202612032230`, en ligne) : une seule règle CSS ajoutée, qui cache `#dsTop` partout (site et plateformes). Rien d'autre ne change.
 - Puis `app.js?v=202612032230` → `?v=202612032330` sur toutes les pages (5 langues).
+
+## Marchés publics : seule la case à cocher réagit au doigt (dossier `site-pret/case-seule/`)
+
+Dans les fenêtres à cocher (Procédure, Tri, Annonce, régions, villes, communes, pays…), toucher le texte de la ligne cochait aussi : en faisant défiler, on cochait sans le vouloir. Maintenant seule la case (avec 12 px de marge autour) coche ; le texte ne fait rien.
+- `assets/ao-public.js` (base `?v=173`, en ligne) : un bloc ajouté à la fin. Rien d'autre ne change.
+- Puis `ao-public.js?v=173` → `?v=174` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
