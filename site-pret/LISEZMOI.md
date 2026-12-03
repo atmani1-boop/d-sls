@@ -200,3 +200,11 @@ Sur iPhone, un doigt sur le bandeau du site et l'autre dans la plateforme (March
 - Ajout 03/12 (même fichier `assets/app.js`) : le bandeau du haut (logo, menu, recherche) avait une ancienne règle « transform:none !important » dans `style.css` : il ne grossissait pas et la page passait par-dessus. Le zoom est maintenant imposé sur le bandeau, la page et le pied : tout grossit en un seul bloc. Rien d'autre ne change.
 - `gestion/fix-mobile.js` (base `?v=16`) : dans la page du site, la Gestion laisse le zoom du site tout gérer (il s'installe aussi dans le cadre de la Gestion). Gestion ouverte seule (`/gestion/`) : inchangé.
 - `gestion/index.html` : `fix-mobile.js?v=16` → `?v=17`.
+
+## Devis / facture : « Modifier » garde tout (dossier `site-pret/devis-modifier/`)
+
+Sur iPhone, « Modifier » sur un devis rouvrait l'assistant à l'étape 1 avec la date du jour (et le client vide quand la fiche n'avait que le nom) : on croyait repartir de zéro.
+- `gestion/devis-mobile.js` (base `?v=7`, en ligne) : en modification, la date et le client enregistrés sont remis (téléphone et PC) ; sur téléphone, un encadré « ✏️ Modification — tout est gardé » résume client, date, articles, total (chaque ligne mène à son étape) et « 💾 Enregistrer les modifications » est possible à chaque étape. Même devis mis à jour (aucun nouveau numéro). Nouveau devis : inchangé.
+- `gestion/index.html` (base : en ligne) : `devis-mobile.js?v=7` → `?v=8`. Rien d'autre.
+- `gestion/manuel.html` (base : en ligne) : une phrase ajoutée au chapitre 06 (Du devis à la facture).
+Ordre : `devis-mobile.js` d'abord (vérifier en ligne), puis `index.html`, puis `manuel.html`. Aucune donnée touchée.
