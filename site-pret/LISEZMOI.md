@@ -192,3 +192,10 @@ Cause du blocage : pincer avec un doigt sur une case de saisie (la recherche de 
 | `assets/app.js` | `?v=202612031200` | bloc zoom élastique (M15) : liste OFF + filet. Puis `app.js?v=202612031200` → `?v=202612031800` sur toutes les pages (5 langues). |
 | `gestion/fix-mobile.js` | `?v=15` | même correction dans le zoom de la Gestion. |
 | `gestion/index.html` | en ligne | `fix-mobile.js?v=15` → `?v=16`. |
+
+## Zoom élastique : doigts comptés sur tout l'écran (dossier `site-pret/zoom-doigts/`)
+
+Sur iPhone, un doigt sur le bandeau du site et l'autre dans la plateforme (Marchés publics, Gestion…) : chaque document ne voyait qu'un doigt, aucun zoom ne partait et le zoom de l'iPhone prenait la main (page agrandie sans le bandeau, ou bloquée).
+- `assets/app.js` (base `?v=202612031800`) : le zoom élastique du site garde la position de tous les doigts posés, quel que soit le document (page du haut ou cadre de plateforme), et part dès qu'il y en a deux. Puis `app.js?v=202612031800` → `?v=202612032100` sur toutes les pages (5 langues).
+- `gestion/fix-mobile.js` (base `?v=16`) : dans la page du site, la Gestion laisse le zoom du site tout gérer (il s'installe aussi dans le cadre de la Gestion). Gestion ouverte seule (`/gestion/`) : inchangé.
+- `gestion/index.html` : `fix-mobile.js?v=16` → `?v=17`.
