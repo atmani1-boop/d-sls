@@ -180,3 +180,15 @@ Ajout en fin de fichier (même bloc dans les deux, il ne s'exécute qu'une fois,
 | `gestion/index.html` | en ligne | `fix-mobile.js?v=14` → `?v=15` (seule ligne qui change). |
 
 Ordre : les deux scripts, les relire en ligne, PUIS les pages / index.html.
+
+## Zoom élastique : plus de blocage (dossier `site-pret/zoom-colle/`)
+
+Cause du blocage : pincer avec un doigt sur une case de saisie (la recherche de l'en-tête, les champs de la Gestion) faisait s'effacer le zoom élastique ; le zoom de l'iPhone prenait la main et la page restait agrandie, en-tête décollé.
+- Les cases de saisie ne font plus partie des zones exclues (restent exclues : cartes, lecteur PDF, menu du site, assistant).
+- Filet de sécurité : si aucun mouvement de doigt pendant 4 s alors que la page est agrandie (relâché perdu), elle revient seule.
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `assets/app.js` | `?v=202612031200` | bloc zoom élastique (M15) : liste OFF + filet. Puis `app.js?v=202612031200` → `?v=202612031800` sur toutes les pages (5 langues). |
+| `gestion/fix-mobile.js` | `?v=15` | même correction dans le zoom de la Gestion. |
+| `gestion/index.html` | en ligne | `fix-mobile.js?v=15` → `?v=16`. |
