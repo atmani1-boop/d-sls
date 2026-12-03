@@ -268,7 +268,7 @@ En ligne : `etude2050.js?v=179`. Ce paquet = ce fichier + un bloc à la fin (`__
 - les exemples restent immobiles.
 Publier `assets/etude2050.js`, vérifier qu'il est identique, puis `etude2050.js?v=179` → `?v=180` sur les 5 pages `/{fr,it,en,es,ar}/etude-photometrique`. Ne pas publier les `apercu-*.png`.
 
-## Gestion : plus d'alertes à chaque ouverture (dossier `site-pret/gestion-alertes/`)
+## Gestion : plus d'alertes à chaque ouverture + colonne du menu stable (dossier `site-pret/gestion-alertes/`)
 
 Constat (iPhone) : à chaque ouverture, deux alertes : « ✨ Gestion mise à jour (v15.9.64) » et « ⛔ Document validé F-2026-0062 : le champ « devise » ne peut plus être modifié ».
 Causes :
@@ -278,6 +278,7 @@ En ligne : `guard.js?v=3`. Ce paquet = ce fichier + 3 changements :
 - mise à jour seulement si la version du serveur est **plus récente** (plus de rechargement vers 15.9.64) ;
 - après une vraie mise à jour : pas de message, une ligne dans le journal (`dsls_guard_log`) ;
 - refus « ⛔ Document validé … » : pas d'alerte, la version validée du serveur est gardée (comme avant), une ligne dans le journal. Les autres alertes ne changent pas.
+- colonne du menu (`#sidebar`, iPhone) : elle glissait à gauche / à droite au doigt (1 px de trop en largeur + rebond iOS). Elle reste immobile de côté ; le défilement haut / bas marche toujours (style `dsGuardSb` ajouté par guard.js).
 Aucune donnée touchée. Publier `gestion/guard.js` (identique à `gestion-alertes/guard.js`), vérifier qu'il est identique, puis dans `gestion/index.html` seulement `guard.js?v=3` → `?v=4`. Ne **pas** toucher `gestion/version.json` : une valeur plus grande que `APP_VERSION` (15.9.139) ferait recharger la page en boucle.
-Phrase pour `gestion/manuel.html`, chapitre 01, après « Si l'écran se bloque » : « <b>Alertes à l'ouverture</b> : Gestion se met à jour seule, sans message, seulement quand une version plus récente existe. Un document validé reste protégé : si une modification arrive dessus, Gestion garde la version validée sans afficher d'alerte. »
+Phrase pour `gestion/manuel.html`, chapitre 01, après « Si l'écran se bloque » : « <b>Alertes à l'ouverture</b> : Gestion se met à jour seule, sans message, seulement quand une version plus récente existe. Un document validé reste protégé : si une modification arrive dessus, Gestion garde la version validée sans afficher d'alerte. La colonne du menu reste immobile de côté ; elle défile seulement de haut en bas. »
 Ne pas publier `gestion-valider.html`.

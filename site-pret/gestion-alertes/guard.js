@@ -155,7 +155,9 @@
     else { try { sessionStorage.removeItem('dsls_guard_boot'); } catch (e) {} }
   }, 15000);
 
-  function init() { wrapRender(); fitViewport(); try { var u = sessionStorage.getItem('dsls_guard_upd'); if (u) { sessionStorage.removeItem('dsls_guard_upd'); log('update', 'appliquée v' + u); } } catch (e) {} quiet(); }
+  function init() { wrapRender(); fitViewport(); try { var u = sessionStorage.getItem('dsls_guard_upd'); if (u) { sessionStorage.removeItem('dsls_guard_upd'); log('update', 'appliquée v' + u); } } catch (e) {} quiet(); steady(); }
+  /* colonne du menu (#sidebar) : immobile de gauche à droite au doigt, seul le défilement haut / bas reste */
+  function steady() { if (document.getElementById('dsGuardSb')) return; try { var st = document.createElement('style'); st.id = 'dsGuardSb'; st.textContent = 'html body #sidebar{overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}'; (document.head || document.documentElement).appendChild(st); } catch (e) {} }
   /* à l'ouverture : pas d'alerte pour un document validé que le serveur a protégé (sa version est remise en place sans rien demander) */
   function quiet() { if (typeof window.toast !== 'function' || window.toast.__q) return; var t0 = window.toast; var w = function (msg, type) { var m = String(msg || ''); if (/^⛔\s*Document validé/.test(m)) { log('verrou', m); return; } return t0.apply(this, arguments); }; w.__q = 1; window.toast = w; }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', function () { setTimeout(init, 0); });
