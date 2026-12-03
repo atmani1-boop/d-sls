@@ -282,3 +282,15 @@ En ligne : `guard.js?v=3`. Ce paquet = ce fichier + 3 changements :
 Aucune donnée touchée. Publier `gestion/guard.js` (identique à `gestion-alertes/guard.js`), vérifier qu'il est identique, puis dans `gestion/index.html` seulement `guard.js?v=3` → `?v=4`. Ne **pas** toucher `gestion/version.json` : une valeur plus grande que `APP_VERSION` (15.9.139) ferait recharger la page en boucle.
 Phrase pour `gestion/manuel.html`, chapitre 01, après « Si l'écran se bloque » : « <b>Alertes à l'ouverture</b> : Gestion se met à jour seule, sans message, seulement quand une version plus récente existe. Un document validé reste protégé : si une modification arrive dessus, Gestion garde la version validée sans afficher d'alerte. La colonne du menu reste immobile de côté ; elle défile seulement de haut en bas. »
 Ne pas publier `gestion-valider.html`.
+
+## Zoom élastique : plus de page bloquée agrandie (dossier `site-pret/zoom-souple/`)
+
+Constat (iPhone, accueil, animation rue / LiDAR) : après un pincement, la page restait agrandie et coupée (« pas élastique, ça bloque »).
+En simulation, le zoom élastique marche sur l'animation ; blocage pas reproduit tel quel. Causes probables corrigées :
+- relâché des doigts perdu par le téléphone : la page attendait 4 s avant de revenir → 1,5 s ;
+- doigt « fantôme » gardé 4 s : le pincement suivant comptait 3 doigts, le zoom de l'iPhone prenait la main et restait bloqué → oublié après 1,5 s ;
+- zoom de l'iPhone lui-même : s'il reste agrandi sans aucun doigt depuis 1,5 s, retour automatique (avant : seulement au relâché, jamais si le relâché était perdu) ;
+- pendant le zoom, les animations de la page s'arrêtent (accueil très chargé), elles repartent au relâché.
+En ligne : `assets/app.js?v=202612032330`. Ce paquet = ce fichier avec ces 4 retouches (bloc M15 et bloc « zoom de l'iPhone »), rien d'autre.
+Publier `assets/app.js`, vérifier qu'il est identique, puis `app.js?v=202612032330` → `?v=202612040100` sur toutes les pages qui l'appellent (5 langues), vérifier une page par langue. Ne pas publier `zoom-valider.html`.
+La Gestion ouverte seule (`/gestion/`) a sa propre copie du zoom (`gestion/fix-mobile.js`) : non modifiée ici.
