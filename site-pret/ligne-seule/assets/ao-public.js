@@ -1627,7 +1627,7 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
    Bandeaux « Acheteur » et « Secteurs » : orange D-SLS au lieu du vert (le vert reste réservé à « activé »). */
 (function () {
   if (window.__dsSwSeul) return; window.__dsSwSeul = 1;
-  var M = 12;
+  var M = 3; /* juste l'interrupteur, sans grande marge (2026-12-03) */
   function zone(b) {
     if (b.matches('button.d-sw[role=switch]')) { var u = b.querySelector('.dsw'); return u ? u.getBoundingClientRect() : null; }
     /* interrupteur des secteurs : dessiné en haut, côté début de ligne (4 px du bord, 22 × 13 px) */
@@ -1638,7 +1638,7 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     var b = e.target && e.target.closest && e.target.closest('button.d-sw[role=switch], #aoSec .sg-t'); if (!b) return;
     if (!e.isTrusted || (e.clientX === 0 && e.clientY === 0)) return; /* clavier, lecteur d'écran : inchangé */
     var z = zone(b); if (!z) return;
-    var m = b.matches('.sg-t') ? 5 : M; /* tuiles des secteurs petites : marge réduite pour ne pas toucher l'icône */
+    var m = M;
     if (e.clientX >= z.left - m && e.clientX <= z.right + m && e.clientY >= z.top - m && e.clientY <= z.bottom + m) return;
     e.preventDefault(); e.stopPropagation();
   }, true);
@@ -1651,7 +1651,7 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
 
 /* Marchés publics : lignes à choix (Annonce, Région, Ville, Commune, Procédure, Tri…) — seuls l'icône à gauche
    et la flèche à droite s'ouvrent au doigt ; toucher le texte (en faisant défiler) ne fait plus rien (2026-12-03) */
-(function () { if (window.__dsLigneSeule) return; window.__dsLigneSeule = 1; var M = 6, BOUT = 56;
+(function () { if (window.__dsLigneSeule) return; window.__dsLigneSeule = 1; var M = 3, BOUT = 44;
   function row(t) { var r = t && t.closest && t.closest('span.d-sw'); return r && r.querySelector('select') && r.closest('#aoDash, #aoMk, .aoD-card') ? r : null; }
   function ok(r, x, y) { var b = r.getBoundingClientRect(), rtl = getComputedStyle(r).direction === 'rtl', i = r.querySelector('.d-si');
     if (y < b.top - M || y > b.bottom + M) return true;
