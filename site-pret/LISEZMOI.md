@@ -251,3 +251,11 @@ En ligne : `ao-public.js?v=178` = paquet alertes-rouge (Alertes dans la carte Ac
 - recalcul de la grille quand on tourne l’écran ;
 - le bouton ⚙ porte le mot « Réglages » (fr Réglages, it Impostazioni, en Settings, es Ajustes, ar الإعدادات, selon la langue de la page).
 Publier `assets/ao-public.js`, vérifier qu'il est identique, puis `ao-public.js?v=178` → `?v=179` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`. Ne pas publier `alertes-valider.html` ni les `apercu-*.png`.
+
+## Marchés publics : Date limite « du → au » en bandeau plat (dossier `site-pret/dates-bandeau/`)
+
+En ligne : `ao-public.js?v=179` (paquet alertes-finition). Ce paquet = cette v179 + un bloc ajouté à la fin (`__dsDBar`) :
+- les champs « du / au » de la Date limite deviennent un seul bandeau plat (sans relief) : « du 10 déc. → au 25 déc. », « jj/mm » quand vide ;
+- le vrai champ date reste dessous, transparent : le calendrier du site s'ouvre comme avant ;
+- une croix ✕ efface les deux dates ; 5 langues, flèche inversée en arabe.
+Publier `assets/ao-public.js`, vérifier qu'il est identique, puis `ao-public.js?v=179` → `?v=180` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`. Ne pas publier `dates-valider.html` ni les `apercu-*.png`.
