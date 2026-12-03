@@ -222,3 +222,11 @@ Même règle pour les interrupteurs : sur **Acheteur** (Public / Semi-public / P
 Les bandeaux **ACHETEUR** et **SECTEURS** passent du vert à l'orange D-SLS `#F68A00`. Aperçu : `apercu-interrupteurs.png`.
 - `assets/ao-public.js` (base `?v=173`, en ligne) : deux blocs ajoutés à la fin (cases, puis interrupteurs + couleur). Rien d'autre ne change.
 - Puis `ao-public.js?v=173` → `?v=174` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
+
+## Marchés publics : lignes à choix, seuls l'icône et la flèche s'ouvrent (dossier `site-pret/ligne-seule/`)
+
+Les paquets case-seule, devis-modifier et fleche-haut sont déjà en ligne (ao-public.js v175 identique au paquet).
+Sur les lignes Annonce, Région, Ville, Commune (et les autres listes du tableau de bord : Procédure, Tri…), toucher le texte en faisant défiler ouvrait la liste. Maintenant seuls l'icône à gauche (6 px de marge) et la zone de la flèche à droite (56 px, à gauche en arabe) l'ouvrent.
+- `assets/ao-public.js` (base `?v=175`, en ligne) : un bloc ajouté à la fin (`__dsLigneSeule`). Rien d'autre ne change.
+- Publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=175` → `?v=176` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
+- Page d'essai pour l'utilisateur : `essai-zones.html` (à ne pas mettre en ligne).
