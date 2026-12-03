@@ -1665,3 +1665,17 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
   var st = document.createElement('style'); st.id = 'dsLigneSeuleCss';
   st.textContent = 'html body #aoDash span.d-sw:has(select){cursor:default!important}html body #aoDash span.d-sw:has(select) .d-si{cursor:pointer}';
   (document.head || document.documentElement).appendChild(st); })();
+
+/* Marchés publics : carte « Alertes » des secteurs — seul l'interrupteur réagit ; « Régler mes alertes » s'ouvre
+   seulement par l'icône ⚙ ; le texte est verrouillé (2026-12-03) */
+(function () { if (window.__dsAlSeul) return; window.__dsAlSeul = 1; var M = 3;
+  function zone(t) { var b = t && t.closest && t.closest('#secNt, #sgCfg'); if (!b) return null;
+    var z = b.id === 'secNt' ? b.querySelector('.sg-sw') : b.querySelector('svg'); return { b: b, r: z && z.offsetWidth !== 0 ? z.getBoundingClientRect() : (z ? z.getBoundingClientRect() : null) }; }
+  function stop(e) { var z = zone(e.target); if (!z || !z.r || !e.isTrusted) return;
+    var t = e.changedTouches && e.changedTouches[0], x = t ? t.clientX : e.clientX, y = t ? t.clientY : e.clientY; if (!x && !y) return;
+    var r = z.r; if (r.width && x >= r.left - M && x <= r.right + M && y >= r.top - M && y <= r.bottom + M) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
+  window.addEventListener('touchend', stop, { capture: true, passive: false });
+  window.addEventListener('mousedown', stop, true); window.addEventListener('click', stop, true);
+  var st = document.createElement('style'); st.textContent = 'html body #secNt,html body #sgCfg{cursor:default!important}html body #secNt .sg-sw,html body #sgCfg svg{cursor:pointer}';
+  (document.head || document.documentElement).appendChild(st); })();

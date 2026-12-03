@@ -228,6 +228,7 @@ Les bandeaux **ACHETEUR** et **SECTEURS** passent du vert à l'orange D-SLS `#F6
 Les paquets case-seule, devis-modifier et fleche-haut sont déjà en ligne (ao-public.js v175 identique au paquet).
 Sur les lignes Annonce, Région, Ville, Commune (et les autres listes du tableau de bord : Procédure, Tri…), toucher le texte en faisant défiler ouvrait la liste. Maintenant seule l'icône à gauche (3 px de marge) l'ouvre ; le texte et la flèche sont verrouillés. Le clavier (Entrée, flèches) ouvre toujours la liste.
 Aussi : la zone des interrupteurs Acheteur et Secteurs est resserrée à 3 px autour de l'interrupteur (bloc `__dsSwSeul`, avant 12 px / 5 px).
-- `assets/ao-public.js` (base `?v=175`, en ligne) : un bloc ajouté à la fin (`__dsLigneSeule`). Rien d'autre ne change.
+Carte « Alertes » (onglet Secteurs) : seul l'interrupteur (`#secNt .sg-sw`) réagit, « Régler mes alertes » (`#sgCfg`) s'ouvre seulement par l'icône ⚙ ; le texte est verrouillé.
+- `assets/ao-public.js` (base `?v=175`, en ligne) : deux blocs ajoutés à la fin (`__dsLigneSeule`, `__dsAlSeul`) et marges des interrupteurs (`__dsSwSeul`) réduites à 3 px. Rien d'autre ne change.
 - Publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=175` → `?v=176` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
 - Page d'essai pour l'utilisateur : `essai-zones.html` (à ne pas mettre en ligne).
