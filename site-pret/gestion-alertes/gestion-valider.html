@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestion sans alertes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ln:#e4e0d6;--gold:#b8862b;--red:#c0392b;--grn:#1f8a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c1f;--tx:#f2f2f2;--mu:#a0a0a6;--ln:#2c2c30;--gold:#d9a548;--red:#ef6b5b;--grn:#4cc07f}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c1f;--tx:#f2f2f2;--mu:#a0a0a6;--ln:#2c2c30;--gold:#d9a548;--red:#ef6b5b;--grn:#4cc07f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:20px 16px 40px}
+main{max-width:680px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}p.mu{color:var(--mu);margin:0 0 18px}
+.g{display:grid;gap:14px}@media(min-width:620px){.g{grid-template-columns:1fr 1fr}}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.c h2{font-size:15px;margin:0 0 10px}.av h2{color:var(--red)}.ap h2{color:var(--grn)}
+.ph{background:#0f1115;border-radius:12px;padding:10px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.t{background:#23262d;color:#f2f2f2;border-radius:10px;padding:8px 10px;font-size:13px}
+.ok{color:#9aa0a8;font-size:13px;text-align:center;margin:auto}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+.n{margin-top:16px;font-size:14px;color:var(--mu)}
+</style></head><body><main>
+<h1>Gestion : plus d'alertes à l'ouverture</h1>
+<p class="mu">À valider. Ensuite, écrire « lance » dans la session serveur.</p>
+<div class="g">
+<div class="c av"><h2>Avant (à chaque ouverture)</h2><div class="ph">
+<div class="t">⛔ Document validé F-2026-0062 : le champ « devise » ne peut plus être modifié</div>
+<div class="t">✨ Gestion mise à jour (v15.9.64)</div></div></div>
+<div class="c ap"><h2>Après</h2><div class="ph"><div class="ok">Aucune alerte, Gestion s'ouvre directement</div></div></div>
+</div>
+<div class="c" style="margin-top:14px"><h2>Ce qui change</h2><ul>
+<li>« Mise à jour » : la page ne se recharge plus pour rien. Elle se met à jour seulement s'il existe une version plus récente, sans message.</li>
+<li>Facture validée : elle reste protégée comme avant. Gestion garde la version validée, sans alerte.</li>
+<li>Les autres alertes (erreur de connexion, enregistrement…) restent visibles.</li>
+<li>Aucune donnée n'est modifiée.</li></ul>
+<p class="n">Pas encore trouvé : quel élément essaie de changer la devise de F-2026-0062 à l'ouverture. La session serveur peut le voir dans son journal.</p></div>
+</main></body></html>
