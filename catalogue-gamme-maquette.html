@@ -12,6 +12,8 @@ body{background:var(--page);color:var(--fg);font:15px/1.45 var(--font);padding-l
 .back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:700 15px var(--font);color:#fff;background:transparent;border:1.5px solid #fff;border-radius:999px;padding:8px 16px 8px 12px;cursor:pointer}
 .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sheet{background:var(--sheet);border-radius:26px;padding:20px 16px 22px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back.in{color:var(--fg);border-color:var(--fg);padding:7px 14px 7px 10px}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hd h1{font:800 22px/1.15 var(--disp);margin:0}.hd p{margin:2px 0 0;color:var(--mute)}
 .acc{flex:none;background:var(--ink);color:var(--sheet);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
@@ -61,10 +63,10 @@ select{width:100%;font:16px var(--font);color:var(--fg);background:var(--field);
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 </style>
 <div class="wrap">
- <p class="note"><b>Maquette à valider</b> : bouton Retour, carte Produit avec la photo, et la gamme complète avec photos. Touchez « Choisir dans la gamme », puis changez la puissance pour voir la photo LOTUS suivre.</p>
- <button class="back" id="bk"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
+ <p class="note"><b>Maquette à valider</b> : bouton Retour dans le cadre, en haut à gauche, carte Produit avec la photo, et la gamme complète avec photos. Touchez « Choisir dans la gamme », puis changez la puissance pour voir la photo LOTUS suivre.</p>
  <div class="sheet">
-  <div class="hd"><div><h1>Catalogue digital</h1><p>Espace privé · accès réservé</p></div><span class="acc">🔒 Compte D-SLS</span></div>
+  <div class="top"><button class="back in" id="bk"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><span class="acc">🔒 Compte D-SLS</span></div>
+  <div class="hd"><div><h1>Catalogue digital</h1><p>Espace privé · accès réservé</p></div></div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Générateur</button><button role="tab" aria-selected="false">Attestation</button><button role="tab" aria-selected="false">Archive (1)</button></div>
   <div class="prod" id="prod">
    <div class="ph"><img id="pImg" alt=""></div>
