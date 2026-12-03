@@ -259,3 +259,11 @@ En ligne : `ao-public.js?v=179` (paquet alertes-finition). Ce paquet = cette v17
 - le vrai champ date reste dessous, transparent : le calendrier du site s'ouvre comme avant ;
 - une croix ✕ efface les deux dates ; 5 langues, flèche inversée en arabe.
 Publier `assets/ao-public.js`, vérifier qu'il est identique, puis `ao-public.js?v=179` → `?v=180` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`. Ne pas publier `dates-valider.html` ni les `apercu-*.png`.
+
+## Calcul photométrique : barre de recherche sous le titre (dossier `site-pret/calcul-barre/`)
+
+Constat (iPhone, Calcul ouvert dans le cadre des plateformes) : la loupe et le bouton « Calcul » de la barre placée sous « Étude photométrique » ne faisaient rien (seule la touche Entrée du clavier lançait la recherche), et les exemples défilaient sans arrêt (écran qui bouge).
+En ligne : `etude2050.js?v=179`. Ce paquet = ce fichier + un bloc à la fin (`__dsEtuQx`) :
+- loupe et « Calcul » lancent la recherche comme Entrée ; champ vide : le clavier s'ouvre ;
+- les exemples restent immobiles.
+Publier `assets/etude2050.js`, vérifier qu'il est identique, puis `etude2050.js?v=179` → `?v=180` sur les 5 pages `/{fr,it,en,es,ar}/etude-photometrique`. Ne pas publier les `apercu-*.png`.
