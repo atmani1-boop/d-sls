@@ -1621,3 +1621,30 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
   st.textContent = '.cty-ov label.cty-i{cursor:default!important;-webkit-tap-highlight-color:transparent}.cty-ov label.cty-i input{cursor:pointer!important}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* 2026-12-03 — Acheteur (Public / Semi-public / Privé) et Secteurs : seul le petit interrupteur rouge/vert réagit au doigt
+   (marge autour : 12 px pour Acheteur, 5 px pour les petites tuiles des secteurs). Toucher le nom, le nombre ou l'icône ne fait plus rien : on peut faire défiler sans tout changer.
+   Bandeaux « Acheteur » et « Secteurs » : orange D-SLS au lieu du vert (le vert reste réservé à « activé »). */
+(function () {
+  if (window.__dsSwSeul) return; window.__dsSwSeul = 1;
+  var M = 12;
+  function zone(b) {
+    if (b.matches('button.d-sw[role=switch]')) { var u = b.querySelector('.dsw'); return u ? u.getBoundingClientRect() : null; }
+    /* interrupteur des secteurs : dessiné en haut, côté début de ligne (4 px du bord, 22 × 13 px) */
+    var r = b.getBoundingClientRect(), rtl = getComputedStyle(b).direction === 'rtl', w = 22, h = 13, x = rtl ? r.right - 4 - w : r.left + 4;
+    return { left: x, right: x + w, top: r.top + 4, bottom: r.top + 4 + h };
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('button.d-sw[role=switch], #aoSec .sg-t'); if (!b) return;
+    if (!e.isTrusted || (e.clientX === 0 && e.clientY === 0)) return; /* clavier, lecteur d'écran : inchangé */
+    var z = zone(b); if (!z) return;
+    var m = b.matches('.sg-t') ? 5 : M; /* tuiles des secteurs petites : marge réduite pour ne pas toucher l'icône */
+    if (e.clientX >= z.left - m && e.clientX <= z.right + m && e.clientY >= z.top - m && e.clientY <= z.bottom + m) return;
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+  var Q = 'html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11) body ';
+  var st = document.createElement('style'); st.id = 'dsSwSeulCss';
+  st.textContent = Q + '.aoD-card [data-aok="mk"]::before,' + Q + '.aoD-card [data-aok="sec"]::before{background:#F68A00!important;color:#fff!important}'
+    + 'button.d-sw[role=switch],#aoSec .sg-t{cursor:default!important;-webkit-tap-highlight-color:transparent}button.d-sw[role=switch] .dsw{cursor:pointer}';
+  (document.head || document.documentElement).appendChild(st);
+})();

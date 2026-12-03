@@ -218,5 +218,7 @@ L'utilisateur a demandé de supprimer la flèche orange en bas à droite (bouton
 ## Marchés publics : seule la case à cocher réagit au doigt (dossier `site-pret/case-seule/`)
 
 Dans les fenêtres à cocher (Procédure, Tri, Annonce, régions, villes, communes, pays…), toucher le texte de la ligne cochait aussi : en faisant défiler, on cochait sans le vouloir. Maintenant seule la case (avec 12 px de marge autour) coche ; le texte ne fait rien.
-- `assets/ao-public.js` (base `?v=173`, en ligne) : un bloc ajouté à la fin. Rien d'autre ne change.
+Même règle pour les interrupteurs : sur **Acheteur** (Public / Semi-public / Privé) seul le petit interrupteur rouge/vert réagit (12 px de marge) ; sur chaque tuile **Secteurs**, seul l'interrupteur en haut de la tuile réagit (5 px de marge, les tuiles sont petites). Toucher le nom, l'icône ou le nombre ne fait plus rien.
+Les bandeaux **ACHETEUR** et **SECTEURS** passent du vert à l'orange D-SLS `#F68A00`. Aperçu : `apercu-interrupteurs.png`.
+- `assets/ao-public.js` (base `?v=173`, en ligne) : deux blocs ajoutés à la fin (cases, puis interrupteurs + couleur). Rien d'autre ne change.
 - Puis `ao-public.js?v=173` → `?v=174` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
