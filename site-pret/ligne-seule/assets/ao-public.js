@@ -1649,13 +1649,12 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
   (document.head || document.documentElement).appendChild(st);
 })();
 
-/* Marchés publics : lignes à choix (Annonce, Région, Ville, Commune, Procédure, Tri…) — seuls l'icône à gauche
-   et la flèche à droite s'ouvrent au doigt ; toucher le texte (en faisant défiler) ne fait plus rien (2026-12-03) */
-(function () { if (window.__dsLigneSeule) return; window.__dsLigneSeule = 1; var M = 3, BOUT = 44;
+/* Marchés publics : lignes à choix (Annonce, Région, Ville, Commune, Procédure, Tri…) — seule l'icône à gauche
+   s'ouvre au doigt (la flèche et le texte sont verrouillés) ; toucher le texte (en faisant défiler) ne fait plus rien (2026-12-03) */
+(function () { if (window.__dsLigneSeule) return; window.__dsLigneSeule = 1; var M = 3;
   function row(t) { var r = t && t.closest && t.closest('span.d-sw'); return r && r.querySelector('select') && r.closest('#aoDash, #aoMk, .aoD-card') ? r : null; }
   function ok(r, x, y) { var b = r.getBoundingClientRect(), rtl = getComputedStyle(r).direction === 'rtl', i = r.querySelector('.d-si');
     if (y < b.top - M || y > b.bottom + M) return true;
-    if (rtl ? x <= b.left + BOUT : x >= b.right - BOUT) return true; /* zone de la flèche */
     if (i && i.offsetWidth) { var q = i.getBoundingClientRect(); if (x >= q.left - M && x <= q.right + M && y >= q.top - M && y <= q.bottom + M) return true; }
     return false; }
   function pt(e) { var t = e.changedTouches && e.changedTouches[0]; return t ? [t.clientX, t.clientY] : [e.clientX, e.clientY]; }
