@@ -208,3 +208,9 @@ Sur iPhone, « Modifier » sur un devis rouvrait l'assistant à l'étape 1 avec 
 - `gestion/index.html` (base : en ligne) : `devis-mobile.js?v=7` → `?v=8`. Rien d'autre.
 - `gestion/manuel.html` (base : en ligne) : une phrase ajoutée au chapitre 06 (Du devis à la facture).
 Ordre : `devis-mobile.js` d'abord (vérifier en ligne), puis `index.html`, puis `manuel.html`. Aucune donnée touchée.
+
+## Flèche orange « haut de page » retirée (dossier `site-pret/fleche-haut/`)
+
+L'utilisateur a demandé de supprimer la flèche orange en bas à droite (bouton `#dsTop`), visible par-dessus la Gestion et les autres plateformes.
+- `assets/app.js` (base `?v=202612032230`, en ligne) : une seule règle CSS ajoutée, qui cache `#dsTop` partout (site et plateformes). Rien d'autre ne change.
+- Puis `app.js?v=202612032230` → `?v=202612032330` sur toutes les pages (5 langues).
