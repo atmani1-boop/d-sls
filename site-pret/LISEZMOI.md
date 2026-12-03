@@ -167,3 +167,16 @@ Téléphone : quand on fait défiler, toucher une option n'ouvre plus rien. Un c
 Cause : la visionneuse affiche les images de pages `/assets/img/pages/<CATALOGUE…>/p-NN.webp` (faites le 29/10/2026) au lieu du PDF (mis à jour le 29/11/2026) ; WhatsApp et e-mail envoient le PDF, donc la nouvelle version.
 Correction (bloc `view()` de la visionneuse) : comparaison de la date du PDF et de `p-01.webp` (requêtes HEAD) ; si le PDF est plus récent, la visionneuse affiche le PDF lui-même (pdf.js) ; sinon les images, comme avant.
 À faire plus tard (côté serveur, sur accord) : régénérer les images de pages des catalogues mis à jour pour retrouver l'affichage rapide — et changer `?hq=3` en `?hq=4` dans ce bloc, car ces images sont en cache 30 jours.
+
+## Zoom de l'iPhone qui restait agrandi (dossier `site-pret/zoom-retour/`)
+
+Le zoom élastique du site (app.js?v=202612030030) marche sur toutes les pages. Mais le zoom propre à l'iPhone (double-touche, ou geste non capté) laissait la page agrandie et coupée.
+Ajout en fin de fichier (même bloc dans les deux, il ne s'exécute qu'une fois, dans la page du haut) : `touch-action: manipulation` sur la page (plus de zoom à la double-touche) et, quand plus aucun doigt ne touche l'écran et que `visualViewport.scale` > 1, la balise viewport est changée un instant (initial-scale/maximum-scale 1.0001) puis remise : l'iPhone revient à la taille normale.
+
+| Fichier | Base en ligne | Changement |
+|---|---|---|
+| `assets/app.js` | `?v=202612030030` | + bloc ci-dessus. Puis `app.js?v=202612030030` → `?v=202612031200` sur toutes les pages (5 langues). |
+| `gestion/fix-mobile.js` | `?v=14` | + même bloc (Gestion ouverte seule, `/gestion/`). |
+| `gestion/index.html` | en ligne | `fix-mobile.js?v=14` → `?v=15` (seule ligne qui change). |
+
+Ordre : les deux scripts, les relire en ligne, PUIS les pages / index.html.
