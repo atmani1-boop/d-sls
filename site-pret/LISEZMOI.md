@@ -197,5 +197,6 @@ Cause du blocage : pincer avec un doigt sur une case de saisie (la recherche de 
 
 Sur iPhone, un doigt sur le bandeau du site et l'autre dans la plateforme (Marchés publics, Gestion…) : chaque document ne voyait qu'un doigt, aucun zoom ne partait et le zoom de l'iPhone prenait la main (page agrandie sans le bandeau, ou bloquée).
 - `assets/app.js` (base `?v=202612031800`) : le zoom élastique du site garde la position de tous les doigts posés, quel que soit le document (page du haut ou cadre de plateforme), et part dès qu'il y en a deux. Puis `app.js?v=202612031800` → `?v=202612032100` sur toutes les pages (5 langues).
+- Ajout 03/12 (même fichier `assets/app.js`) : le bandeau du haut (logo, menu, recherche) avait une ancienne règle « transform:none !important » dans `style.css` : il ne grossissait pas et la page passait par-dessus. Le zoom est maintenant imposé sur le bandeau, la page et le pied : tout grossit en un seul bloc. Rien d'autre ne change.
 - `gestion/fix-mobile.js` (base `?v=16`) : dans la page du site, la Gestion laisse le zoom du site tout gérer (il s'installe aussi dans le cadre de la Gestion). Gestion ouverte seule (`/gestion/`) : inchangé.
 - `gestion/index.html` : `fix-mobile.js?v=16` → `?v=17`.

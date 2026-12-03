@@ -3045,11 +3045,15 @@ window.__DS_CAT = { fr: {
   function offT(e) { var a = e.touches || []; for (var i = 0; i < a.length; i++) { var x = a[i].target; if (x && x.closest && x.closest(OFF)) return true; } return false; }
   var S = { ts: null, k: 1, k0: 1, s0: 1, ref: null, bx: 0, by: 0, tx: 0, ty: 0, n: 0, lt: 0 };
   /* filet de sécurité : si le relâché n'arrive jamais (geste coupé par le téléphone), la page revient seule */
-  setInterval(function () { if (!S.ts || Date.now() - S.lt < 4000) return; TR = {}; var ts = S.ts; S.ts = null; ts.forEach(function (el) { el.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; setTimeout(function () { el.style.transition = ''; el.style.willChange = ''; el.style.transformOrigin = ''; }, 340); }); }, 500);
+  /* 2026-12-03 : le bandeau du site avait une règle « transform:none !important » : il ne grossissait pas et le contenu passait par-dessus. On impose donc le zoom (important) sur chaque partie, qui grossissent ensemble comme un seul bloc */
+  function sp(el, p, v) { if (v === '') el.style.removeProperty(p); else el.style.setProperty(p, v, 'important'); }
+  function back(ts) { ts.forEach(function (el) { sp(el, 'transition', 'transform .3s cubic-bezier(.2,.8,.2,1)'); sp(el, 'transform', 'translate(0px,0px) scale(1)'); });
+    setTimeout(function () { if (S.ts !== ts) ts.forEach(function (el) { ['transition', 'transform', 'will-change', 'transform-origin'].forEach(function (p) { sp(el, p, ''); }); }); }, 340); }
+  setInterval(function () { if (!S.ts || Date.now() - S.lt < 4000) return; TR = {}; var ts = S.ts; S.ts = null; back(ts); }, 500);
   /* ce qui grossit : en plateforme (téléphone) le bloc #dsSc (bandeau + cadre) ; sinon bandeau + page + pied, ensemble */
   function targets() {
     var sc = document.getElementById('dsSc'); if (sc && document.documentElement.classList.contains('ds-sc')) return [sc];
-    return ['.topbar', '#page', 'body > footer'].map(function (q) { return document.querySelector(q); }).filter(function (e) { return e && e.offsetHeight > 0 && getComputedStyle(e).display !== 'none'; });
+    return ['body > .utilbar', '.topbar', '#page', 'body > footer'].map(function (q) { return document.querySelector(q); }).filter(function (e) { return e && e.offsetHeight > 0 && getComputedStyle(e).display !== 'none'; });
   }
   /* 2026-12-03 : les doigts sont comptés sur tout l'écran — un doigt sur le bandeau et l'autre dans la plateforme font aussi un pincement
      (avant, chaque partie ne voyait qu'un doigt : rien ne se passait et le zoom de l'iPhone prenait la main) */
@@ -3061,7 +3065,7 @@ window.__DS_CAT = { fr: {
   function all() { return Object.keys(TR).map(function (k) { return TR[k]; }); }
   function pts() { var q = all(); if (q.length >= 2) return { x: (q[0].x + q[1].x) / 2, y: (q[0].y + q[1].y) / 2, d: Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y) }; return q.length ? { x: q[0].x, y: q[0].y, d: 0 } : null; }
   function rebase() { var p = pts(); if (!p) return; S.ref = p; S.bx = S.tx; S.by = S.ty; S.n = all().length; if (S.n >= 2) { S.s0 = p.d || 1; S.k0 = S.k; } }
-  function paint() { var tr = 'translate(' + S.tx.toFixed(1) + 'px,' + S.ty.toFixed(1) + 'px) scale(' + S.k.toFixed(3) + ')'; S.ts.forEach(function (el) { el.style.transform = tr; }); }
+  function paint() { var tr = 'translate(' + S.tx.toFixed(1) + 'px,' + S.ty.toFixed(1) + 'px) scale(' + S.k.toFixed(3) + ')'; S.ts.forEach(function (el) { sp(el, 'transform', tr); }); }
   function install(d) { if (!d || d.__dsPz || !d.body) return; d.__dsPz = 1; var w = d.defaultView;
     d.addEventListener('gesturestart', function (e) { var x = e.target; if (!(x && x.closest && x.closest(OFF))) e.preventDefault(); }, { passive: false });
     d.addEventListener('gesturechange', function (e) { var x = e.target; if (S.ts || !(x && x.closest && x.closest(OFF))) e.preventDefault(); }, { passive: false });
@@ -3070,7 +3074,7 @@ window.__DS_CAT = { fr: {
       if (S.ts) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); rebase(); return; }
       var q = all(); if (q.length !== 2 || q.some(function (t) { return t.off; })) return;
       var ts = targets(); if (!ts.length) return; var p = pts(); if (!p) return;
-      ts.forEach(function (el) { var r = el.getBoundingClientRect(); el.style.transition = 'none'; el.style.transformOrigin = (p.x - r.left) + 'px ' + (p.y - r.top) + 'px'; el.style.willChange = 'transform'; });
+      ts.forEach(function (el) { var r = el.getBoundingClientRect(); sp(el, 'transition', 'none'); sp(el, 'transform-origin', (p.x - r.left) + 'px ' + (p.y - r.top) + 'px'); sp(el, 'will-change', 'transform'); });
       S.ts = ts; S.k = 1; S.tx = 0; S.ty = 0; rebase(); e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault();
     }, { capture: true, passive: false });
     (w || d).addEventListener('touchmove', function (e) {
@@ -3083,8 +3087,7 @@ window.__DS_CAT = { fr: {
       upd(e, d); if (!S.ts) return; e.stopImmediatePropagation();
       if (all().length) { rebase(); return; }
       var ts = S.ts; S.ts = null;
-      ts.forEach(function (el) { el.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; });
-      setTimeout(function () { if (S.ts !== ts) ts.forEach(function (el) { el.style.transition = ''; el.style.willChange = ''; el.style.transformOrigin = ''; }); }, 340);
+      back(ts);
     }
     (w || d).addEventListener('touchend', end, true); (w || d).addEventListener('touchcancel', end, true); }
   function tick() { install(document); [].forEach.call(document.querySelectorAll('#dsPlat iframe'), function (f) { try { install(f.contentDocument); } catch (e) {} }); }
