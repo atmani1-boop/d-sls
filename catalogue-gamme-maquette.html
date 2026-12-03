@@ -63,9 +63,9 @@ select{width:100%;font:16px var(--font);color:var(--fg);background:var(--field);
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 </style>
 <div class="wrap">
- <p class="note"><b>Maquette à valider</b> : bouton Retour dans le cadre, en haut à gauche, carte Produit avec la photo, et la gamme complète avec photos. Touchez « Choisir dans la gamme », puis changez la puissance pour voir la photo LOTUS suivre.</p>
+ <p class="note"><b>Maquette à valider</b> : bouton « Sortir » dans le cadre, en haut à gauche (première page) ; « Retour » dans les écrans suivants (gamme), carte Produit avec la photo, et la gamme complète avec photos. Touchez « Choisir dans la gamme », puis changez la puissance pour voir la photo LOTUS suivre.</p>
  <div class="sheet">
-  <div class="top"><button class="back in" id="bk"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><span class="acc">🔒 Compte D-SLS</span></div>
+  <div class="top"><button class="back in" id="bk" aria-label="Sortir du Catalogue digital"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg>Sortir</button><span class="acc">🔒 Compte D-SLS</span></div>
   <div class="hd"><div><h1>Catalogue digital</h1><p>Espace privé · accès réservé</p></div></div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Générateur</button><button role="tab" aria-selected="false">Attestation</button><button role="tab" aria-selected="false">Archive (1)</button></div>
   <div class="prod" id="prod">
@@ -109,7 +109,7 @@ function list(){const q=$('q').value.trim().toLowerCase();const fs=['Tous',...ne
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800);}
 $('open').onclick=()=>{$('ov').hidden=false;list();$('q').focus({preventScroll:true});};
 $('close').onclick=()=>{$('ov').hidden=true;$('open').focus();};
-$('bk').onclick=()=>toast('Retour à l’Espace privé');
+$('bk').onclick=()=>toast('Sortie : retour à l’Espace privé');
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fam=b.dataset.f;list();}};
 $('q').oninput=list;
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=P[+b.dataset.i];fillPw();paint();$('ov').hidden=true;toast('Produit choisi : '+cur.t);};
