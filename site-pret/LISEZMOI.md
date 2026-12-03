@@ -245,8 +245,9 @@ MISE À JOUR : en ligne maintenant, `ao-public.js?v=177` = ligne-seule au commit
 
 ## Marchés publics : finition du cadre Alertes de la carte Acheteur (dossier `site-pret/alertes-finition/`)
 
-En ligne : `ao-public.js?v=178` = paquet alertes-rouge (Alertes dans la carte Acheteur + interrupteur rouge/vert). Ce paquet = cette v178 avec trois retouches dans le bloc `__dsAlMk` :
+En ligne : `ao-public.js?v=178` = paquet alertes-rouge (Alertes dans la carte Acheteur + interrupteur rouge/vert). Ce paquet = cette v178 avec quatre retouches dans le bloc `__dsAlMk` :
 - mode nuit : le bouton ⚙ n'est plus un carré blanc illisible (fond gris foncé, icône blanche), et le texte d'état est lisible ;
 - téléphones de 360 px ou moins : Alertes passe sous Privé, sur toute la largeur, au lieu d'être écrasé ;
-- recalcul de la grille quand on tourne l'écran.
+- recalcul de la grille quand on tourne l’écran ;
+- le bouton ⚙ porte le mot « Réglages » (fr Réglages, it Impostazioni, en Settings, es Ajustes, ar الإعدادات, selon la langue de la page).
 Publier `assets/ao-public.js`, vérifier qu'il est identique, puis `ao-public.js?v=178` → `?v=179` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`. Ne pas publier `alertes-valider.html` ni les `apercu-*.png`.

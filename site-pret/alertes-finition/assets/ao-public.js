@@ -1710,6 +1710,8 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     tx(s, st ? st.textContent.trim() : ''); var col = st ? getComputedStyle(st).color : ''; if (s.style.color !== col) s.style.color = col;
     tx(w.querySelector('.ds-alm-t b'), txt('#secNt .sg-tx b', 'Alertes'));
     var c = w.querySelector('.ds-alm-cfg'), lc = txt('#sgCfg b', 'Régler mes alertes'); at(c, 'aria-label', lc); at(c, 'title', lc);
+    var LG = (document.documentElement.lang || 'fr').slice(0, 2), RG = { fr: 'Réglages', it: 'Impostazioni', en: 'Settings', es: 'Ajustes', ar: 'الإعدادات' };
+    tx(c.querySelector('.ds-alm-cl'), RG[LG] || RG.fr);
     at(sw, 'aria-label', txt('#secNt .sg-tx b', 'Alertes')); }
   function grid(t) { var P = { display: 'grid', 'grid-template-columns': innerWidth <= 360 ? 'minmax(0,1fr)' : 'max-content minmax(0,1fr)', 'column-gap': '8px', 'row-gap': '6px', 'align-items': 'center', 'flex-direction': 'unset', 'flex-wrap': 'unset' };
     for (var k in P) if (t.style.getPropertyValue(k) !== P[k] || t.style.getPropertyPriority(k) !== 'important') t.style.setProperty(k, P[k], 'important'); }
@@ -1719,7 +1721,7 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     w = document.createElement('div'); w.id = 'dsAlm'; w.className = 'ds-alm';
     w.innerHTML = '<div class="ds-alm-t"><span aria-hidden="true">🔔</span><b>Alertes</b></div>'
       + '<div class="ds-alm-r"><button type="button" class="ds-alm-sw" role="switch" aria-checked="false"></button>'
-      + '<button type="button" class="ds-alm-cfg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"></path></svg></button></div>'
+      + '<button type="button" class="ds-alm-cfg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"></path></svg><span class="ds-alm-cl"></span></button></div>'
       + '<small class="ds-alm-s"></small>';
     w.querySelector('.ds-alm-sw').onclick = function (e) { e.preventDefault(); var n = $('#secNt'); if (n) n.click(); setTimeout(sync, 60); setTimeout(sync, 600); };
     w.querySelector('.ds-alm-cfg').onclick = function (e) { e.preventDefault(); var c = $('#sgCfg'); if (c) c.click(); };
@@ -1742,8 +1744,10 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     + Q + '#dsAlm .ds-alm-sw{position:relative;flex:none;width:46px;height:27px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#D23B3B!important;background-image:none!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)!important}'
     + Q + '#dsAlm .ds-alm-sw::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:left .2s}'
     + Q + '#dsAlm .ds-alm-sw.on{background:#1C9460!important}' + Q + '#dsAlm .ds-alm-sw.on::after{left:22px}'
-    + Q + '#dsAlm .ds-alm-cfg{flex:none;width:34px;height:34px;border-radius:10px;border:1.5px solid #1B1F24;background:#fff!important;display:grid;place-items:center;padding:0;cursor:pointer}'
-    + Q + '#dsAlm .ds-alm-cfg svg{width:20px;height:20px;fill:none;stroke:#1B1F24;stroke-width:2;stroke-linecap:round}'
+    + Q + '#dsAlm .ds-alm-cfg{flex:none;min-width:34px;width:auto!important;height:auto!important;border-radius:10px;border:1.5px solid #1B1F24;background:#fff!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 5px;cursor:pointer;color:#1B1F24}'
+    + Q + '#dsAlm .ds-alm-cl{font:800 10px/1.1 system-ui,-apple-system,sans-serif;white-space:nowrap;color:inherit}'
+    + N + '#dsAlm .ds-alm-cfg{color:#FFFFFF!important}'
+    + Q + '#dsAlm .ds-alm-cfg svg{width:18px;height:18px;flex:none;fill:none;stroke:#1B1F24;stroke-width:2;stroke-linecap:round}'
     + Q + '#dsAlm .ds-alm-s{font:600 11px/1.2 system-ui,-apple-system,sans-serif;color:#5E6773;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
     + Q + '#dsAlm .ds-alm-sw:focus-visible,' + Q + '#dsAlm .ds-alm-cfg:focus-visible{outline:3px solid #F68A00;outline-offset:2px}'
     + N + '#dsAlm{background:#3A414B!important;border-color:#F68A00!important}'
