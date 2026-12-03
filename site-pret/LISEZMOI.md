@@ -235,10 +235,10 @@ Carte « Alertes » (onglet Secteurs) : seul l'interrupteur (`#secNt .sg-sw`) r�
 
 ## Marchés publics : flèche verrouillée, carte Alertes, interrupteur « Mes alertes » rouge/vert (dossier `site-pret/alertes-rouge/`)
 
-En ligne actuellement : `ao-public.js?v=176`, c'est le paquet ligne-seule au commit c6bc3e4 (icône + flèche 44 px). Ce nouveau paquet part de cette v176 en ligne et ajoute :
+MISE À JOUR : en ligne maintenant, `ao-public.js?v=177` = ligne-seule au commit 9eb35ce (flèche verrouillée et carte Alertes verrouillée déjà en ligne). Ce paquet = cette v177 en ligne + deux blocs à la fin (`__dsAlCouleur`, `__dsAlMk`). À publier en **v178**. Contenu complet :
 1. Lignes à choix : seule l'icône ouvre ; la flèche est verrouillée aussi.
 2. Carte « Alertes » des secteurs : seuls l'interrupteur et l'icône ⚙ de « Régler mes alertes » réagissent (`__dsAlSeul`).
 3. « Mes alertes » : l'interrupteur général restait vert une fois désactivé, car un script du site fige la couleur en style en ligne au premier affichage. Maintenant il est vert quand c'est actif et rouge quand c'est suspendu ; `aria-checked` est aussi mis à jour (`__dsAlCouleur`).
 4. « Alertes » remonte dans la carte Acheteur, à droite de Public / Semi-public / Privé, en version compacte : 🔔 Alertes, interrupteur vert/rouge, bouton ⚙ et état. Elle est reliée aux vrais boutons `#secNt` / `#sgCfg`, et la carte d'origine dans Secteurs est masquée (`__dsAlMk`). Aperçu : `apercu-alertes-acheteur.png`.
-- `assets/ao-public.js` : publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=176` → `?v=177` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
+- `assets/ao-public.js` : publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=177` → `?v=178` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
 - `essai-zones.html` : page d'essai pour l'utilisateur, à ne pas mettre en ligne.
