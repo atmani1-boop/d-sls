@@ -1711,7 +1711,7 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     tx(w.querySelector('.ds-alm-t b'), txt('#secNt .sg-tx b', 'Alertes'));
     var c = w.querySelector('.ds-alm-cfg'), lc = txt('#sgCfg b', 'Régler mes alertes'); at(c, 'aria-label', lc); at(c, 'title', lc);
     at(sw, 'aria-label', txt('#secNt .sg-tx b', 'Alertes')); }
-  function grid(t) { var P = { display: 'grid', 'grid-template-columns': 'max-content minmax(0,1fr)', 'column-gap': '8px', 'row-gap': '6px', 'align-items': 'center', 'flex-direction': 'unset', 'flex-wrap': 'unset' };
+  function grid(t) { var P = { display: 'grid', 'grid-template-columns': innerWidth <= 360 ? 'minmax(0,1fr)' : 'max-content minmax(0,1fr)', 'column-gap': '8px', 'row-gap': '6px', 'align-items': 'center', 'flex-direction': 'unset', 'flex-wrap': 'unset' };
     for (var k in P) if (t.style.getPropertyValue(k) !== P[k] || t.style.getPropertyPriority(k) !== 'important') t.style.setProperty(k, P[k], 'important'); }
   function place() { var t = $('#aoMk .d-sws'); if (!t || !$('#secNt')) return; var w = $('#dsAlm');
     if (w && w.parentNode === t) { grid(t); sync(); return; }
@@ -1726,8 +1726,9 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     var a = t.querySelector(':scope > .d-annt'); t.insertBefore(w, a || null); grid(t); sync(); }
   new MutationObserver(function () { place(); })
     .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-checked', 'class'] });
-  setInterval(function () { place(); }, 1500); place();
+  setInterval(function () { place(); }, 1500); addEventListener('resize', function () { var t = $('#aoMk .d-sws'); if (t && $('#dsAlm')) grid(t); }); place();
   var Q = 'html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body ';
+  var N = 'html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not([data-theme=day]) body ';
   var st = document.createElement('style'); st.id = 'dsAlmCss';
   st.textContent = Q + '#aoMk .d-sws:has(#dsAlm){display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;column-gap:8px!important;row-gap:6px!important;align-items:center!important}'
     + Q + '#aoMk .d-sws:has(#dsAlm) > .d-sw[role=switch]{grid-column:1!important;margin:0!important}'
@@ -1745,9 +1746,12 @@ try { window.addEventListener('dsls-lang', aoBud); } catch (e) {}
     + Q + '#dsAlm .ds-alm-cfg svg{width:20px;height:20px;fill:none;stroke:#1B1F24;stroke-width:2;stroke-linecap:round}'
     + Q + '#dsAlm .ds-alm-s{font:600 11px/1.2 system-ui,-apple-system,sans-serif;color:#5E6773;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
     + Q + '#dsAlm .ds-alm-sw:focus-visible,' + Q + '#dsAlm .ds-alm-cfg:focus-visible{outline:3px solid #F68A00;outline-offset:2px}'
-    + 'html:not([data-theme=day]) body #dsAlm{background:#2A2F36!important;border-color:#F68A00!important}'
-    + 'html:not([data-theme=day]) body #dsAlm .ds-alm-t{color:#ECEFF2!important}'
-    + 'html:not([data-theme=day]) body #dsAlm .ds-alm-cfg{background:#353B43!important;border-color:#ECEFF2!important}'
-    + 'html:not([data-theme=day]) body #dsAlm .ds-alm-cfg svg{stroke:#ECEFF2!important}'
+    + N + '#dsAlm{background:#3A414B!important;border-color:#F68A00!important}'
+    + N + '#dsAlm .ds-alm-t{color:#ECEFF2!important}' + N + '#dsAlm .ds-alm-s{color:#C9D1DC}'
+    + N + '#dsAlm .ds-alm-cfg{background:#4A525C!important;background-image:none!important;border-color:#ECEFF2!important}'
+    + N + '#dsAlm .ds-alm-cfg svg{stroke:#FFFFFF!important}'
+    + '@media (max-width:360px){' + Q + '#aoMk .d-sws:has(#dsAlm) > .d-sw[role=switch]{grid-column:1/-1!important}'
+    +   Q + '#dsAlm{grid-column:1/-1!important;grid-row:4!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px 10px!important}'
+    +   Q + '#dsAlm .ds-alm-r{gap:10px}' + Q + '#aoMk .d-sws:has(#dsAlm) > .d-annt{grid-row:5!important}}'
     + Q + '#aoSec .sg-al{display:none!important}';
   (document.head || document.documentElement).appendChild(st); })();
