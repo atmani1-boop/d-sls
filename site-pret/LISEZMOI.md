@@ -239,6 +239,14 @@ MISE À JOUR : en ligne maintenant, `ao-public.js?v=177` = ligne-seule au commit
 1. Lignes à choix : seule l'icône ouvre ; la flèche est verrouillée aussi.
 2. Carte « Alertes » des secteurs : seuls l'interrupteur et l'icône ⚙ de « Régler mes alertes » réagissent (`__dsAlSeul`).
 3. « Mes alertes » : l'interrupteur général restait vert une fois désactivé, car un script du site fige la couleur en style en ligne au premier affichage. Maintenant il est vert quand c'est actif et rouge quand c'est suspendu ; `aria-checked` est aussi mis à jour (`__dsAlCouleur`).
-4. « Alertes » remonte dans la carte Acheteur, à droite de Public / Semi-public / Privé, en version compacte : 🔔 Alertes, interrupteur vert/rouge, bouton ⚙ et état. Elle est reliée aux vrais boutons `#secNt` / `#sgCfg`, et la carte d'origine dans Secteurs est masquée (`__dsAlMk`), contours séparés, mode nuit lisible, sous Privé sur les téléphones de 360 px ou moins. Aperçu : `apercu-alertes-acheteur.png`.
+4. « Alertes » remonte dans la carte Acheteur, à droite de Public / Semi-public / Privé, en version compacte : 🔔 Alertes, interrupteur vert/rouge, bouton ⚙ et état. Elle est reliée aux vrais boutons `#secNt` / `#sgCfg`, et la carte d'origine dans Secteurs est masquée (`__dsAlMk`). Aperçu : `apercu-alertes-acheteur.png`.
 - `assets/ao-public.js` : publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=177` → `?v=178` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
 - `essai-zones.html` : page d'essai pour l'utilisateur, à ne pas mettre en ligne.
+
+## Marchés publics : finition du cadre Alertes de la carte Acheteur (dossier `site-pret/alertes-finition/`)
+
+En ligne : `ao-public.js?v=178` = paquet alertes-rouge (Alertes dans la carte Acheteur + interrupteur rouge/vert). Ce paquet = cette v178 avec trois retouches dans le bloc `__dsAlMk` :
+- mode nuit : le bouton ⚙ n'est plus un carré blanc illisible (fond gris foncé, icône blanche), et le texte d'état est lisible ;
+- téléphones de 360 px ou moins : Alertes passe sous Privé, sur toute la largeur, au lieu d'être écrasé ;
+- recalcul de la grille quand on tourne l'écran.
+Publier `assets/ao-public.js`, vérifier qu'il est identique, puis `ao-public.js?v=178` → `?v=179` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`. Ne pas publier `alertes-valider.html` ni les `apercu-*.png`.
