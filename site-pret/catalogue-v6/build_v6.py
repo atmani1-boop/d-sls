@@ -45,13 +45,59 @@ def cct_rules(lang, line_text):
     return r
 
 
-PUA = {"\ue089": "–", "\ue0a1": "±"}
-ARAB = re.compile(r"[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u01c0-\u01cc\x00]")
+PUA = {"\ue089": "–", "\ue0a1": "±", "\x00": ","}
+ARAB = re.compile(r"[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u01c0-\u01cc]")
+
+
+FRW = {}  # (modèle, page, ligne) -> graisse dans le catalogue français
+REF = {}
+FW = {}   # police -> graisse, calculée par document (polices Type3 sans nom)
+KNOWN = {"Inter Regular": 400, "Inter Medium": 500, "Inter SemiBold": 600, "Inter Bold": 700}
+
+
+def font_weights(doc):
+    """Graisse des polices Type3 : largeur des lettres comparée à celle des polices Inter connues du même PDF."""
+    import statistics as st
+    from collections import defaultdict
+    W = defaultdict(lambda: defaultdict(list))
+    for p in doc:
+        for b in p.get_text("rawdict")["blocks"]:
+            for l in b.get("lines", []):
+                for sp in l["spans"]:
+                    for c in sp["chars"]:
+                        if c["c"].isalnum() and sp["size"] > 0:
+                            W[sp["font"]][c["c"]].append((c["bbox"][2] - c["bbox"][0]) / sp["size"])
+    ref = {f: {ch: st.median(v) for ch, v in W[f].items()} for f in KNOWN if f in W}
+    if ref:
+        REF.clear(); REF.update(ref)
+    else:
+        ref = dict(REF)      # PDF sans police Inter nommée (arabe) : référence du dernier PDF calibré
+    FW.clear()
+    for f in W:
+        if f in KNOWN:
+            FW[f] = KNOWN[f]
+            continue
+        best = []
+        for k, r in ref.items():
+            com = [ch for ch in W[f] if ch in r]
+            if len(com) >= 2:
+                best.append((st.median([abs(st.median(W[f][ch]) / r[ch] - 1) for ch in com]), KNOWN[k]))
+        if best:
+            FW[f] = min(best)[1]
 
 
 def style(s):
-    w = 700 if (s["flags"] & 16 and "Bold" in s["font"]) else 600 if s["flags"] & 16 else (500 if "Medium" in s["font"] else 400)
+    w = 700 if "Bold" in s["font"] and "Semi" not in s["font"] else FW.get(s["font"])   # nom de police explicite d'abord
+    if w is None:
+        w = 700 if (s["flags"] & 16 and "Bold" in s["font"]) else 600 if s["flags"] & 16 else (500 if "Medium" in s["font"] else 400)
     return (w, "#%06x" % s["color"], round(s["size"], 2))
+
+
+def align(pills, x0, y0, x1, y1, pw):
+    """0 = gauche, 1 = droite (calé sur la marge droite)."""
+    if x1 >= pw - 56:
+        return 1
+    return 0                  # (dos : texte de la pastille aligné à gauche dans les 3 PDF d'origine)
 
 
 def hexcol(c):
@@ -101,13 +147,24 @@ def unhighlight(im, rects, prow):
 def build(lang, m):
     path = os.path.join(SRC, f"CATALOGUE_LOTUS_{m}_D-SLS-14_V6_{lang.upper()}_WEB.pdf")
     doc = fitz.open(path)
+    font_weights(doc)
     rtl = lang == "ar"
     items, rows, kill_text, kill_hl = [], [], {}, {}
     for pi, page in enumerate(doc):
         pn = pi + 1
+        pills = [d["rect"] for d in page.get_drawings()
+                 if d.get("fill") and sum(d["fill"][:3]) < 1.2 and d["rect"].height < 40 and d["rect"].width < page.rect.width * .9]
         for b in page.get_text("rawdict")["blocks"]:
+            lines_ = []          # lignes de même ligne de base réunies (l'arabe découpe « 50 » « –100 » « W · LOTUS 2 »)
             for ln in b.get("lines", []):
-                chars = [(PUA.get(c["c"], c["c"]), c["bbox"], c["origin"], style(sp)) for sp in ln["spans"] for c in sp["chars"]]
+                cc = [(PUA.get(c["c"], c["c"]), c["bbox"], c["origin"], style(sp)) for sp in ln["spans"] for c in sp["chars"]]
+                pv = lines_[-1] if lines_ else None
+                if cc and pv and rtl and abs(pv[0][2][1] - cc[0][2][1]) < .5 and \
+                        min(abs(min(c[1][0] for c in pv) - max(c[1][2] for c in cc)), abs(min(c[1][0] for c in cc) - max(c[1][2] for c in pv))) < 2 * cc[0][3][2]:
+                    lines_[-1] += cc
+                elif cc:
+                    lines_.append(cc)
+            for chars in lines_:
                 text = "".join(c[0] for c in chars)
                 if not text.strip():
                     continue
@@ -128,18 +185,50 @@ def build(lang, m):
                 k = 0
                 while k < min(len(text), len(new)) and text[k] == new[k]:
                     k += 1
-                ltr = not any(ARAB.match(c[0]) for c in chars)
+                ltr = lang != "ar" and not any(ARAB.match(c[0]) for c in chars)
+                chars_k, new_k = 0, new
                 if not ltr:            # ligne avec de l'arabe : réécrire depuis la 1re différence si la fin est latine
                     tail = chars[k:]
-                    if not any(ARAB.match(c[0]) for c in tail) and all(tail[q + 1][1][0] >= tail[q][1][0] - .5 for q in range(len(tail) - 1)):
-                        ltr, chars_k, new_k = True, k, new[k:]
+                    k0 = k                 # début du passage latin qui contient la valeur
+                    while k0 > 0 and not ARAB.match(chars[k0 - 1][0]) and chars[k0 - 1][1][0] <= chars[k0][1][0] + .5:
+                        k0 -= 1
+                    while k0 < k and chars[k0][0] in " :":
+                        k0 += 1
+                    rest = text[k0:]
+                    head_ok = re.match(r"\s*LOTUS D-SLS", rest) or re.search(r"/ ?27\s*$", rest.split(":")[0]) or re.match(r"\s*\d+[–-]\d+\s?W —", rest)
+                    if head_ok and not any(ARAB.match(c[0]) for c in tail) and all(tail[q + 1][1][0] >= tail[q][1][0] - .5 for q in range(len(tail) - 1)):
+                        ltr, chars_k, new_k = True, k0, new[k0:]
                 else:
                     chars_k, new_k = 0, new
                 parts = [(chars_k, len(chars), new_k)] if ltr else []
-                if not ltr:            # arabe : on ne remplace que les valeurs, sur place
-                    for rx, rep in rs:
-                        for mt in rx.finditer(text):
-                            parts.append((mt.start(), mt.end(), rx.sub(rep, mt.group(0))))
+                scr = set()
+                if not ltr:            # arabe : on ne remplace que les valeurs, sur place (valeurs voisines fusionnées)
+                    spans_ = sorted((mt.start(), mt.end()) for rx, rep in rs for mt in rx.finditer(text))
+                    merged, scr = [], set()
+                    for a0, a1 in spans_:
+                        if merged and not any(ARAB.match(c[0]) for c in chars[merged[-1][1]:a0]) and a0 - merged[-1][1] < 8:
+                            merged[-1][1] = max(merged[-1][1], a1)
+                        else:
+                            merged.append([a0, a1])
+                    for a0, a1 in merged:
+                        if any(chars[q + 1][1][0] < chars[q][1][0] - .5 for q in range(a0, a1 - 1)):
+                            # ordre visuel brouillé (bidi) : on réécrit tout le passage latin, de gauche à droite
+                            while a0 > 0 and not ARAB.match(chars[a0 - 1][0]) and chars[a0 - 1][0] not in " ":
+                                a0 -= 1
+                            while a1 < len(chars) and not ARAB.match(chars[a1][0]) and chars[a1][0] not in "،":
+                                a1 += 1
+                            while a1 > a0 and chars[a1 - 1][0] == " ":
+                                a1 -= 1
+                            scr.add(a0)
+                        else:              # garder la ponctuation collée à la valeur
+                            if a0 > 0 and chars[a0 - 1][0] in "(":
+                                a0 -= 1
+                            if a1 < len(chars) and chars[a1][0] in ",)":
+                                a1 += 1
+                        seg = text[a0:a1]
+                        for rx, rep in rs:
+                            seg = rx.sub(rep, seg)
+                        parts.append((a0, a1, seg))
                 for a0, a1, t_new in parts:
                     cs = chars[a0:a1]
                     if not cs:
@@ -154,14 +243,28 @@ def build(lang, m):
                         for rx, rep in rs:
                             sg[1] = rx.sub(rep, sg[1])
                     if "".join(t for _, t in segs) != t_new:
-                        segs = [[cs[0][3], t_new]]
+                        segs = [[max((c[3] for c in cs if c[0].strip()), key=lambda st: st[0], default=cs[0][3]), t_new]]
                     x0 = min(c[1][0] for c in cs); x1 = max(c[1][2] for c in cs)
                     y0 = min(c[1][1] for c in cs); y1 = max(c[1][3] for c in cs)
                     sz = max(c[3][2] for c in cs)
+                    if lang == "ar" and (m, pi, round(cs[0][2][1])) in FRW and len(segs) == 1 and segs[0][0][0] == 400:
+                        segs = [[(FRW[(m, pi, round(cs[0][2][1]))], st[1], st[2]), t] for st, t in segs]
+                    if lang == "fr" and len(segs) == 1:
+                        FRW[(m, pi, round(cs[0][2][1]))] = segs[0][0][0]
+                    al = align(pills, x0, y0, x1, y1, page.rect.width) if chars_k == 0 and ltr else (1 if ltr or a0 in scr else 0)
+                    if al == 1 and chars_k and lang == "ar":
+                        al = 1            # arabe : la valeur reste collée au mot arabe à sa droite
                     items.append({"k": "txt", "p": pi, "x0": round(x0, 2), "x1": round(x1, 2), "bl": round(cs[0][2][1], 2),
-                                  "sz": round(sz, 2), "ra": 0,
-                                  "segs": [{"t": t, "f": "in", "w": st[0], "col": st[1], "sz": st[2]} for st, t in segs]})
-                    kill_text.setdefault(pi, []).append(fitz.Rect(x0 - .3, y0 + .6, x1 + .3, y1 - .6))
+                                  "sz": round(sz, 2), "ra": 1 if al == 1 else 0, "c": 1 if al == 2 else 0,
+                                  "fit": round(x1 - x0, 2) if not ltr and a0 not in scr else 0,
+                                  "cx": round((x0 + x1) / 2, 2),
+                                  "segs": [{"t": re.sub(r",(?=[A-Za-z]|$)", ",\u00a0", t) if rtl else t, "f": "in", "w": st[0], "col": st[1], "sz": st[2]} for st, t in segs]})
+                    if lang == "ar":   # bande étroite autour de la ligne : les lettres arabes voisines débordent
+                        blv = cs[0][2][1]
+                        pad = -.3 if ltr or a0 in scr else 1.2
+                        kill_text.setdefault(pi, []).append(fitz.Rect(x0 - pad, blv - .62 * sz, x1 + pad, blv - .12 * sz))
+                    else:
+                        kill_text.setdefault(pi, []).append(fitz.Rect(x0 + .3, y0 + .6, x1 - .3, y1 - .6) if False else fitz.Rect(x0 - .3, y0 + .6, x1 + .3, y1 - .6))
         if pn in TABLE_PAGES:
             for dr in page.get_drawings():
                 f, r = dr.get("fill"), dr["rect"]
