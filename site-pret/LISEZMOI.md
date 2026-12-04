@@ -344,3 +344,21 @@ Contenu :
 5. Mettre à jour `gestion/manuel.html` seulement si le Générateur y est décrit.
 
 Non vérifié : le Générateur de l'espace privé, qui demande une connexion. Le rendu a été testé avec le catprint.js du site sur la page publique LOTUS.
+
+## Plateformes : les cartes « fonctions » ne s'ouvraient pas (`site-pret/fonctions-cliquables/`)
+
+Défaut : dans la présentation d'une plateforme (Marchés publics, Calcul photométrique, Gestion, CMS TALQ), les cartes « Ce que vous pouvez faire » et « Toutes les fonctions de la plateforme » avaient l'air de boutons, mais ne faisaient rien quand on les touchait (simples `<div>` sans action).
+
+Correction (3 remplacements dans `assets/app.js`) :
+- chaque carte porte `data-v="feat" role="button" tabindex="0"` et un curseur main ;
+- toucher une carte fait comme « Voir la démo » : Marchés publics et Calcul ouvrent la plateforme ; Gestion ouvre la démo ; CMS TALQ (sans démo) ouvre la connexion ;
+- clavier : Entrée ou Espace sur une carte l'ouvre.
+
+| Fichier | Base | Contenu |
+|---|---|---|
+| `assets/app.js` | en ligne `?v=202612041200` | fichier corrigé, prêt à envoyer |
+| `patch_app.py` | — | refait la correction sur le fichier en ligne s'il a changé entre-temps : `python3 patch_app.py app.js-en-ligne app.js-corrigé` (il s'arrête si un motif manque) |
+
+Mise en ligne : récupérer `assets/app.js` en ligne. S'il n'est plus identique à la base, relancer `patch_app.py` dessus. Envoyer le fichier, le relire en ligne, PUIS changer `app.js?v=202612041200` → `app.js?v=202612041600` sur toutes les pages qui l'appellent (5 langues). Vérifier une page par langue : ouvrir Marchés publics, toucher une carte de fonction, la plateforme doit s'ouvrir.
+
+Attention : `zoom-souple` modifie aussi `assets/app.js`. Si les deux sont lancés, appliquer `patch_app.py` sur le fichier issu de l'autre paquet.
