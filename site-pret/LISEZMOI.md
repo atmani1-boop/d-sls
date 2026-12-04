@@ -303,3 +303,12 @@ En ligne : `assets/dial2050.css?v=12p`. Seules 2 règles changent (lignes `secti
 - coins `clamp(22px,3vw,36px)` → `clamp(20px,2.6vw,30px)` ;
 - ombre : anneau gris + liseré blanc + ombre forte → une ombre douce `0 10px 26px rgba(20,28,40,.16)`.
 Publier `assets/dial2050.css`, vérifier qu'il est identique, puis `dial2050.css?v=12p` → `?v=13p` sur toutes les pages qui l'appellent (au moins `/{fr,it,en,es,ar}/`), vérifier une page par langue. Ne pas publier `cadre-valider.html`.
+
+## Catalogues PDF verrouillés (dossier `site-pret/catalogues-verrou/`)
+
+Demande : tous les catalogues verrouillés pour que personne ne puisse les modifier.
+Verrou PDF : ouverture et impression libres, sans mot de passe ; modification, copie du texte, extraction / assemblage de pages et annotations interdites. Mot de passe propriétaire tiré au hasard pour chaque fichier, jamais écrit ni affiché (aucun secret dans le code). Pour modifier un catalogue plus tard : repartir de l'original gardé.
+1. **Catalogues du site (`/docs/*.pdf`, environ 50 fichiers)** : sur le serveur, `python3 verrouiller.py <dossier docs>` (besoin de `pikepdf`). Le script garde d'abord une copie de chaque original dans `docs/_originaux-AAAAMMJJ/` (rien n'est supprimé), laisse tel quel un PDF déjà verrouillé (certains le sont déjà, ex. D-SLS-4), vérifie le nombre de pages avant de remplacer. Les liens ne changent pas. Bloquer l'accès web à `docs/_originaux-*` (ou les ranger hors du dossier public).
+2. **Catalogue digital (PDF fabriqué dans le navigateur)** : `assets/catpdf.js` = en ligne `?v=4` + verrou jsPDF (`encryption`, permission « print » seule). Publier, vérifier identique, puis `catpdf.js?v=4` → `?v=5` sur toutes les pages qui l'appellent.
+Testé ici : script sur 2 catalogues du site (rendu OK, déjà-verrouillé détecté), générateur jsPDF 4.2.1 → PDF chiffré, s'ouvre et s'imprime.
+Limite à dire au client : le verrou PDF est respecté par les lecteurs (Acrobat, Aperçu, navigateurs), mais un outil spécialisé peut le retirer ; il empêche la modification courante, pas un pirate.
