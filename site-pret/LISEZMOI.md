@@ -362,3 +362,9 @@ Correction (3 remplacements dans `assets/app.js`) :
 Mise en ligne : récupérer `assets/app.js` en ligne. S'il n'est plus identique à la base, relancer `patch_app.py` dessus. Envoyer le fichier, le relire en ligne, PUIS changer `app.js?v=202612041200` → `app.js?v=202612041600` sur toutes les pages qui l'appellent (5 langues). Vérifier une page par langue : ouvrir Marchés publics, toucher une carte de fonction, la plateforme doit s'ouvrir.
 
 Attention : `zoom-souple` modifie aussi `assets/app.js`. Si les deux sont lancés, appliquer `patch_app.py` sur le fichier issu de l'autre paquet.
+
+## catalogue-digital-A (zone privée : option A choisie — aperçu, rien à publier pour l'instant)
+L'utilisateur a choisi l'option A (deux cartes « Puissance exacte » / « Conforme au CPS ») et le mode CPS.
+- `catalogue-digital-A/catalogue-digital-A.html` : aperçu qui marche avec le vrai moteur `catprint.js` (V6) et 4 pages françaises par modèle. Mode CPS : import PDF / Word / texte, lecture des exigences (puissance, flux, efficacité, CCT ou plage, IRC, IP, IK, gradation, durée de vie, garantie), comparaison avec le LOTUS (IP67, IK09, 187 lm/W, L90B10 ≥ 100 000 h, garantie 7 ans / 10 ans option W10), puis choix automatique de la puissance (flux ÷ 187, plafonné par la puissance max).
+- `build_apercu.py` + `apercu.tpl.html` : refont l'aperçu.
+- Intégration dans la vraie zone privée : en attente du code source du générateur privé (demandé à la session serveur, à copier sans aucun secret dans `site-pret/prive-source/`).
