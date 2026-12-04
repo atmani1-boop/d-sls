@@ -294,3 +294,12 @@ En simulation, le zoom élastique marche sur l'animation ; blocage pas reproduit
 En ligne : `assets/app.js?v=202612032330`. Ce paquet = ce fichier avec ces 4 retouches (bloc M15 et bloc « zoom de l'iPhone »), rien d'autre.
 Publier `assets/app.js`, vérifier qu'il est identique, puis `app.js?v=202612032330` → `?v=202612040100` sur toutes les pages qui l'appellent (5 langues), vérifier une page par langue. Ne pas publier `zoom-valider.html`.
 La Gestion ouverte seule (`/gestion/`) a sa propre copie du zoom (`gestion/fix-mobile.js`) : non modifiée ici.
+
+## Accueil : cadre fin comme l'aperçu du devis (dossier `site-pret/cadre-fin/`)
+
+Demande : sur PC et iPhone, les blocs encadrés de l'accueil (grande image avec les luminaires, LiDAR, et les autres sections `c50`, `hx`, `ld`, `pz`) doivent avoir le même cadre que l'aperçu du devis, sans gros bord noir.
+En ligne : `assets/dial2050.css?v=12p`. Seules 2 règles changent (lignes `section.c50` et `section.hx, .ld, .pz`) :
+- bord `clamp(7px,1vw,12px) solid #2A2E35` → `3px solid #2A2E35` ;
+- coins `clamp(22px,3vw,36px)` → `clamp(20px,2.6vw,30px)` ;
+- ombre : anneau gris + liseré blanc + ombre forte → une ombre douce `0 10px 26px rgba(20,28,40,.16)`.
+Publier `assets/dial2050.css`, vérifier qu'il est identique, puis `dial2050.css?v=12p` → `?v=13p` sur toutes les pages qui l'appellent (au moins `/{fr,it,en,es,ar}/`), vérifier une page par langue. Ne pas publier `cadre-valider.html`.
