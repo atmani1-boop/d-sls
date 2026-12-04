@@ -1,0 +1,95 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devis HT · montant demandé</title>
+<style>
+:root{--o:#F68A00;--o2:#C46A00;--ink:#1E252C;--mut:#6B7480;--line:#E3E7EC;--bg:#F4F6F8}
+*{box-sizing:border-box}body{margin:0;background:#E6E9ED;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #D5DAE0;padding:8px 10px;display:flex;gap:6px;align-items:center}
+header b{font:800 13px system-ui;color:var(--mut);margin-right:2px}header button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 0;font:800 15px system-ui}
+header button.on{background:var(--o);border-color:var(--o);color:#fff}
+.ex{display:none;max-width:480px;margin:10px auto 30px;background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12)}.ex.on{display:block}
+.cap{padding:10px 16px;background:#fff;font:600 13px/1.35 system-ui;color:var(--mut);border-bottom:1px solid var(--line)}.cap b{color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.top h2{margin:0;font:800 22px/1.1 Georgia,serif}.badge{display:none;margin-left:8px;font:800 10.5px system-ui;letter-spacing:.06em;padding:4px 8px;border-radius:6px;background:#FFF1DE;color:var(--o2);vertical-align:middle}.ht .badge{display:inline-block}
+.x{border:0;background:#2E343B;color:#fff;border-radius:9px;padding:8px 12px;font:800 13px system-ui}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px}.steps span{border:1.5px solid var(--ink);border-radius:12px;padding:9px 0;text-align:center;font:800 14px system-ui}.steps span.on{background:var(--o);border-color:var(--o);color:#fff}
+.body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:block;font:700 11px/1 system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.f input,.f select{width:100%;border:1.5px solid #9AA3AD;border-radius:12px;padding:12px;font:600 17px system-ui;color:var(--ink);background:#fff}
+.chips{display:flex;gap:8px}.chip{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 8px;font:800 14px system-ui;color:var(--ink)}.chip.on{border-color:var(--o);background:#FFF8EE;color:var(--o2)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#E9ECF0;border-radius:12px;padding:3px;gap:3px}.seg button{border:0;background:none;border-radius:9px;padding:11px 6px;font:800 14px system-ui;color:var(--mut)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button[disabled]{opacity:.35}
+.box{border:1.5px dashed rgba(246,138,0,.55);background:#FFF8EE;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.box .k{font:800 12px system-ui;letter-spacing:.06em;color:var(--o2);text-transform:uppercase}
+.amt{display:flex;align-items:center;border:1.5px solid #9AA3AD;border-radius:12px;background:#fff;overflow:hidden}.amt input{flex:1;min-width:0;border:0;padding:12px;font:700 18px system-ui;text-align:right;outline:0}.amt span{padding:0 12px;font:800 14px system-ui;color:var(--mut);white-space:nowrap}
+.hint{font:500 12px/1.4 system-ui;color:var(--mut)}
+.clr{border:0;background:none;color:#C0392B;font:700 13px system-ui;padding:4px 0;align-self:flex-start}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}.sw b{font-size:15px}.sw small{display:block;color:var(--mut);font-size:12px}
+.tg{width:48px;height:28px;border-radius:14px;background:#C9CED6;position:relative;flex:none;transition:background .2s}.tg:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.on>.tg{background:var(--o)}.on>.tg:after{left:23px}
+.link{border:0;background:none;color:var(--o2);font:800 14px system-ui;text-align:left;padding:2px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:#fff;border-top:1px solid var(--line)}
+.foot small{display:block;font:600 13px system-ui;color:var(--mut)}.foot b{font:800 24px system-ui;color:var(--o2)}
+.next{border:1.5px solid var(--ink);background:#fff;border-radius:12px;padding:12px 18px;font:800 16px system-ui}
+.mini{display:flex;gap:4px;margin-top:4px}.mini button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:800 11.5px system-ui;color:var(--mut)}.mini button.on{border-color:var(--o);color:var(--o2);background:#FFF8EE}
+</style></head><body>
+<header><b>Exemple</b><button class="on" data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button></header>
+
+<!-- squelette commun -->
+<template id="head"><div class="top"><h2>Nouveau Devis<span class="badge">HORS TAXES</span></h2><button class="x">Exit</button></div>
+<div class="steps"><span class="on">① Client</span><span>② Produits</span><span>③ Envoyer</span></div></template>
+<template id="cli"><div class="g2"><div class="f"><label>Réf devis</label><input value="D-2026-001"></div><div class="f"><label>Date</label><input value="02/12/2026"></div></div>
+<div class="f"><label>Client</label><input placeholder="Tapez ou sélectionnez…"></div>
+<div class="g2"><div class="f"><label>Devise</label><select><option>MAD</option></select></div><div class="f"><label>État</label><select><option>En cours</option></select></div></div></template>
+<template id="foot"><div class="foot"><div><small data-tl>Total TTC</small><b data-tv>0,00 MAD</b></div><button class="next">Suivant ›</button></div></template>
+
+<div class="ex on" data-e="1"><div class="cap"><b>1 · Pastilles en haut</b> — le mode du devis d'abord ; la case « Montant demandé » suit : en HT seul, TTC est grisé.</div>
+<div data-h></div><div class="body"><div class="chips"><button class="chip on" data-mode="ttc">Avec TVA (TTC)</button><button class="chip" data-mode="ht">Hors taxes (HT)</button></div><div data-c></div>
+<div class="box"><div class="k">🎯 Montant demandé par le client</div><div class="seg"><button data-u="HT">HT</button><button class="on" data-u="TTC">TTC</button></div>
+<div class="amt"><input inputmode="decimal" placeholder="0,00" data-a><span data-us>TTC (MAD)</span></div><div class="hint">Facultatif. Les prix s'ajustent pour tomber exactement sur ce total (les quantités ne changent pas).</div><button class="clr" data-clr>Effacer</button></div></div><div data-f></div></div>
+
+<div class="ex" data-e="2"><div class="cap"><b>2 · Une seule carte « Montants »</b> — mode et montant demandé regroupés ; l'unité du montant suit le mode tout seul.</div>
+<div data-h></div><div class="body"><div data-c></div>
+<div class="box"><div class="k">💶 Montants du devis</div><div class="seg"><button class="on" data-mode="ttc">Avec TVA</button><button data-mode="ht">Hors taxes</button></div>
+<div class="f" style="margin:0"><label>Montant demandé (facultatif)</label><div class="amt"><input inputmode="decimal" placeholder="0,00" data-a><span data-us>TTC (MAD)</span></div></div>
+<div class="mini" data-mini><button data-u="HT">saisir en HT</button><button class="on" data-u="TTC">saisir en TTC</button></div><button class="clr" data-clr>Effacer</button></div></div><div data-f></div></div>
+
+<div class="ex" data-e="3"><div class="cap"><b>3 · Interrupteur + montant replié</b> — « Devis hors taxes » en interrupteur ; le montant imposé ne s'ouvre que si on en a besoin.</div>
+<div data-h></div><div class="body"><div data-c></div>
+<div class="sw" data-sw><span><b>Devis hors taxes</b><small>Aucune TVA — total en HT</small></span><span class="tg"></span></div>
+<button class="link" data-open>＋ Le client impose un montant</button>
+<div class="box" data-pane hidden><div class="k">🎯 Montant demandé</div><div class="seg"><button data-u="HT">HT</button><button class="on" data-u="TTC">TTC</button></div><div class="amt"><input inputmode="decimal" placeholder="0,00" data-a><span data-us>TTC (MAD)</span></div><button class="clr" data-clr>Effacer</button></div></div><div data-f></div></div>
+
+<div class="ex" data-e="4"><div class="cap"><b>4 · Trois pastilles</b> — « TTC », « HT » (TVA calculée) ou « HT seul » (sans TVA) : un seul choix pour le montant et le mode.</div>
+<div data-h></div><div class="body"><div data-c></div>
+<div class="box"><div class="k">🎯 Montant demandé par le client</div><div class="chips" style="gap:6px"><button class="chip" data-u="HT">HT</button><button class="chip on" data-u="TTC">TTC</button><button class="chip" data-u="HTS">HT seul</button></div>
+<div class="amt"><input inputmode="decimal" placeholder="0,00" data-a><span data-us>TTC (MAD)</span></div><div class="hint" data-h4>« HT seul » : devis sans TVA.</div><button class="clr" data-clr>Effacer</button></div></div><div data-f></div></div>
+
+<div class="ex" data-e="5"><div class="cap"><b>5 · Mode dans la barre du bas</b> — le choix TTC / HT est collé au total, toujours visible ; la case montant reste comme aujourd'hui.</div>
+<div data-h></div><div class="body"><div data-c></div>
+<div class="box"><div class="k">🎯 Montant demandé par le client</div><div class="seg"><button data-u="HT">HT</button><button class="on" data-u="TTC">TTC</button></div><div class="amt"><input inputmode="decimal" placeholder="0,00" data-a><span data-us>TTC (MAD)</span></div><button class="clr" data-clr>Effacer</button></div></div>
+<div class="foot"><div><small data-tl>Total TTC</small><b data-tv>0,00 MAD</b><div class="mini" data-mini2><button class="on" data-mode="ttc">Avec TVA</button><button data-mode="ht">Hors taxes</button></div></div><button class="next">Suivant ›</button></div></div>
+
+<script>
+var H=document.getElementById('head').innerHTML,C=document.getElementById('cli').innerHTML,F=document.getElementById('foot').innerHTML;
+function fm(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ /g,' ')+' MAD'}
+document.querySelectorAll('.ex').forEach(function(e){
+ e.querySelectorAll('[data-h]').forEach(function(x){x.outerHTML=H});e.querySelectorAll('[data-c]').forEach(function(x){x.outerHTML=C});e.querySelectorAll('[data-f]').forEach(function(x){x.outerHTML=F});
+ var st={ht:false,u:'TTC'};
+ function draw(){if(e.dataset.e==='4'){st.ht=st.u==='HTS'}e.classList.toggle('ht',st.ht);if(st.ht&&st.u==='TTC')st.u='HT';
+  e.querySelectorAll('[data-u]').forEach(function(b){var u=b.dataset.u;b.classList.toggle('on',u===st.u||(u==='HTS'&&st.u==='HTS'));if(u==='TTC'&&b.closest('.seg'))b.disabled=st.ht});
+  if(e.dataset.e==='4'){st.ht=st.u==='HTS'}
+  e.querySelectorAll('[data-mode]').forEach(function(b){b.classList.toggle('on',(b.dataset.mode==='ht')===st.ht)});
+  var sw=e.querySelector('[data-sw]');if(sw)sw.classList.toggle('on',st.ht);
+  var unit=st.u==='TTC'?'TTC':'HT';e.querySelectorAll('[data-us]').forEach(function(s){s.textContent=unit+' (MAD)'});
+  var v=parseFloat((e.querySelector('[data-a]').value||'').replace(/\s/g,'').replace(',','.'))||0,t=0;
+  if(v){t=st.ht?v:(unit==='TTC'?v:v*1.2)}
+  e.querySelector('[data-tl]').textContent=st.ht?'Total hors taxes (HT)':'Total TTC';e.querySelector('[data-tv]').textContent=fm(t)}
+ e.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){st.ht=b.dataset.mode==='ht';draw()}});
+ e.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){if(b.disabled)return;st.u=b.dataset.u;draw()}});
+ var sw=e.querySelector('[data-sw]');if(sw)sw.onclick=function(){st.ht=!st.ht;draw()};
+ var op=e.querySelector('[data-open]');if(op)op.onclick=function(){var p=e.querySelector('[data-pane]');p.hidden=!p.hidden;op.textContent=(p.hidden?'＋ ':'－ ')+'Le client impose un montant'};
+ e.querySelector('[data-a]').oninput=draw;e.querySelector('[data-clr]').onclick=function(){e.querySelector('[data-a]').value='';draw()};
+ draw();
+});
+document.querySelectorAll('header button').forEach(function(b){b.onclick=function(){document.querySelectorAll('header button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.ex').forEach(function(x){x.classList.toggle('on',x.dataset.e===b.dataset.t)});scrollTo(0,0)}});
+</script></body></html>

@@ -1,0 +1,118 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Envoi devis · 5 formats écran</title><style>
+:root{--o:#F68A00;--o2:#C46A00;--ink:#1E252C;--mut:#6B7480;--line:#E3E7EC;--gold:#B8860B}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#E9ECF0}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;background:#fff}
+.tabs{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center;flex:none}
+.tabs b{font:800 12px/1 system-ui;color:var(--mut);margin-right:4px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;font:800 14px/1 system-ui;color:var(--ink)}
+.tabs button.on{background:var(--o);border-color:var(--o);color:#fff}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 14px;flex:none}
+.hd h2{margin:0;font:800 16px/1.2 system-ui;flex:1}.hd h2 small{display:block;font:500 12px/1.3 system-ui;color:var(--mut)}
+.x{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--mut)}
+.pv{flex:1;min-height:0;background:#F1F3F6;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pv .hold{position:relative}
+.pv .sheet{position:absolute;left:0;top:0;transform-origin:top left}
+.lbl{position:absolute;top:8px;left:10px;font:700 10.5px/1 system-ui;color:var(--mut);letter-spacing:.06em;background:rgba(255,255,255,.85);padding:4px 7px;border-radius:6px;z-index:2}
+.ctl{flex:none;max-height:50vh;max-height:50dvh;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#fff;position:relative}
+.v{display:none}.v.on{display:flex;flex-direction:column;gap:10px}
+.ic{width:20px;height:20px;flex:none}.ic.s{width:16px;height:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F3F6;border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:9px;font:700 14px/1 system-ui;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.send{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:12px;background:var(--o);color:#fff;font:800 16px/1 system-ui;padding:14px}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ib{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink)}
+.ib small{font:700 11px/1 system-ui}.ib.on{border-color:var(--o);background:#FFF8EE}
+.tgl{display:flex;align-items:center;justify-content:space-between;font:700 14px/1 system-ui}
+.tg{width:46px;height:26px;border-radius:13px;background:#C9CED6;position:relative;flex:none;transition:background .2s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:var(--o)}.tg.on:after{left:23px}
+.rounds{display:flex;justify-content:space-between}
+.rd{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;font:600 11.5px/1 system-ui;color:var(--ink);flex:1}
+.rd span{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center}
+.rd.on span{border:2px solid var(--o);background:#FFF8EE}
+.sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sel2 label{display:flex;flex-direction:column;gap:5px;font:700 11px/1 system-ui;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.sel2 select{font:600 15px/1.2 system-ui;color:var(--ink);border:1.5px solid #C9CED6;border-radius:10px;padding:11px 8px;background:#fff;width:100%}
+.split{display:flex;gap:2px}.split .send{border-radius:12px 0 0 12px}
+.more{border:0;background:var(--o2);color:#fff;font:800 18px/1 system-ui;width:54px;border-radius:0 12px 12px 0}
+.menu{display:none;position:absolute;left:14px;right:14px;bottom:72px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2);overflow:hidden}
+.menu.open{display:block}.menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px 14px;font:700 15px/1 system-ui;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:700 14px/1 system-ui;color:var(--ink)}
+.chip.on{border-color:var(--o);background:#FFF8EE;color:var(--o2)}
+.vt{font:700 11px/1 system-ui;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.nostamp .stamp,.nostamp .signa{display:none}
+.sheet{width:595px;min-height:842px;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.14);padding:34px 36px 26px;transform-origin:top left;position:relative;font-size:10.5px;color:#222}
+.sh-hd{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;border-bottom:2px solid var(--gold)}
+.brand{font:900 26px/1 system-ui;letter-spacing:.04em;color:var(--gold)}.brand small{display:block;font:600 7.5px/1.6 system-ui;letter-spacing:.06em;color:#555}
+.coord{font:600 8px/1.6 system-ui;color:#7a5b12;text-align:right}
+.ttl{display:flex;justify-content:space-between;align-items:flex-start;margin-top:18px;gap:16px}
+.ttl h1{margin:0;font:800 26px/1 system-ui;color:var(--gold);letter-spacing:.04em}
+.ttl .ref{font:600 9.5px/1.7 system-ui;color:#444;margin-top:6px}
+.cli{border:1px solid #ddd;border-radius:8px;padding:10px 12px;min-width:200px;font:500 9.5px/1.6 system-ui}
+.cli b{font-size:11px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th{background:var(--gold);color:#fff;font:700 8.5px/1 system-ui;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:left}
+th.r,td.r{text-align:right;white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid #eee;font:500 9.5px/1.35 system-ui;vertical-align:top}
+td b{font-weight:700}
+.tot{display:flex;justify-content:flex-end;margin-top:14px}
+.tot table{width:230px;margin:0}.tot td{border:0;padding:5px 6px}.tot tr.g td{background:var(--gold);color:#fff;font:800 11px/1 system-ui;padding:9px 6px}
+.arr{margin-top:16px;padding:10px 12px;border-left:3px solid var(--gold);background:#FBF7EE;font:500 9.5px/1.6 system-ui}
+.arr b{color:#7a5b12}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;min-height:96px}
+.sig .box{width:46%;text-align:center;font:600 8.5px/1.4 system-ui;color:#555}
+.sig .zone{height:70px;border-bottom:1px solid #bbb;position:relative;margin-bottom:6px}
+.stamp{position:absolute;left:50%;top:2px;transform:translateX(-50%) rotate(-12deg);width:84px;height:84px;border-radius:50%;border:3px double #2F5FC4;color:#2F5FC4;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 8px/1.25 system-ui;text-align:center;opacity:.85}
+.signa{position:absolute;left:50%;bottom:4px;transform:translateX(-30%);font:italic 600 24px/1 "Brush Script MT","Segoe Script",cursive;color:#1d3f8a}
+.foot{position:absolute;left:36px;right:36px;bottom:18px;border-top:1px solid #eee;padding-top:6px;text-align:center;font:500 7.5px/1.4 system-ui;color:#888}
+.wm{position:absolute;left:0;right:0;top:46%;text-align:center;font:900 60px/1 system-ui;color:rgba(184,134,11,.06);letter-spacing:.1em;pointer-events:none}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="#22A366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.1 1.6.8"/></symbol>
+<symbol id="i-wc" viewBox="0 0 24 24" fill="none" stroke="#1AAD19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.5" cy="10" rx="6.5" ry="5.2"/><path d="M14.5 18.5a5.5 4.4 0 1 0-3.6-7.7"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-4 6-4s1 3 3 3 3-3 5-3"/><path d="m15 3 6 6-9 9H6v-6z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+</defs></svg>
+<div class="app">
+ <div class="tabs"><b>Exemple</b><button class="on" data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button></div>
+ <div class="hd"><h2>Envoyer le devis D-2026-00120<small>Client SARL · CL165 · 311 280 MAD TTC</small></h2><button class="x">✕</button></div>
+ <div class="pv" id="pv"><span class="lbl">APERÇU · 1 PAGE</span><div class="hold" id="hold"><div class="sheet">
+    <div class="wm">LUSSOLIGHT</div>
+    <div class="sh-hd"><div class="brand">LUSSOLIGHT<small>VENTE MATÉRIEL ET LUMINAIRES ÉCLAIRAGE LED</small></div>
+     <div class="coord">Av. Hassan II, Béni Mellal<br>GSM · E-mail<br>RC · Patente · IF · ICE</div></div>
+    <div class="ttl"><div><h1>DEVIS</h1><div class="ref">N° D-2026-00120<br>Date : 01/12/2026<br>Validité : 30 jours</div></div>
+     <div class="cli">Client<br><b>Client SARL · CL165</b><br>ICE : —</div></div>
+    <table><thead><tr><th>#</th><th>Réf.</th><th>Désignation</th><th>Unité</th><th class="r">Qté</th><th class="r">Prix U. HT</th><th class="r">Total HT</th></tr></thead>
+     <tbody><tr><td>1</td><td><b>D-SLS-23-150W</b></td><td>Lanterne couronne à vasque 150 W — LED D-SLS, IP66, DALI-2 D4i + DT8</td><td>Pièce</td><td class="r">8</td><td class="r">22 300</td><td class="r"><b>178 400</b></td></tr>
+     <tr><td>2</td><td><b>Luminaire jardin</b></td><td>Luminaire jardin + candélabre 4 m</td><td>Pièce</td><td class="r">18</td><td class="r">4 500</td><td class="r"><b>81 000</b></td></tr></tbody></table>
+    <div class="tot"><table><tr><td>Total HT</td><td class="r">259 400 MAD</td></tr><tr><td>TVA 20 %</td><td class="r">51 880 MAD</td></tr><tr class="g"><td>Total TTC</td><td class="r">311 280 MAD</td></tr></table></div>
+    <div class="arr">Arrêté le présent devis à la somme de : <b>311 280 MAD TTC</b><br><i>Trois cent onze mille deux cent quatre-vingts dirhams</i><br>Avance 50 % à la commande : <b>155 640 MAD</b> — reste à la livraison : <b>155 640 MAD</b></div>
+    <div class="sig"><div class="box"><div class="zone"></div>Bon pour accord — le client</div>
+     <div class="box"><div class="zone"><span class="stamp">LUSSOLIGHT<br>SARL AU<br>Béni Mellal</span><span class="signa">Lussolight</span></div>Cachet et signature — LUSSOLIGHT</div></div>
+    <div class="foot">LUSSOLIGHT SARL AU · Béni Mellal</div>
+   </div></div></div>
+ <div class="ctl"><div class="v on" data-v="1"><div class="vt">1 · Segment + rangée d’icônes</div><div class="seg"><button class="on" data-v="avec">Avec cachet</button><button data-v="sans">Sans cachet</button></div><div class="icons"><button class="ib on" data-m="Email"><svg class="ic "><use href="#i-mail"/></svg><small>Email</small></button><button class="ib" data-m="WhatsApp"><svg class="ic "><use href="#i-wa"/></svg><small>WhatsApp</small></button><button class="ib" data-m="Signature"><svg class="ic "><use href="#i-sign"/></svg><small>Signature</small></button><button class="ib" data-m="WeChat"><svg class="ic "><use href="#i-wc"/></svg><small>WeChat</small></button><button class="ib" data-m="Imprimer"><svg class="ic "><use href="#i-print"/></svg><small>Imprimer</small></button></div><button class="send"><svg class="ic "><use href="#i-send"/></svg><span>Envoyer par email</span></button></div><div class="v" data-v="2"><div class="vt">2 · Interrupteur + 5 ronds</div><label class="tgl"><span>Cachet + signature</span><span class="tg on"></span></label><div class="rounds"><button class="rd on" data-m="Email"><span><svg class="ic "><use href="#i-mail"/></svg></span>Email</button><button class="rd" data-m="WhatsApp"><span><svg class="ic "><use href="#i-wa"/></svg></span>WhatsApp</button><button class="rd" data-m="Signature"><span><svg class="ic "><use href="#i-sign"/></svg></span>Signature</button><button class="rd" data-m="WeChat"><span><svg class="ic "><use href="#i-wc"/></svg></span>WeChat</button><button class="rd" data-m="Imprimer"><span><svg class="ic "><use href="#i-print"/></svg></span>Imprimer</button></div><button class="send"><svg class="ic "><use href="#i-send"/></svg><span>Envoyer par email</span></button></div><div class="v" data-v="3"><div class="vt">3 · Deux listes déroulantes</div><div class="sel2"><label>Version<select data-ver><option value="avec">Avec cachet + signature</option><option value="sans">Sans cachet (brouillon)</option></select></label><label>Envoyer par<select data-mode><option>Email</option><option>WhatsApp</option><option>Signature</option><option>WeChat</option><option>Imprimer</option></select></label></div><button class="send"><svg class="ic "><use href="#i-send"/></svg><span>Envoyer par email</span></button></div><div class="v" data-v="4"><div class="vt">4 · Un bouton « Envoyer » + menu</div><label class="tgl"><span>Cachet + signature</span><span class="tg on"></span></label><div class="split"><button class="send"><svg class="ic "><use href="#i-send"/></svg><span>Envoyer par email</span></button><button class="more" aria-label="Choisir">▾</button></div><div class="menu"><button data-m="Email"><svg class="ic "><use href="#i-mail"/></svg>Email</button><button data-m="WhatsApp"><svg class="ic "><use href="#i-wa"/></svg>WhatsApp</button><button data-m="Signature"><svg class="ic "><use href="#i-sign"/></svg>Signature</button><button data-m="WeChat"><svg class="ic "><use href="#i-wc"/></svg>WeChat</button><button data-m="Imprimer"><svg class="ic "><use href="#i-print"/></svg>Imprimer</button></div></div><div class="v" data-v="5"><div class="vt">5 · Pastilles qui défilent</div><div class="seg"><button class="on" data-v="avec">Avec cachet</button><button data-v="sans">Sans cachet</button></div><div class="chips"><button class="chip on" data-m="Email"><svg class="ic s"><use href="#i-mail"/></svg>Email</button><button class="chip" data-m="WhatsApp"><svg class="ic s"><use href="#i-wa"/></svg>WhatsApp</button><button class="chip" data-m="Signature"><svg class="ic s"><use href="#i-sign"/></svg>Signature</button><button class="chip" data-m="WeChat"><svg class="ic s"><use href="#i-wc"/></svg>WeChat</button><button class="chip" data-m="Imprimer"><svg class="ic s"><use href="#i-print"/></svg>Imprimer</button></div><button class="send"><svg class="ic "><use href="#i-send"/></svg><span>Envoyer par email</span></button></div></div>
+</div>
+<script>
+var LBL={"Email": "Envoyer par email", "WhatsApp": "Envoyer sur WhatsApp", "Signature": "Demander la signature", "WeChat": "Envoyer sur WeChat", "Imprimer": "Imprimer / PDF"};
+var pv=document.getElementById('pv'),hold=document.getElementById('hold'),sh=hold.querySelector('.sheet');
+function fit(){var s=Math.min((pv.clientWidth-16)/595,(pv.clientHeight-16)/842);sh.style.transform='scale('+s+')';hold.style.width=595*s+'px';hold.style.height=842*s+'px'}
+addEventListener('resize',fit);
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.v').forEach(function(v){v.classList.toggle('on',v.dataset.v===b.dataset.t)});fit()}});
+function ver(on){sh.classList.toggle('nostamp',!on)}
+function mode(v,l){v.querySelectorAll('.send span').forEach(function(s){s.textContent=LBL[l]})}
+document.querySelectorAll('.v').forEach(function(v){
+ v.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){v.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});ver(b.dataset.v==='avec')}});
+ v.querySelectorAll('.tgl').forEach(function(t){t.onclick=function(){var g=t.querySelector('.tg');g.classList.toggle('on');ver(g.classList.contains('on'))}});
+ v.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){v.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('on',x===b)});mode(v,b.dataset.m);var m=v.querySelector('.menu');if(m)m.classList.remove('open')}});
+ var se=v.querySelector('[data-ver]');if(se)se.onchange=function(){ver(se.value==='avec')};
+ var sm=v.querySelector('[data-mode]');if(sm)sm.onchange=function(){mode(v,sm.value)};
+ var mo=v.querySelector('.more');if(mo)mo.onclick=function(){v.querySelector('.menu').classList.toggle('open')};
+});
+fit();
+</script></body></html>
