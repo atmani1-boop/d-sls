@@ -1,0 +1,163 @@
+<title>Catalogue digital, deux modes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: proposals to choose from before going live
+   IDEA the private Générateur screen itself, shown four ways
+   PICTURE a live phone mock-up of the chosen option, working
+   COLOUR white ground, D-SLS navy #0f1a2b, orange #f08a24, button blue #2f6fe4
+   TYPE Manrope throughout
+   LAYOUT laptop: option tabs, then phone left + explanation right; phone: tabs, phone, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1a2b,#eef2f8);--mu:light-dark(#5a6678,#9aa6b8);--ln:light-dark(#e2e6ee,#24304a);--pan:light-dark(#f3f6fb,#121c2f);--or:#f08a24;--bl:#2f6fe4;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lead{color:var(--mu);max-width:62ch;margin:0 0 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{font:700 15px Manrope,sans-serif;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;gap:28px;align-items:start}
+@media(min-width:820px){.stage{grid-template-columns:380px minmax(0,1fr)}}
+.phone{background:#0f1a2b;border:3px solid #2a2e35;border-radius:30px;padding:14px 14px 18px;color:#eef2f8;box-shadow:0 10px 26px rgba(20,28,40,.16);font-size:14px;max-width:380px;margin:0 auto;width:100%}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bar b{font-size:15px}.out{background:#1c2940;border:1px solid #33425f;color:#eef2f8;border-radius:10px;padding:6px 10px;font:600 13px Manrope,sans-serif}
+.ptabs{display:flex;gap:6px;margin-bottom:12px}.ptabs span{flex:1;text-align:center;font-size:13px;padding:7px 0;border-radius:8px;background:#16223a;color:#9aa6b8}.ptabs span.on{background:#22314f;color:#fff;font-weight:700}
+.fld{margin:0 0 10px}.fld label{display:block;font-size:13px;color:#b6c1d3;margin-bottom:4px}
+.fld select,.fld input[type=text]{width:100%;font:16px Manrope,sans-serif;background:#16223a;color:#fff;border:1px solid #33425f;border-radius:10px;padding:9px 10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input[type=range]{width:100%;accent-color:var(--or)}
+.res{background:#16223a;border:1px solid #33425f;border-radius:12px;padding:10px 12px;margin:10px 0}
+.res .big{font-size:22px;font-weight:800;color:#fff}.res small{color:#9aa6b8;font-size:13px;display:block}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mode{background:#16223a;border:2px solid #33425f;border-radius:14px;padding:12px 10px;cursor:pointer;text-align:left;color:#eef2f8;font:inherit}
+.mode b{display:block;font-size:15px}.mode span{font-size:13px;color:#9aa6b8}
+.mode.on{border-color:var(--or);background:#22314f}
+.seg{display:flex;background:#16223a;border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;color:#b6c1d3;font:700 14px Manrope,sans-serif;padding:10px 4px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--or);color:#1a1004}
+.steps{display:flex;gap:4px;margin-bottom:12px}.steps i{flex:1;height:5px;border-radius:3px;background:#2a3856}.steps i.on{background:var(--or)}
+.stepname{font-size:13px;color:#9aa6b8;margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px;font:800 15px Manrope,sans-serif;cursor:pointer;margin-top:8px;min-height:44px}
+.btn.dl{background:var(--bl);color:#fff}.btn.alt{background:#22314f;color:#fff}.btn.ghost{background:none;border:1px solid #33425f;color:#cfd7e4}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cps{list-style:none;margin:6px 0 0;padding:0}.cps li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #22314f;font-size:13px}
+.cps li em{font-style:normal;white-space:nowrap}.cps .y{color:#4cd28a}.cps .w{color:var(--or)}
+.drop{border:1.5px dashed #46587c;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#b6c1d3;margin-bottom:8px}
+.drop input{display:block;margin:6px auto 0;font-size:13px;color:#b6c1d3;max-width:100%}
+details.cpsbox{background:#16223a;border:1px solid #33425f;border-radius:12px;padding:8px 10px;margin:8px 0}
+details.cpsbox summary{cursor:pointer;font-weight:700}
+.msg{background:#13321f;border:1px solid #2b6a43;color:#d6f5e2;border-radius:12px;padding:10px;font-size:13px;margin-top:10px}
+.txt h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px}
+.txt p{margin:0 0 12px;max-width:60ch}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:520px){.pc{grid-template-columns:1fr}}
+.pc div{background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.pc h3{margin:0 0 6px;font-size:15px}.pc ul{margin:0;padding-left:18px}.pc li{margin:3px 0}
+.pick{font:800 15px Manrope,sans-serif;background:var(--or);color:#1a1004;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer}
+.pick.done{background:var(--ok);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:14px;color:var(--mu)}
+.tag{display:inline-block;background:var(--or);color:#1a1004;font-weight:800;border-radius:6px;padding:1px 8px;font-size:13px}
+.note{color:var(--mu);font-size:14px}
+.both{background:var(--pan);border-top:1px solid var(--ln)}
+.both .g{display:grid;gap:18px}@media(min-width:760px){.both .g{grid-template-columns:1fr 1fr}}
+.both h2{font-size:24px;margin:0 0 10px;letter-spacing:-.01em}
+.both h3{margin:0 0 6px;font-size:17px}.both ul{margin:0;padding-left:18px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Catalogue digital : deux modes, quatre présentations</h1>
+<p class="lead">Les deux modes sont « Puissance exacte » (le client choisit la puissance) et « Conforme au CPS » (la fiche suit le cahier des charges). Choisissez une présentation. Chaque maquette se manipule et finit par le téléchargement du PDF. Rien n'est en ligne.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="stage">
+  <div class="phone" id="ph"></div>
+  <div class="txt" id="tx"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 style="font-size:24px;margin:0 0 10px">Comparaison</h2>
+<div class="scroll"><table>
+<thead><tr><th>Option</th><th>Clics pour un PDF</th><th>Sur iPhone</th><th>Risque d'erreur</th><th>Pour qui</th></tr></thead>
+<tbody>
+<tr><td><b>A</b> Deux cartes <span class="tag">conseillée</span></td><td>3</td><td>Très clair</td><td>Faible</td><td>Tout le monde</td></tr>
+<tr><td><b>B</b> Interrupteur</td><td>2</td><td>Compact</td><td>Moyen</td><td>Utilisateur habitué</td></tr>
+<tr><td><b>C</b> Assistant en 4 étapes</td><td>5</td><td>Très clair</td><td>Très faible</td><td>Commercial nouveau</td></tr>
+<tr><td><b>D</b> Formulaire unique</td><td>2</td><td>Long à défiler</td><td>Moyen</td><td>Bureau d'études, PC</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band both"><div class="wrap">
+<h2>Ce qui reste identique dans les quatre options</h2>
+<div class="g">
+<div><h3>Le PDF</h3><ul>
+<li>Même catalogue que l'original : mêmes pages, même ordre, même design.</li>
+<li>Seuls les paramètres changent : puissance, flux, CCT, IRC, gradation.</li>
+<li>Le PDF est verrouillé : impression oui, modification non.</li>
+<li>Aucun nom de fournisseur. Signature « D-SLS — Digital Smart Lighting Solutions ».</li></ul></div>
+<div><h3>Le mode CPS en plus</h3><ul>
+<li>Import du CPS, puis la liste des exigences cochées (ex. 23/23).</li>
+<li>Contrôle avant impression : un point non conforme est signalé en orange.</li>
+<li>« Dossier complet (zip client) » et « Archiver ce marché » restent disponibles.</li>
+<li>Langues : français, italien, anglais, espagnol, arabe.</li></ul></div>
+</div>
+<p class="note" style="margin-top:16px">Les valeurs des maquettes sont des exemples (flux calculé à environ 140 lm/W). Après votre choix, je prépare le paquet, puis vous écrivez « lance » dans la session serveur.</p>
+</div></section>
+
+<script>
+{
+const S={opt:'A',mode:'pw',w:55,cct:'4000 K',irc:'70',grad:'Logarithmique (DALI-2)',lang:'Français',step:0,pick:null,msg:''};
+const CPS=[['Puissance','≤ 60 W','55 W','y'],['Flux lumineux','≥ 7 500 lm','7 700 lm','y'],['Température','4000 – 5500 K','4000 – 5500 K','y'],['IRC','≥ 70','70','y'],['Indice IP','IP66','IP66','y'],['Résistance IK','IK08','IK09','y'],['Gradation','DALI-2','DALI-2','y'],['Durée de vie','L90 100 000 h','L90 100 000 h','y'],['Garantie','10 ans','5 ans','w']];
+const OPT={
+A:{t:'A · Deux cartes en haut',h:'Deux grandes cartes, un seul choix',p:'En haut du Générateur, deux cartes : « Puissance exacte » et « Conforme au CPS ». Un appui sur une carte affiche seulement les champs utiles. Le client ne voit jamais un champ qui ne le concerne pas.',plus:['Le choix est évident au premier regard','Peu de champs à l\'écran','Bien adapté à l\'iPhone'],moins:['Une carte de plus à toucher','Prend un peu de hauteur']},
+B:{t:'B · Interrupteur',h:'Un interrupteur en tête du Générateur',p:'Un interrupteur à deux positions, comme dans les réglages iPhone. Le formulaire change sous le doigt.',plus:['Le plus rapide','Très compact'],moins:['On peut changer de mode sans s\'en rendre compte','Moins explicite pour un nouveau client']},
+C:{t:'C · Assistant 4 étapes',h:'Un assistant pas à pas',p:'Quatre écrans : Produit, Mode, Réglages, Télécharger. Une barre orange montre l\'avancement. Boutons « Retour » et « Suivant ».',plus:['Impossible de se tromper','Idéal pour un commercial débutant','Récapitulatif avant le PDF'],moins:['Plus de clics','Plus lent pour un habitué']},
+D:{t:'D · Formulaire unique',h:'Un seul formulaire, deux boutons',p:'La puissance est toujours visible. Le bloc « Exigences du CPS » s\'ouvre si besoin. En bas, deux boutons : un PDF par mode.',plus:['Tout sur une page','Pratique sur PC'],moins:['Long sur iPhone','Deux boutons de téléchargement peuvent prêter à confusion']}};
+const lm=w=>Math.round(w*140/100)*100;
+const fmt=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ');
+const sel=(id,l,v,a)=>`<div class="fld"><label for="${id}">${l}</label><select id="${id}" data-k="${id}">${a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select></div>`;
+function pw(){return `<div class="fld"><label for="w">Puissance : <b>${S.w} W</b></label><input id="w" data-k="w" type="range" min="20" max="120" step="1" value="${S.w}"></div>
+<div class="row2">${sel('cct','Température',S.cct,['2700 K','3000 K','4000 K','5000 K'])}${sel('irc','IRC',S.irc,['70','80','90'])}</div>
+<div class="row2">${sel('grad','Gradation',S.grad,['Logarithmique (DALI-2)','Linéaire'])}${sel('lang','Langue',S.lang,['Français','Italiano','English','Español','العربية'])}</div>
+<div class="res"><div class="big">Réf : D-SLS-4 ${S.w}W</div><small>≈ ${fmt(lm(S.w))} lm · ${S.cct} · IRC ${S.irc} · ${S.grad.split(' ')[0]}</small></div>`}
+function cps(open){const ok=CPS.filter(r=>r[3]==='y').length;return `<div class="drop">Importer le CPS (PDF ou Word)<input type="file" id="cpsf" aria-label="Importer le CPS"></div>
+<div class="res"><div class="big">${ok}/${CPS.length} conformes</div><small>Marché exemple · AO 12/2026 · lot éclairage public</small></div>
+<ul class="cps">${CPS.map(r=>`<li><span>${r[0]} <span style="color:#9aa6b8">(${r[1]})</span></span><em class="${r[3]}">${r[3]==='y'?'✓ ':'⚠ '}${r[2]}</em></li>`).join('')}</ul>`}
+const dl=(lbl,kind)=>`<button class="btn dl" data-dl="${kind}">${lbl}</button>`;
+const msg=()=>S.msg?`<div class="msg">${S.msg}</div>`:'';
+function head(){return `<div class="bar"><b>Catalogue digital</b><button class="out">Sortir</button></div><div class="ptabs"><span class="on">Générateur</span><span>Attestation</span><span>Archive</span></div>`}
+function body(){
+ if(S.opt==='A'){return `<div class="modes"><button class="mode${S.mode==='pw'?' on':''}" data-mode="pw"><b>Puissance exacte</b><span>Le client choisit les watts</span></button><button class="mode${S.mode==='cps'?' on':''}" data-mode="cps"><b>Conforme au CPS</b><span>Suit le cahier des charges</span></button></div>`+(S.mode==='pw'?pw()+dl('Télécharger le catalogue (PDF)','pw'):cps()+dl('Télécharger le catalogue CPS (PDF)','cps')+`<button class="btn alt" data-dl="zip">Dossier complet (zip client)</button>`)}
+ if(S.opt==='B'){return `<div class="seg"><button class="${S.mode==='pw'?'on':''}" data-mode="pw">Puissance exacte</button><button class="${S.mode==='cps'?'on':''}" data-mode="cps">Conforme CPS</button></div>`+(S.mode==='pw'?pw()+dl('Télécharger (PDF)','pw'):cps()+dl('Télécharger (PDF)','cps'))}
+ if(S.opt==='C'){const n=['Produit','Mode','Réglages','Télécharger'];let c='';
+  if(S.step===0)c=sel('prod','Produit','D-SLS-4',['D-SLS-4','D-SLS-14 LOTUS','D-SLS-23']);
+  if(S.step===1)c=`<div class="modes" style="grid-template-columns:1fr"><button class="mode${S.mode==='pw'?' on':''}" data-mode="pw"><b>Puissance exacte</b><span>Le client choisit les watts</span></button><button class="mode${S.mode==='cps'?' on':''}" data-mode="cps"><b>Conforme au CPS</b><span>Suit le cahier des charges</span></button></div>`;
+  if(S.step===2)c=S.mode==='pw'?pw():cps();
+  if(S.step===3)c=`<div class="res"><div class="big">Récapitulatif</div><small>D-SLS-4 · ${S.mode==='pw'?`${S.w} W · ${S.cct} · IRC ${S.irc}`:'Conforme au CPS · 8/9'} · ${S.lang}</small></div>`+dl('Télécharger le catalogue (PDF)',S.mode);
+  return `<div class="steps">${n.map((x,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div><div class="stepname">Étape ${S.step+1} sur 4 · ${n[S.step]}</div>${c}<div class="nav2" style="margin-top:8px"><button class="btn ghost" data-st="-1"${S.step===0?' disabled':''}>Retour</button><button class="btn alt" data-st="1"${S.step===3?' disabled':''}>Suivant</button></div>`}
+ return pw()+`<details class="cpsbox"${S.mode==='cps'?' open':''}><summary>Exigences du CPS (facultatif)</summary>${cps()}</details>`+dl('PDF puissance exacte','pw')+`<button class="btn alt" data-dl="cps">PDF conforme au CPS</button>`}
+function draw(){
+ document.getElementById('tabs').innerHTML=Object.keys(OPT).map(k=>`<button role="tab" aria-selected="${k===S.opt}" data-o="${k}">${OPT[k].t}${S.pick===k?' ✓':''}</button>`).join('');
+ document.getElementById('ph').innerHTML=head()+body()+msg();
+ const o=OPT[S.opt];
+ document.getElementById('tx').innerHTML=`<h2>${o.h}</h2><p>${o.p}</p><div class="pc"><div><h3>Avantages</h3><ul>${o.plus.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Limites</h3><ul>${o.moins.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><button class="pick${S.pick===S.opt?' done':''}" data-pick="${S.opt}">${S.pick===S.opt?'Option '+S.opt+' choisie ✓':'Je choisis l\'option '+S.opt}</button>${S.pick===S.opt?`<p class="note" style="margin-top:10px">Dites-moi « option ${S.opt} » dans la conversation pour que je prépare le paquet.</p>`:''}`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.o){S.opt=t.dataset.o;S.msg='';S.step=0}
+ else if(t.dataset.mode){S.mode=t.dataset.mode;S.msg=''}
+ else if(t.dataset.st){S.step=Math.max(0,Math.min(3,S.step+ +t.dataset.st));S.msg=''}
+ else if(t.dataset.pick){S.pick=t.dataset.pick}
+ else if(t.dataset.dl){const k=t.dataset.dl;S.msg=k==='zip'?'Démo : sur le site, le zip contient le catalogue PDF, l\'attestation et le tableau de conformité.':k==='cps'?'Démo : sur le site, le PDF « conforme au CPS » se télécharge ici, avec le tableau de conformité. Point en orange : garantie 5 ans demandée 10 ans.':`Démo : sur le site, le PDF « D-SLS-4 ${S.w}W » se télécharge ici. Même catalogue que l'original, verrouillé.`}
+ else return; draw()});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=k==='w'?+e.target.value:e.target.value;S.msg='';
+ if(k==='w'){const r=document.querySelector('#ph .res .big'),s=document.querySelector('#ph .res small'),l=document.querySelector('label[for=w] b');if(r){r.textContent=`Réf : D-SLS-4 ${S.w}W`;s.textContent=`≈ ${fmt(lm(S.w))} lm · ${S.cct} · IRC ${S.irc} · ${S.grad.split(' ')[0]}`;l.textContent=S.w+' W'}}else draw()});
+draw();
+}
+</script>

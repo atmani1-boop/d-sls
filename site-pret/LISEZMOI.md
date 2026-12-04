@@ -312,3 +312,6 @@ Verrou PDF : ouverture et impression libres, sans mot de passe ; modification, c
 2. **Catalogue digital (PDF fabriqué dans le navigateur)** : `assets/catpdf.js` = en ligne `?v=4` + verrou jsPDF (`encryption`, permission « print » seule). Publier, vérifier identique, puis `catpdf.js?v=4` → `?v=5` sur toutes les pages qui l'appellent.
 Testé ici : script sur 2 catalogues du site (rendu OK, déjà-verrouillé détecté), générateur jsPDF 4.2.1 → PDF chiffré, s'ouvre et s'imprime.
 Limite à dire au client : le verrou PDF est respecté par les lecteurs (Acrobat, Aperçu, navigateurs), mais un outil spécialisé peut le retirer ; il empêche la modification courante, pas un pirate.
+
+## catalogue-modes (propositions, rien à publier)
+Page de choix : `catalogue-modes/catalogue-modes-options.html`, avec 4 présentations des deux modes du Catalogue digital (Puissance exacte / Conforme au CPS) : A deux cartes, B interrupteur, C assistant 4 étapes, D formulaire unique. Aucun fichier du site n'est modifié. Le paquet sera préparé après le choix de l'utilisateur.
