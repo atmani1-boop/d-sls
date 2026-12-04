@@ -315,3 +315,32 @@ Limite à dire au client : le verrou PDF est respecté par les lecteurs (Acrobat
 
 ## catalogue-modes (propositions, rien à publier)
 Page de choix : `catalogue-modes/catalogue-modes-options.html`, avec 4 présentations des deux modes du Catalogue digital (Puissance exacte / Conforme au CPS) : A deux cartes, B interrupteur, C assistant 4 étapes, D formulaire unique. Aucun fichier du site n'est modifié. Le paquet sera préparé après le choix de l'utilisateur.
+
+## catalogue-v6 (Générateur LOTUS : catalogue nouvelle génération V6 selon la puissance)
+Le Générateur utilisait l'ancien catalogue LOTUS V1 (13/11, 28 pages). Le paquet le remplace par les catalogues V6 du 30/11 (un par modèle, 27 pages, `docs/CATALOGUE_LOTUS_<1|2|3>_D-SLS-14_V6_<LANG>_WEB.pdf`).
+Le modèle est choisi selon la puissance : ≤ 50 W → LOTUS 3, ≤ 100 W → LOTUS 2, > 100 W → LOTUS 1.
+Validation : `catalogue-v6/catalogue-v6-valider.html`.
+
+Contenu :
+- `assets/cat/v6/<lang>/L<1|2|3>/p-01…27.webp` (environ 65 Mo) : pages V6 où seuls les textes variables sont effacés et l'ancienne ligne orange des tables est retirée. Ce sont de nouveaux fichiers : aucune image existante n'est remplacée ni supprimée.
+- `assets/cat/lotus-v6.json` : par langue, `{lo, hi, mod:{1,2,3}}`. Chaque modèle contient `{n, w, pages, it, rows}`, au même format que catfull. Les jetons utilisés sont {PW} {FL} {CCT} {CCTS} {CCTV} {IRCN} {DIMA}.
+- `assets/catprint.js` : live `?v=10`, avec les changements suivants :
+  - choix du modèle si `full.mod` ;
+  - image de rustine facultative (`it.pi`) ;
+  - nouveaux jetons {CCTS}, {CCTV}, {DIMA}.
+- `assets/pwr.js` : copie de la version publique, avec 2 lignes en plus :
+  - `if(FF&&FF.mod)FF=FF.mod[...]` dans catOpts ;
+  - `LMv` aussi avec `C.full.mod`.
+- `build_v6.py` : outil qui refait tout à partir des PDF V6.
+
+À faire côté serveur :
+1. Copier `assets/cat/v6/` et `assets/cat/lotus-v6.json`. Ne rien supprimer : les fichiers V1 restent.
+2. Remplacer `assets/catprint.js`, puis `catprint.js?v=10` → `?v=11` partout où il est appelé (pages produit et Générateur de l'espace privé).
+3. Générateur privé, produit D-SLS-14 LOTUS : mettre `full` = `lotus-v6.json[langue]` dans sa configuration.
+   - Les chemins `../assets/cat/v6/...` sont relatifs à une page placée dans `/fr/`, `/it/`… : les adapter si le Générateur est ailleurs.
+   - Appliquer dans son pwr.js les 2 lignes ci-dessus. Ne prendre le fichier `assets/pwr.js` du paquet que s'il est identique à celui du Générateur.
+   - Augmenter la version de pwr.js.
+4. Essai : générer le PDF à 30, 80 et 150 W, en fr et en ar. Résultat attendu : 27 pages, le bon modèle et la ligne orange sur la bonne puissance.
+5. Mettre à jour `gestion/manuel.html` seulement si le Générateur y est décrit.
+
+Non vérifié : le Générateur de l'espace privé, qui demande une connexion. Le rendu a été testé avec le catprint.js du site sur la page publique LOTUS.
