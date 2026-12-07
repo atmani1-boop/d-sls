@@ -368,3 +368,6 @@ L'utilisateur a choisi l'option A (deux cartes « Puissance exacte » / « Confo
 - `catalogue-digital-A/catalogue-digital-A.html` : aperçu qui marche avec le vrai moteur `catprint.js` (V6) et 4 pages françaises par modèle. Mode CPS : import PDF / Word / texte, lecture des exigences (puissance, flux, efficacité, CCT ou plage, IRC, IP, IK, gradation, durée de vie, garantie), comparaison avec le LOTUS (IP67, IK09, 187 lm/W, L90B10 ≥ 100 000 h, garantie 7 ans / 10 ans option W10), puis choix automatique de la puissance (flux ÷ 187, plafonné par la puissance max).
 - `build_apercu.py` + `apercu.tpl.html` : refont l'aperçu.
 - Intégration dans la vraie zone privée : en attente du code source du générateur privé (demandé à la session serveur, à copier sans aucun secret dans `site-pret/prive-source/`).
+
+## cms-talq-modele (aperçu seulement, rien à publier)
+Écran principal de la plateforme CMS TALQ (Télégestion D-SLS) refait dans le style « carte + liste des appareils + chiffres clés + données en direct », aux couleurs D-SLS (orange #F68A00, gris jour / bleu ardoise nuit). Données fictives, aucun nom de fournisseur. Fichier : `cms-talq-modele/cms-talq-apercu.html`. Non vérifié : l'écran réel derrière la connexion (non visible), les 5 langues (à faire après validation).
