@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Envoi du devis avec aperçu</title>
+<style>
+:root{--o:#F68A00;--o2:#C46A00;--ink:#1E252C;--mut:#6B7480;--line:#E3E7EC;--gold:#B8860B;--ok:#22A366}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:rgba(20,24,30,.62);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);padding:24px 12px}
+.note{max-width:1060px;margin:0 auto 10px;color:#fff;font:600 13px/1.4 system-ui;opacity:.85}
+.m{max-width:1060px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden}
+.mh{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font:800 19px/1.2 system-ui;flex:1}.mh h2 small{display:block;font:500 13px/1.4 system-ui;color:var(--mut);margin-top:2px}
+.x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--mut);cursor:pointer}
+.body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+/* aperçu */
+.pv{background:#F1F3F6;border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+.pvbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 12px/1 system-ui;color:var(--mut);letter-spacing:.06em}
+.pvbar button{border:1px solid #C9CED6;background:#fff;border-radius:8px;padding:7px 10px;font:700 12px/1 system-ui;color:var(--ink);cursor:pointer}
+.sheetwrap{overflow:auto;border-radius:6px;max-height:640px}
+.sheet{width:595px;min-height:842px;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.14);padding:34px 36px 26px;transform-origin:top left;position:relative;font-size:10.5px;color:#222}
+.sh-hd{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;border-bottom:2px solid var(--gold)}
+.brand{font:900 26px/1 system-ui;letter-spacing:.04em;color:var(--gold)}.brand small{display:block;font:600 7.5px/1.6 system-ui;letter-spacing:.06em;color:#555}
+.coord{font:600 8px/1.6 system-ui;color:#7a5b12;text-align:right}
+.ttl{display:flex;justify-content:space-between;align-items:flex-start;margin-top:18px;gap:16px}
+.ttl h1{margin:0;font:800 26px/1 system-ui;color:var(--gold);letter-spacing:.04em}
+.ttl .ref{font:600 9.5px/1.7 system-ui;color:#444;margin-top:6px}
+.cli{border:1px solid #ddd;border-radius:8px;padding:10px 12px;min-width:200px;font:500 9.5px/1.6 system-ui}
+.cli b{font-size:11px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th{background:var(--gold);color:#fff;font:700 8.5px/1 system-ui;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:left}
+th.r,td.r{text-align:right;white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid #eee;font:500 9.5px/1.35 system-ui;vertical-align:top}
+td b{font-weight:700}
+.tot{display:flex;justify-content:flex-end;margin-top:14px}
+.tot table{width:230px;margin:0}.tot td{border:0;padding:5px 6px}.tot tr.g td{background:var(--gold);color:#fff;font:800 11px/1 system-ui;padding:9px 6px}
+.arr{margin-top:16px;padding:10px 12px;border-left:3px solid var(--gold);background:#FBF7EE;font:500 9.5px/1.6 system-ui}
+.arr b{color:#7a5b12}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;min-height:96px}
+.sig .box{width:46%;text-align:center;font:600 8.5px/1.4 system-ui;color:#555}
+.sig .zone{height:70px;border-bottom:1px solid #bbb;position:relative;margin-bottom:6px}
+.stamp{position:absolute;left:50%;top:2px;transform:translateX(-50%) rotate(-12deg);width:84px;height:84px;border-radius:50%;border:3px double #2F5FC4;color:#2F5FC4;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 8px/1.25 system-ui;text-align:center;opacity:.85}
+.signa{position:absolute;left:50%;bottom:4px;transform:translateX(-30%);font:italic 600 24px/1 "Brush Script MT","Segoe Script",cursive;color:#1d3f8a}
+.foot{position:absolute;left:36px;right:36px;bottom:18px;border-top:1px solid #eee;padding-top:6px;text-align:center;font:500 7.5px/1.4 system-ui;color:#888}
+.wm{position:absolute;left:0;right:0;top:46%;text-align:center;font:900 60px/1 system-ui;color:rgba(184,134,11,.06);letter-spacing:.1em;pointer-events:none}
+/* envoi (proposition 1) */
+.side{padding:18px 22px;display:flex;flex-direction:column}
+.k{font:700 11px/1 system-ui;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:0 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F3F6;border-radius:11px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:8px;padding:10px;font:700 14px/1.2 system-ui;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button small{display:block;font:500 11.5px/1.3 system-ui;margin-top:2px}
+.files{display:grid;gap:6px;margin:12px 0 18px;padding:10px 12px;border:1px dashed #D5DAE0;border-radius:10px}
+.file{display:flex;align-items:center;gap:8px;font:500 12.5px/1.35 system-ui;color:var(--mut);min-width:0}
+.file i{font-style:normal;font:800 10px/1 system-ui;color:#fff;border-radius:4px;padding:4px 5px;flex:none}
+.file i.pdf{background:#D64545}.file i.xls{background:var(--ok)}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row:hover,.row.on{background:#FFF8EE}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font:700 14.5px/1.2 system-ui}.row .t small{color:var(--mut);font-size:12.5px}
+.row .r{width:18px;height:18px;border-radius:50%;border:2px solid #C9CED6;flex:none}.row.on .r{border:5px solid var(--o)}
+.badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line);background:#fff}
+svg.ic{width:20px;height:20px;flex:none}
+.mf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#FAFBFC;flex-wrap:wrap}
+.link{color:var(--o2);font-weight:700;text-decoration:none;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font:700 14px/1 system-ui;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--o);border-color:var(--o);color:#fff}.btn.ghost{border-color:transparent;background:none;color:var(--mut)}
+/* plein écran */
+.full .body{grid-template-columns:minmax(0,1fr)}.full .side{display:none}.full .sheetwrap{max-height:none}
+@media(max-width:860px){
+ body{padding:0}.note{padding:10px 12px 0;margin-bottom:6px}.m{border-radius:0}
+ .body{grid-template-columns:minmax(0,1fr)}.pv{border-right:0;border-bottom:1px solid var(--line);min-width:0}.side{min-width:0}
+ .sheetwrap{overflow:hidden}
+ .sheetwrap{max-height:none}.mh,.side,.mf{padding-left:14px;padding-right:14px}
+ .mf .btn{flex:1}
+}
+</style></head><body>
+<p class="note">Aperçu · proposition 1 avec le devis affiché devant. Les données client sont des exemples. Rien n'est en ligne.</p>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="#22A366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.1 1.6.8"/></symbol>
+<symbol id="i-wc" viewBox="0 0 24 24" fill="none" stroke="#1AAD19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.5" cy="10" rx="6.5" ry="5.2"/><path d="M14.5 18.5a5.5 4.4 0 1 0-3.6-7.7"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-4 6-4s1 3 3 3 3-3 5-3"/><path d="m15 3 6 6-9 9H6v-6z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+</defs></svg>
+
+<div class="m" id="m">
+ <div class="mh"><h2>Envoyer le devis D-2026-00120<small>Client SARL · CL165 · 311 280 MAD TTC</small></h2><button class="x" title="Fermer">✕</button></div>
+ <div class="body">
+  <div class="pv">
+   <div class="pvbar"><span>APERÇU · 1 PAGE</span><span style="display:flex;gap:6px"><button id="zoom">⤢ Agrandir</button></span></div>
+   <div class="sheetwrap" id="sw"><div class="sheet" id="sheet">
+    <div class="wm">LUSSOLIGHT</div>
+    <div class="sh-hd"><div class="brand">LUSSOLIGHT<small>VENTE MATÉRIEL ET LUMINAIRES ÉCLAIRAGE LED</small></div>
+     <div class="coord">Av. Hassan II, Béni Mellal<br>GSM · E-mail<br>RC · Patente · IF · ICE</div></div>
+    <div class="ttl"><div><h1>DEVIS</h1><div class="ref">N° D-2026-00120<br>Date : 01/12/2026<br>Validité : 30 jours</div></div>
+     <div class="cli">Client<br><b>Client SARL · CL165</b><br>ICE : —</div></div>
+    <table><thead><tr><th>#</th><th>Réf.</th><th>Désignation</th><th>Unité</th><th class="r">Qté</th><th class="r">Prix U. HT</th><th class="r">Total HT</th></tr></thead>
+     <tbody><tr><td>1</td><td><b>D-SLS-23-150W</b></td><td>Lanterne couronne à vasque 150 W — LED D-SLS, IP66, DALI-2 D4i + DT8</td><td>Pièce</td><td class="r">8</td><td class="r">22 300</td><td class="r"><b>178 400</b></td></tr>
+     <tr><td>2</td><td><b>Luminaire jardin</b></td><td>Luminaire jardin + candélabre 4 m</td><td>Pièce</td><td class="r">18</td><td class="r">4 500</td><td class="r"><b>81 000</b></td></tr></tbody></table>
+    <div class="tot"><table><tr><td>Total HT</td><td class="r">259 400 MAD</td></tr><tr><td>TVA 20 %</td><td class="r">51 880 MAD</td></tr><tr class="g"><td>Total TTC</td><td class="r">311 280 MAD</td></tr></table></div>
+    <div class="arr">Arrêté le présent devis à la somme de : <b>311 280 MAD TTC</b><br><i>Trois cent onze mille deux cent quatre-vingts dirhams</i><br>Avance 50 % à la commande : <b>155 640 MAD</b> — reste à la livraison : <b>155 640 MAD</b></div>
+    <div class="sig"><div class="box"><div class="zone"></div>Bon pour accord — le client</div>
+     <div class="box"><div class="zone" id="zs"><span class="stamp" id="stamp">LUSSOLIGHT<br>SARL AU<br>Béni Mellal</span><span class="signa" id="signa">Lussolight</span></div>Cachet et signature — LUSSOLIGHT</div></div>
+    <div class="foot">LUSSOLIGHT SARL AU · Béni Mellal</div>
+   </div></div>
+  </div>
+  <div class="side">
+   <p class="k">1 · Version du document</p>
+   <div class="seg"><button class="on" data-ver="avec">Avec cachet<small>Cachet + signature</small></button><button data-ver="sans">Sans cachet<small>Brouillon / révision</small></button></div>
+   <div class="files" id="files"></div>
+   <p class="k">2 · Mode d'envoi</p>
+   <div class="rows" id="rows">
+    <div class="row on"><span class="badge"><svg class="ic"><use href="#i-mail"/></svg></span><span class="t"><b>Email</b><small>PDF en pièce jointe</small></span><span class="r"></span></div>
+    <div class="row"><span class="badge"><svg class="ic"><use href="#i-wa"/></svg></span><span class="t"><b>WhatsApp</b><small>Lien du PDF au client</small></span><span class="r"></span></div>
+    <div class="row"><span class="badge"><svg class="ic"><use href="#i-sign"/></svg></span><span class="t"><b>Signature en ligne</b><small>Le client signe « Bon pour accord »</small></span><span class="r"></span></div>
+    <div class="row"><span class="badge"><svg class="ic"><use href="#i-wc"/></svg></span><span class="t"><b>WeChat</b><small>Lien du PDF</small></span><span class="r"></span></div>
+    <div class="row"><span class="badge"><svg class="ic"><use href="#i-print"/></svg></span><span class="t"><b>Imprimer / PDF</b><small>1 page, sans en-tête du navigateur</small></span><span class="r"></span></div>
+   </div>
+  </div>
+ </div>
+ <div class="mf"><a class="link" href="#">⚙ En-têtes : Paramètres</a><span style="display:flex;gap:8px;flex:1;justify-content:flex-end"><button class="btn ghost">Annuler</button><button class="btn pri" id="go"><svg class="ic"><use href="#i-send"/></svg><span>Envoyer par email</span></button></span></div>
+</div>
+<script>
+var F={avec:['Devis-D-2026-00120_avec-cachet.pdf','Devis-D-2026-00120_avec-cachet.xlsx'],sans:['Devis-D-2026-00120_sans-cachet.pdf','Devis-D-2026-00120_sans-cachet.xlsx']};
+function setV(v){document.getElementById('files').innerHTML='<div class="file"><i class="pdf">PDF</i><span>'+F[v][0]+'</span></div><div class="file"><i class="xls">XLS</i><span>'+F[v][1]+'</span></div>';
+ document.getElementById('stamp').style.display=document.getElementById('signa').style.display=v==='avec'?'':'none'}
+setV('avec');
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});setV(b.dataset.ver)}});
+var L={Email:'Envoyer par email',WhatsApp:'Envoyer sur WhatsApp','Signature en ligne':'Demander la signature',WeChat:'Envoyer sur WeChat','Imprimer / PDF':'Imprimer / télécharger'};
+document.querySelectorAll('#rows .row').forEach(function(r){r.onclick=function(){document.querySelectorAll('#rows .row').forEach(function(x){x.classList.toggle('on',x===r)});document.querySelector('#go span').textContent=L[r.querySelector('b').textContent]}});
+// mise à l'échelle de la feuille A4 dans la colonne
+var sw=document.getElementById('sw'),sh=document.getElementById('sheet');
+function fit(){var s=Math.min(1,(sw.clientWidth-2)/595);sw.style.height=(842*s+4)+'px';sh.style.transform='scale('+s+')';sh.style.marginBottom=(-(1-s)*sh.offsetHeight)+'px';sh.style.marginRight=(-(1-s)*595)+'px'}
+addEventListener('resize',fit);fit();
+document.getElementById('zoom').onclick=function(){var m=document.getElementById('m');m.classList.toggle('full');this.textContent=m.classList.contains('full')?'↙ Réduire':'⤢ Agrandir';fit()};
+</script>
+</body></html>
