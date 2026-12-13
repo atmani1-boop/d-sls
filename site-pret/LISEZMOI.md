@@ -378,3 +378,8 @@ En ligne : `ao-public.js?v=180` (paquet dates-bandeau). Sur téléphone (≤ 760
 - Publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=180` → `?v=181` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
 - Ne pas publier `apercu-avant-apres.png`.
 - Vérifié : iPhone 393 px, page en direct avec ce fichier à la place de la v180 (page sans glissement latéral). Non vérifié : mode Jour/Nuit, arabe (droite à gauche), PC.
+
+## Gestion : « Date limite du devis » (dossier `site-pret/devis-date-limite/`, aperçu seulement)
+Demande : une date limite sur le devis (ex. D-2026-001 : 15/12/2026). Aperçu à valider : `devis-date-limite-valider.html` (champ facultatif sous « Avance client », boutons +15 / +30 / +60 jours / Effacer, calendrier, contrôle de saisie ; ligne « Date limite de validité du devis : JJ/MM/AAAA » imprimée sous les conditions de paiement, rien d'imprimé si le champ est vide).
+En plus (à valider) : la phrase « … % d'avance … » suit le champ « Avance client » (sur D-2026-001 l'avance en orange disait 30 % et les conditions 50 %).
+Non intégré à la Gestion : à faire après validation (formulaire devis, PDF `jsPDF`, aperçu d'envoi, copie Excel, `gestion/manuel.html`, 5 langues, `?v=` du `app.js`).
