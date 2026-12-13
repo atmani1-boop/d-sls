@@ -371,3 +371,10 @@ L'utilisateur a choisi l'option A (deux cartes « Puissance exacte » / « Confo
 
 ## cms-talq-modele (aperçu seulement, rien à publier)
 Écran principal de la plateforme CMS TALQ (Télégestion D-SLS) refait dans le style « carte + liste des appareils + chiffres clés + données en direct », aux couleurs D-SLS (orange #F68A00, gris jour / bleu ardoise nuit). Données fictives, aucun nom de fournisseur. Fichier : `cms-talq-modele/cms-talq-apercu.html`. Non vérifié : l'écran réel derrière la connexion (non visible), les 5 langues (à faire après validation).
+
+## Marchés publics : la ligne des continents ne sort plus de l'écran (dossier `site-pret/ao-lieu-centre/`)
+En ligne : `ao-public.js?v=180` (paquet dates-bandeau). Sur téléphone (≤ 760 px), la ligne « Afrique · Europe · Amériques… » du bloc LIEU défilait de côté et « Amér… » était coupé. Maintenant les continents sont rangés sur 2 colonnes, tous visibles, rien ne dépasse.
+- `assets/ao-public.js` : la v180 en ligne avec UNE seule règle changée (`.g-conts` : `display:grid` 2 colonnes au lieu de `display:flex;overflow-x:auto`). Rien d'autre ne change.
+- Publier le fichier, vérifier qu'il est identique, puis `ao-public.js?v=180` → `?v=181` sur les 5 pages `/{fr,it,en,es,ar}/appels-offres`.
+- Ne pas publier `apercu-avant-apres.png`.
+- Vérifié : iPhone 393 px, page en direct avec ce fichier à la place de la v180 (page sans glissement latéral). Non vérifié : mode Jour/Nuit, arabe (droite à gauche), PC.
