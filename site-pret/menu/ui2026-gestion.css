@@ -1,0 +1,116 @@
+/* Gestion — page de connexion Compte Cloud D-SLS (10/2026) : onglets de même taille, onglet inactif lisible, badge D, pas de débordement sur mobile */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+.lang-panel:not(.open){visibility:hidden;transition:right .3s ease,visibility 0s linear .3s}
+.lang-panel.open{visibility:visible;transition:right .3s ease,visibility 0s}
+#loginCard{box-sizing:border-box;max-width:calc(100vw - 24px)}
+#saasPanel{box-sizing:border-box;max-width:100%}
+#saasPanel input,#saasPanel select,#saasPanel .login-btn{box-sizing:border-box;max-width:100%}
+
+/* en-tête : titre puis les deux onglets sur toute la largeur, même taille */
+#saasPanel>div:first-child{flex-wrap:wrap;justify-content:center!important;row-gap:10px}
+#saasPanel>div:first-child>div:first-child{width:100%;text-align:center}
+#saasPanel>div:first-child>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;width:100%}
+#saasTabLogin,#saasTabReg{position:relative;width:100%;min-height:44px;padding:10px 12px!important;border-radius:12px!important;font-size:14px!important;
+  border:1.5px solid #E8890A!important;transition:background .2s ease,color .2s ease;overflow:visible}
+/* onglet inactif : contour ambre, texte lisible (jour et nuit) */
+#saasTabLogin[style*="transparent"],#saasTabReg[style*="transparent"]{color:var(--text-primary,#ECE7DC)!important;background:rgba(232,137,10,.08)!important}
+/* D 3D après le texte de chaque onglet (même taille pour les deux onglets) */
+#saasTabLogin::after,#saasTabReg::after{content:"";display:inline-block;position:static;width:28px;height:12px;margin-inline-start:5px;vertical-align:-1px;pointer-events:none;
+  background:url(/assets/logo/dsls-d-badge-sombre.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#saasPanel>div:first-child>div:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+#saasTabLogin,#saasTabReg{white-space:nowrap;padding:10px 6px!important;font-size:13.5px!important;display:inline-flex!important;align-items:center;justify-content:center}
+/* 2026-10-30 : onglets en 3D — actif doré avec D noir, inactif graphite (couleur distincte) */
+#saasTabLogin[style*="gold"],#saasTabReg[style*="gold"]{background:linear-gradient(180deg,#F6B04A,#D97A06)!important;color:#1A1206!important;border:1px solid #B86A00!important;box-shadow:0 4px 0 #8A4F00,inset 0 1px 0 rgba(255,255,255,.4)!important}
+#saasTabLogin[style*="gold"]::after,#saasTabReg[style*="gold"]::after{filter:brightness(0)!important}
+#saasTabLogin[style*="transparent"],#saasTabReg[style*="transparent"]{background:linear-gradient(180deg,#5A6472,#3A424D)!important;color:#fff!important;border:1px solid #2A3038!important;box-shadow:0 4px 0 #1E232A,inset 0 1px 0 rgba(255,255,255,.18)!important}
+#saasTabLogin:active,#saasTabReg:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)!important}
+/* 2026-10-30 : bouton « Découvrir la démo » en 3D + D, sous-titre sur sa propre ligne */
+#demoBtn{flex-wrap:wrap!important;row-gap:2px!important;background:linear-gradient(180deg,#3F8F8A,#2A6B67)!important;border:1px solid #1F504D!important;border-radius:14px!important;color:#fff!important;padding:12px 14px 11px!important;font-weight:800!important;font-size:15px!important;box-shadow:0 4px 0 #173B39,inset 0 1px 0 rgba(255,255,255,.22)!important;margin:6px 0 14px!important}
+#demoBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #173B39!important}
+#demoBtn::after{content:"";order:2;display:inline-block;width:30px;height:13px;margin-inline-start:2px;background:url(/assets/logo/dsls-d-badge-sombre.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+#demoBtn>span:last-child{order:3;flex-basis:100%;text-align:center;font-size:12.5px!important;font-weight:500!important;opacity:.85!important;color:#E6F4F2}
+/* 2026-10-30 : Face ID + QR code côte à côte (3D + D), mot de passe visible */
+.lg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.lg-row.one{grid-template-columns:1fr}
+.lg-row .lg3d{width:100%!important;margin:0!important;min-height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:8px 6px!important;border-radius:14px!important;font:800 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;cursor:pointer}
+.lg3d svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lg3d .lg-d{display:inline-block;width:28px;height:12px;flex:none;background:url(/assets/logo/dsls-d-badge-sombre.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.lg-gold{background:linear-gradient(180deg,#F6B04A,#D97A06)!important;color:#1A1206!important;border:1px solid #B86A00!important;box-shadow:0 5px 0 #8A4F00,inset 0 1px 0 rgba(255,255,255,.4)!important}.lg-gold .lg-d{filter:brightness(0)}
+.lg-graph{background:linear-gradient(180deg,#5A6472,#3A424D)!important;color:#fff!important;border:1px solid #2A3038!important;box-shadow:0 5px 0 #1E232A,inset 0 1px 0 rgba(255,255,255,.18)!important}.lg-graph.on{color:#F3A33A!important}
+.lg3d:active{transform:translateY(4px)!important;box-shadow:0 1px 0 rgba(0,0,0,.5)!important}
+#qrlBox.lg-qrbox{border:0!important;padding:0!important;margin-top:0!important}#qrlBox.lg-qrbox>div:first-child{display:none!important}
+.lg-pw{position:relative}.lg-pw #saasPass{padding-right:52px!important}
+.lg-hold{position:absolute;right:6px;top:calc(50% - 4px);transform:translateY(-50%);width:40px;height:36px;display:grid;place-items:center;color:#8C949E;border-radius:10px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lg-hold svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lg-hold.wait{color:#F3A33A;animation:lgPulse 2s linear}.lg-hold.on{color:#F3A33A}
+@keyframes lgPulse{from{box-shadow:inset 0 0 0 0 rgba(243,163,58,.0)}to{box-shadow:inset 0 0 0 20px rgba(243,163,58,.25)}}
+.lg-sw{display:flex;align-items:center;gap:9px;margin:0 2px 10px;font-size:13.5px;color:var(--text-muted,#AEB5BF);cursor:pointer;-webkit-user-select:none;user-select:none}
+.lg-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.lg-swb{width:42px;height:24px;border-radius:12px;background:#4A515B;position:relative;flex:none;transition:background .2s;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.lg-swb::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.lg-sw input:checked+.lg-swb{background:#2FB16B}.lg-sw input:checked+.lg-swb::after{left:21px}
+/* 2026-10-30 : cadre Graphite (n° 2) + champs couleur du bouton QR, texte blanc */
+#saasPanel{background:#30353C!important;border:1px solid #4A515B!important}
+#saasPanel .login-input,#saasPanel input.login-input{background:linear-gradient(180deg,#5A6472,#3A424D)!important;border:1px solid #2A3038!important;color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#F3A33A;font-weight:600!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06)!important}
+#saasPanel .login-input::placeholder{color:#C3C9D1!important;-webkit-text-fill-color:#C3C9D1!important;opacity:1}
+#saasPanel .login-input:focus{outline:none!important;border-color:#F3A33A!important;box-shadow:0 0 0 3px rgba(243,163,58,.3),inset 0 2px 4px rgba(0,0,0,.35)!important}
+#saasPanel .login-input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #48505B inset!important;-webkit-text-fill-color:#fff!important}
+#saasPanel .lg-hold{color:#D5DAE0}
+/* 2026-10-30 b : champs creusés (enfoncés) au lieu de bombés — même couleur graphite */
+#saasPanel .login-input,#saasPanel input.login-input{background:linear-gradient(180deg,#363D47,#48505C)!important;border:1px solid #1C2026!important;border-bottom-color:#5E6875!important;box-shadow:inset 0 3px 6px rgba(0,0,0,.55),inset 0 1px 1px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.07)!important}
+#saasPanel .login-input:focus{border-color:#F3A33A!important;box-shadow:inset 0 3px 6px rgba(0,0,0,.55),0 0 0 3px rgba(243,163,58,.3)!important}
+
+/* 2026-11-12 — menu de Gestion en touches 3D sur deux colonnes, identique au menu de la Domotique (sur ordinateur).
+   Le menu a la même forme replié ou déplié : la poignée de repli n'a plus d'objet sur ordinateur, elle est masquée. */
+@media (min-width:901px){
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body aside{width:236px!important;min-width:236px!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important;padding:6px 8px!important;align-content:start!important;overflow-y:auto!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-section,html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-divider{grid-column:1/-1!important;display:block!important;font:700 10.5px/1.2 system-ui,-apple-system,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#C3CBD4!important;margin:2px 2px 0!important;padding:0!important;border:0!important;background:none!important;height:auto!important;width:auto!important;text-align:start!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item{width:auto!important;height:auto!important;min-height:46px!important;margin:0!important;padding:6px 8px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:3px!important;border-radius:10px!important;background:linear-gradient(180deg,#59616B,#4B525C)!important;border:1px solid #69727D!important;box-shadow:0 3px 0 #262B31!important;color:#fff!important;cursor:pointer}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item .nav-icon{width:20px!important;height:20px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;color:#F68A00!important;display:block!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item .nav-icon svg{width:20px!important;height:20px!important;stroke:#F68A00!important;color:#F68A00!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item .nav-label{display:block!important;font:800 11.5px/1.15 system-ui,-apple-system,sans-serif!important;color:inherit!important;white-space:normal!important;text-align:start!important;opacity:1!important;width:auto!important;overflow:visible!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item.active{border:2px solid #F68A00!important;box-shadow:0 3px 0 #C46A00!important;padding:5px 7px!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body.light-mode .sidebar-nav .nav-item{background:linear-gradient(180deg,#FFFFFF,#F1F4F7)!important;border-color:#D3DAE2!important;box-shadow:0 3px 0 #BCC5CF!important;color:#1E252C!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body.light-mode .sidebar-nav .nav-section{color:#55606C!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body #main-area{margin-inline-start:236px!important;margin-inline-end:0!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item .nav-label{text-overflow:clip!important;max-width:none!important;-webkit-line-clamp:unset!important;height:auto!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-logo{height:auto!important;min-height:0!important;padding:8px!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-logo .ds-top{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:6px!important;height:auto!important;width:auto!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-logo .ds-top>*{width:auto!important;margin:0!important;justify-self:stretch!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-footer{flex-direction:row!important;gap:6px!important;padding:8px!important;height:auto!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-footer>*{flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;height:38px!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item{overflow:visible!important;max-height:none!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item .nav-label{overflow:visible!important;line-height:1.15!important;flex:none!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav{scrollbar-width:thin}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav{grid-auto-rows:max-content!important;align-items:stretch!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item{height:auto!important;block-size:auto!important;aspect-ratio:auto!important;min-height:50px!important;flex:none!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-nav .nav-item .nav-label{position:static!important;transform:none!important;display:block!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body #sidebar#sidebar #sidebarNav#sidebarNav .nav-item{height:auto!important;min-height:46px!important;max-height:none!important}
+  html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body #sbHandle,html:root:root:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .sidebar-logo .ds-top .menu-toggle{display:none!important}
+}
+
+/* 2026-12 : devis / facture — cases Qté et Prix bien lisibles (PC et téléphone).
+   Cause du défaut : la case « Puissance (W) », cachée, comptait comme une colonne et décalait Qté / Prix vers des colonnes étroites. */
+html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]{grid-template-columns:minmax(140px,1.3fr) minmax(160px,2fr) minmax(96px,.7fr) minmax(110px,.8fr) minmax(150px,1fr) auto!important;gap:10px!important}
+html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>div:nth-child(2){order:9;grid-column:1/-1}
+html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone input[type=number]{font-size:18px!important;font-weight:700!important;min-height:46px!important;padding:8px 12px!important;text-align:right!important;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone input[type=number]::-webkit-inner-spin-button,html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone .field-input{min-height:46px!important;font-size:16px!important;width:100%!important;box-sizing:border-box!important}
+html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>.btn{min-height:46px!important;min-width:46px!important}
+@media (max-width:900px){
+ html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]{grid-template-columns:1fr 1fr!important}
+ html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>div:nth-child(1),html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>div:nth-child(3),html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>div:nth-child(4),html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>.btn{grid-column:1/-1}
+ html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>.btn{width:100%!important;justify-content:center!important;gap:6px}
+ html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>.btn::after{content:"Ajouter la ligne";font-weight:700;font-size:15px;white-space:nowrap}
+}
+html:root:root:not(#z1):not(#z2):not(#z3) body.light-mode .lines-add-zone input[type=number]{color:#1E252C!important;background:#fff!important;border:1.5px solid #9AA3AD!important}
+html:root:root:not(#z1):not(#z2):not(#z3) body.dark-mode .lines-add-zone input[type=number]{color:#fff!important;border:1.5px solid rgba(255,255,255,.35)!important}
+@media (max-width:600px){ html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]{grid-template-columns:1fr!important} html:root:root:not(#z1):not(#z2):not(#z3) body .lines-add-zone>div[style*="grid-template-columns"]>div{grid-column:1/-1} }
+
+/* 2026-12 : téléphone — « Sauvegarde », « Mon compte », « Déconnexion » défilent avec le menu au lieu de rester fixés en bas */
+@media (max-width:900px){
+ html:root:root:not(#z1):not(#z2):not(#z3) body #sidebar{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ html:root:root:not(#z1):not(#z2):not(#z3) body #sidebar .sidebar-nav{flex:none!important;overflow:visible!important;max-height:none!important;height:auto!important}
+ html:root:root:not(#z1):not(#z2):not(#z3) body #sidebar .sidebar-footer{position:static!important;flex:none!important;margin-top:8px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;box-shadow:none!important}
+}

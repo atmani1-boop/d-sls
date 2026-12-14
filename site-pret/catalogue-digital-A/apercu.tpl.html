@@ -1,0 +1,212 @@
+<title>Catalogue digital A</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the private Générateur screen, option A, working with the real V6 engine
+   IDEA the D-SLS private zone itself: two choice cards, then the catalogue pages rebuilt live
+   PICTURE the real catalogue pages (cover, overview, datasheet, photometric table) re-rendered on every change
+   COLOUR site grey #EEF1F4, white 3D cards, logo orange #F68A00; night slate blue
+   TYPE Inter (the catalogue's own face)
+   LAYOUT laptop: controls column 400px left, pages 2x2 right; phone: cards, controls, pages */
+:root{--bg:#EEF1F4;--card:#fff;--ink:#1b2230;--mu:#5b6676;--ln:#d5dbe3;--or:#F68A00;--orr:#C46A00;--ok:#1f9d55;--ko:#d23c3c;--sh:0 3px 0 #c9d0da,0 8px 18px rgba(30,40,60,.08);--in:#f6f8fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e2836;--card:#2b3646;--ink:#f1f4f8;--mu:#aeb8c6;--ln:#3d4a5c;--sh:0 3px 0 #141b25,0 8px 18px rgba(0,0,0,.25);--in:#243041}}
+:root[data-theme="dark"]{--bg:#1e2836;--card:#2b3646;--ink:#f1f4f8;--mu:#aeb8c6;--ln:#3d4a5c;--sh:0 3px 0 #141b25,0 8px 18px rgba(0,0,0,.25);--in:#243041}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mu);margin:6px 0 0;font-size:15px;max-width:62ch}
+.tag{font:700 13px Inter;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:6px 12px;box-shadow:var(--sh)}
+.grid{display:grid;gap:18px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:400px minmax(0,1fr)}.side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);padding:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mode{font:inherit;color:var(--ink);text-align:start;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px;cursor:pointer;box-shadow:var(--sh);min-height:44px}
+.mode b{display:block;font-size:16px}.mode span{font-size:13px;color:var(--mu)}
+.mode[aria-pressed="true"]{border-color:var(--or);box-shadow:0 3px 0 var(--orr),0 8px 18px rgba(246,138,0,.18)}
+.mode[aria-pressed="true"] b{color:var(--or)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:10px 0 4px}
+select,input[type=number],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+textarea{min-height:92px;resize:vertical;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--or)}
+.model{display:flex;gap:6px;margin-top:8px}
+.model span{flex:1;text-align:center;font:700 12px Inter;padding:6px 2px;border-radius:8px;background:var(--in);color:var(--mu);border:1px solid var(--ln)}
+.model span.on{background:var(--or);color:#fff;border-color:var(--orr)}
+.res{margin-top:12px;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.res b{display:block;font-size:18px}.res small{color:var(--mu)}
+.btn{display:block;width:100%;font:800 15px Inter,sans-serif;border:0;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer;min-height:46px;background:var(--or);color:#fff;box-shadow:0 3px 0 var(--orr)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--ln);box-shadow:var(--sh)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.drop{border:1.5px dashed var(--ln);border-radius:12px;padding:10px;text-align:center;font-size:14px;color:var(--mu)}
+.drop input{display:block;margin:8px auto 0;max-width:100%;font-size:13px}
+.links{display:flex;gap:8px;margin-top:8px}.links .btn{margin:0;font-size:13px;min-height:40px;padding:8px}
+.chk{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px}
+.chk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.chk li small{grid-column:1/-1;color:var(--mu)}
+.st{font-weight:800;white-space:nowrap}.st.y{color:var(--ok)}.st.w{color:var(--or)}.st.n{color:var(--ko)}.st.q{color:var(--mu)}
+.score{display:flex;align-items:baseline;gap:8px;margin-top:10px}.score b{font-size:26px;letter-spacing:-.02em}
+.msg{margin-top:10px;font-size:14px;background:var(--in);border-left:4px solid var(--or);border-radius:8px;padding:8px 10px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.pages{grid-template-columns:1fr}}
+.pg{min-width:0}.pg figcaption{font-size:13px;font-weight:600;color:var(--mu);margin:6px 2px 0}
+.box{position:relative;width:100%;aspect-ratio:595.28/841.89;overflow:hidden;border-radius:6px;box-shadow:0 6px 18px rgba(20,30,50,.18);background:#fff}
+.box>div{position:absolute;left:0;top:0;transform-origin:0 0}
+.box .cp{margin:0!important;box-shadow:none!important}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
+.hd h2{font-size:20px;margin:0;letter-spacing:-.01em}.hd small{color:var(--mu)}
+.note{color:var(--mu);font-size:13.5px;margin:14px 0 0;max-width:80ch}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+ <div class="top">
+  <div><h1>Catalogue digital · option A</h1>
+  <p class="sub">Zone privée, Générateur LOTUS. Choisissez le mode, réglez : les pages du vrai catalogue V6 se refont en direct. Aperçu de travail, rien n'est en ligne.</p></div>
+  <span class="tag">Aperçu · français</span>
+ </div>
+ <div class="grid">
+  <div class="side">
+   <div class="modes" role="group" aria-label="Mode">
+    <button class="mode" id="mPw" aria-pressed="true"><b>Puissance exacte</b><span>Le client choisit les watts</span></button>
+    <button class="mode" id="mCps" aria-pressed="false"><b>Conforme au CPS</b><span>Suit le cahier des charges</span></button>
+   </div>
+
+   <div class="card" id="pPw">
+    <label for="w">Puissance (10 à 250 W)</label>
+    <div class="pw"><input id="wr" type="range" min="10" max="250" step="1" value="80" aria-label="Puissance"><input id="w" type="number" min="10" max="250" step="1" value="80"></div>
+    <div class="model" id="model"><span data-m="3">LOTUS 3<br>10–50 W</span><span data-m="2">LOTUS 2<br>51–100 W</span><span data-m="1">LOTUS 1<br>101–250 W</span></div>
+    <div class="row2">
+     <div><label for="cct">Température de couleur</label><select id="cct"><option>1800 K</option><option>2700 K</option><option>3000 K</option><option selected>4000 K</option><option>5000 K</option></select></div>
+     <div><label for="irc">IRC</label><select id="irc"><option selected>70</option><option>80</option><option>90</option><option>99</option></select></div>
+    </div>
+    <label for="dim">Gradation</label>
+    <select id="dim"><option value="gradation logarithmique" selected>Logarithmique (DALI-2)</option><option value="gradation linéaire">Linéaire</option></select>
+   </div>
+
+   <div class="card" id="pCps" hidden>
+    <div class="drop">Importer le CPS (PDF, Word .docx ou texte)<input type="file" id="cpsf" accept=".pdf,.docx,.txt" aria-label="Importer le CPS"></div>
+    <div class="links"><button class="btn alt" id="ex">Exemple de CPS</button><button class="btn alt" id="clr">Effacer</button></div>
+    <label for="cpst">Texte du CPS (lu automatiquement, modifiable)</label>
+    <textarea id="cpst" placeholder="Collez ici les exigences du cahier des charges…"></textarea>
+    <div class="score"><b id="sc">—</b><span id="scl">Importez un CPS ou touchez « Exemple ».</span></div>
+    <ul class="chk" id="chk"></ul>
+   </div>
+
+   <div class="res" id="res"></div>
+   <button class="btn" id="dl">Télécharger le catalogue (PDF)</button>
+   <div class="msg" id="msg" hidden></div>
+  </div>
+
+  <div>
+   <div class="hd"><h2 id="pt">Pages du catalogue</h2><small>4 pages sur 27 montrées ici</small></div>
+   <div class="pages" id="pages"></div>
+   <p class="note">Rendu par le moteur du site (catprint.js) sur les pages V6 françaises. Le PDF réel garde les 27 pages, le même ordre et le même design ; seuls la référence, la puissance, le flux, la CCT, l'IRC et la gradation changent, et la ligne de la puissance est surlignée dans la table. Flux = 187 lm/W × puissance (valeur du catalogue, 4000 K / IRC 70).</p>
+  </div>
+ </div>
+</div>
+
+<script>/*CATPRINT*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var DATA=/*DATA*/, NAMES=/*NAMES*/, EFF=187;
+var $=function(i){return document.getElementById(i)};
+var cs=document.createElement('style');cs.textContent=(window.dslsCatCSS||'')+'html body{background:var(--bg)!important;color:var(--ink)!important;margin:0}';document.head.appendChild(cs);
+var S={mode:'pw',w:80,cct:'4000 K',irc:'70',dim:'gradation logarithmique',cps:null};
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function model(w){return w<=50?3:w<=100?2:1}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- CPS : lecture des exigences ---------- */
+var OFFER={ip:67,ik:9,eff:EFF,life:100000,lx:90,gar:7,garOpt:10,irc:[70,80,90,99],cct:[1800,2700,3000,4000,5000],pmin:10,pmax:250};
+function num(s){return +String(s).replace(/[\s  .]/g,'')}
+function parse(t){t=t.replace(/[  ]/g,' ').replace(/≥|>=|supérieur(?:e)? ou égal(?:e)? à|minimum de|au moins/gi,'≥ ');var R={},m;
+ if((m=t.match(/puissance[^.\n]{0,60}?(\d{2,3})\s*W\b/i)))R.pmax=+m[1];
+ if((m=t.match(/flux[^.\n]{0,60}?(\d{1,3}(?:[ .]\d{3})+|\d{4,6})\s*lm\b(?!\s*\/)/i)))R.flux=num(m[1]);
+ if((m=t.match(/(\d{2,3})\s*lm\s*\/\s*W/i)))R.eff=+m[1];
+ if((m=t.match(/(\d{4})\s*K?\s*(?:à|-|–|—|et)\s*(\d{4})\s*K/i)))R.cct=[+m[1],+m[2]];
+ else if((m=t.match(/(?:température de couleur|CCT)[^.\n]{0,40}?(\d{4})\s*K/i)))R.cct=[+m[1],+m[1]];
+ if((m=t.match(/(?:IRC|CRI|Ra)\D{0,12}(\d{2})\b/i)))R.irc=+m[1];
+ if((m=t.match(/IP\s?(\d{2})\b/i)))R.ip=+m[1];
+ if((m=t.match(/IK\s?(\d{2})\b/i)))R.ik=+m[1];
+ if(/DALI|1\s*-\s*10\s*V|D4i|gradation/i.test(t))R.dim=(t.match(/DALI-?2|DALI|D4i|1\s*-\s*10\s*V/i)||['gradation'])[0];
+ if((m=t.match(/L(\d{2})(?:\s*B\s*\d{2})?[^.\n]{0,20}?(\d{2,3}(?:[ .]\d{3})+|\d{5,6})\s*h\b/i)))R.life=[+m[1],num(m[2])];
+ if((m=t.match(/garantie[^.\n]{0,40}?(\d{1,2})\s*ans/i)))R.gar=+m[1];
+ return R}
+function check(R){var L=[],P=null,note='';
+ if(R.flux){P=Math.ceil(R.flux/EFF);note='flux ≥ '+fmt(R.flux)+' lm ÷ '+EFF+' lm/W'}
+ if(R.pmax&&(P===null||P>R.pmax)){if(P!==null&&P>R.pmax)note='flux impossible sous '+R.pmax+' W';P=P===null?R.pmax:P}
+ if(P!==null)P=Math.max(OFFER.pmin,Math.min(OFFER.pmax,P));
+ var fl=P?P*EFF:null;
+ if(R.pmax)L.push(['Puissance','≤ '+R.pmax+' W',P+' W',P<=R.pmax?'y':'n']);
+ if(R.flux)L.push(['Flux lumineux','≥ '+fmt(R.flux)+' lm',fmt(fl)+' lm',fl>=R.flux?'y':'n',note]);
+ if(R.eff)L.push(['Efficacité','≥ '+R.eff+' lm/W',EFF+' lm/W',EFF>=R.eff?'y':'n']);
+ var cctTxt=null;if(R.cct){var a=R.cct[0],b=R.cct[1];cctTxt=a===b?a+' K':a+' – '+b+' K';var inl=OFFER.cct.some(function(c){return c>=a&&c<=b});L.push(['Température de couleur',cctTxt,a===b?(OFFER.cct.indexOf(a)>=0?a+' K':'—'):cctTxt,inl?'y':'w',a===b?'':'plage du CPS affichée telle quelle']);}
+ var irc=null;if(R.irc){irc=OFFER.irc.filter(function(x){return x>=R.irc})[0];L.push(['IRC','≥ '+R.irc,irc?String(irc):'99 max',irc?'y':'n'])}
+ if(R.ip)L.push(['Étanchéité','IP'+R.ip,'IP'+OFFER.ip,OFFER.ip>=R.ip?'y':'n']);
+ if(R.ik)L.push(['Résistance aux chocs','IK'+String(R.ik).padStart(2,'0'),'IK0'+OFFER.ik,OFFER.ik>=R.ik?'y':'n']);
+ if(R.dim)L.push(['Gradation',R.dim,'DALI-2 · D4i',/DALI|D4i/i.test(R.dim)?'y':'q',/DALI|D4i/i.test(R.dim)?'':'1-10 V : à vérifier']);
+ if(R.life)L.push(['Durée de vie','L'+R.life[0]+' ≥ '+fmt(R.life[1])+' h','L90B10 ≥ 100 000 h',(R.life[0]<=OFFER.lx&&R.life[1]<=OFFER.life)?'y':'n']);
+ if(R.gar)L.push(['Garantie',R.gar+' ans','7 ans · 10 ans en option (W10)',R.gar<=OFFER.gar?'y':R.gar<=OFFER.garOpt?'w':'n',R.gar>OFFER.gar&&R.gar<=OFFER.garOpt?'commander l\'option W10':'']);
+ return {L:L,P:P,cct:cctTxt,irc:irc}}
+var EXAMPLE="CPS — Lot 2 : éclairage public des voies urbaines (exemple fictif).\nArticle 12 — Luminaires LED routiers.\nPuissance maximale par luminaire : 90 W.\nFlux lumineux sortant minimum : 14 000 lm.\nTempérature de couleur : de 4000 à 5500 K.\nIndice de rendu des couleurs IRC ≥ 70.\nIndice de protection IP66 minimum, résistance aux chocs IK08.\nGradation par protocole DALI-2.\nDurée de vie L90 ≥ 100 000 h.\nGarantie : 10 ans.";
+function runCps(){var t=$('cpst').value.trim();if(!t){S.cps=null;$('chk').innerHTML='';$('sc').textContent='—';$('scl').textContent='Importez un CPS ou touchez « Exemple ».';render();return}
+ var R=parse(t),c=check(R);S.cps=c;
+ if(!c.L.length){$('sc').textContent='0';$('scl').textContent='Aucune exigence reconnue. Vérifiez le texte.';$('chk').innerHTML='';render();return}
+ var ok=c.L.filter(function(r){return r[3]==='y'}).length;$('sc').textContent=ok+'/'+c.L.length;
+ var bad=c.L.filter(function(r){return r[3]==='n'}).length,warn=c.L.filter(function(r){return r[3]==='w'}).length;
+ $('scl').textContent=bad?bad+' point non conforme':warn?'conforme, '+warn+' point à préciser':'conforme sur tous les points lus';
+ var lab={y:'✓ conforme',w:'⚠ à préciser',n:'✗ non conforme',q:'? à vérifier'};
+ $('chk').innerHTML=c.L.map(function(r){return '<li><span><b>'+esc(r[0])+'</b> · CPS '+esc(r[1])+'</span><span class="st '+r[3]+'">'+lab[r[3]]+'</span><small>LOTUS : '+esc(r[2])+(r[4]?' — '+esc(r[4]):'')+'</small></li>'}).join('');
+ render()}
+function readFile(f){var n=f.name.toLowerCase();$('scl').textContent='Lecture de « '+f.name+' »…';
+ if(/\.txt$/.test(n))return f.text().then(done);
+ if(/\.docx$/.test(n)){if(!window.JSZip)return fail('lecteur Word non chargé');return f.arrayBuffer().then(JSZip.loadAsync).then(function(z){return z.file('word/document.xml').async('string')}).then(function(x){done(x.replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))}).catch(function(){fail('fichier Word illisible')})}
+ if(/\.pdf$/.test(n)){if(!window.pdfjsLib)return fail('lecteur PDF non chargé');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return f.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).promise}).then(function(doc){var ps=[];for(var i=1;i<=Math.min(doc.numPages,60);i++)ps.push(doc.getPage(i).then(function(p){return p.getTextContent()}).then(function(tc){var y=null,s='';tc.items.forEach(function(it){var yy=Math.round(it.transform[5]);s+=(y!==null&&yy!==y?'\n':' ')+it.str;y=yy});return s}));return Promise.all(ps)}).then(function(a){done(a.join('\n'))}).catch(function(){fail('PDF illisible (scanné ?)')})}
+ fail('format non pris en charge');
+ function done(t){$('cpst').value=t.slice(0,20000);runCps()}
+ function fail(w){$('scl').textContent='Échec : '+w+'. Collez le texte dans la case.'}}
+
+/* ---------- rendu des pages ---------- */
+var built=null,timer=0;
+function params(){var w=S.w,cct=S.cct,irc=S.irc;
+ if(S.mode==='cps'&&S.cps&&S.cps.P){w=S.cps.P;if(S.cps.cct)cct=S.cps.cct;if(S.cps.irc)irc=String(S.cps.irc)}
+ return {w:w,cct:cct,irc:irc,dim:S.dim}}
+function render(){clearTimeout(timer);timer=setTimeout(draw,60);var p=params(),m=model(p.w);
+ $('res').innerHTML='<b>LOTUS D-SLS-14 '+p.w+' W</b><small>Modèle LOTUS '+m+' · '+fmt(p.w*EFF)+' lm · '+esc(p.cct)+' · IRC '+esc(p.irc)+' · '+(p.dim.indexOf('log')>0?'gradation logarithmique':'gradation linéaire')+'</small>';
+ [].forEach.call($('model').children,function(s){s.classList.toggle('on',+s.dataset.m===m)});
+ $('dl').textContent=S.mode==='cps'?'Télécharger le catalogue conforme au CPS (PDF)':'Télécharger le catalogue (PDF)';
+ $('msg').hidden=true}
+function draw(){var p=params(),root=$('pages');
+ var o={full:{lo:DATA.lo,hi:DATA.hi,mod:DATA.mod},pwn:p.w,pw:String(p.w),fl:fmt(p.w*EFF)+' lm',cct:p.cct,ircn:p.irc,dim:p.dim};
+ var tmp=document.createElement('div');var pages=window.dslsCatRender(document,tmp,o);
+ root.innerHTML='';pages.forEach(function(pg,i){var f=document.createElement('figure');f.className='pg';f.style.margin='0';var b=document.createElement('div');b.className='box';var h=document.createElement('div');h.appendChild(pg);b.appendChild(h);f.appendChild(b);var c=document.createElement('figcaption');c.textContent=(i+1)+' · '+NAMES[i];f.appendChild(c);root.appendChild(f)});
+ fit()}
+function fit(){[].forEach.call(document.querySelectorAll('.box'),function(b){var h=b.firstChild,cp=h.firstChild;if(!cp)return;h.style.transform='scale('+(b.clientWidth/cp.offsetWidth)+')'})}
+addEventListener('resize',fit);
+
+/* ---------- commandes ---------- */
+function setW(v){v=Math.max(10,Math.min(250,Math.round(+v||10)));S.w=v;$('w').value=v;$('wr').value=v;render()}
+$('wr').addEventListener('input',function(){setW(this.value)});
+$('w').addEventListener('change',function(){setW(this.value)});
+['cct','irc','dim'].forEach(function(k){$(k).addEventListener('change',function(){S[k]=this.value;render()})});
+function mode(m){S.mode=m;$('mPw').setAttribute('aria-pressed',m==='pw');$('mCps').setAttribute('aria-pressed',m==='cps');$('pPw').hidden=m!=='pw';$('pCps').hidden=m!=='cps';render()}
+$('mPw').onclick=function(){mode('pw')};$('mCps').onclick=function(){mode('cps')};
+$('ex').onclick=function(){$('cpst').value=EXAMPLE;runCps()};
+$('clr').onclick=function(){$('cpst').value='';$('cpsf').value='';runCps()};
+var dt=0;$('cpst').addEventListener('input',function(){clearTimeout(dt);dt=setTimeout(runCps,300)});
+$('cpsf').addEventListener('change',function(){if(this.files[0])readFile(this.files[0])});
+$('dl').onclick=function(){var p=params(),m=$('msg');m.hidden=false;
+ if(S.mode==='cps'&&!S.cps){m.textContent='Importez d\'abord le CPS (ou touchez « Exemple de CPS »).';return}
+ var bad=S.mode==='cps'&&S.cps.L.some(function(r){return r[3]==='n'});
+ m.textContent=(bad?'Attention : un point est non conforme, il sera signalé avant impression. ':'')+'Sur le site, ce bouton crée le PDF verrouillé « LOTUS D-SLS-14 '+p.w+' W » (27 pages, modèle LOTUS '+model(p.w)+')'+(S.mode==='cps'?', avec le tableau de conformité':'')+'. Ici, aperçu seulement.'};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw()});
+render();
+})();
+</script>

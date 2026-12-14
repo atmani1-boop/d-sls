@@ -1,0 +1,62 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menu Gestion · 6 exemples</title>
+<style>
+:root{--o:#E8892B;--o2:#C46A00;--ink:#1E252C;--mut:#5E6773;--line:#E3E6EC;--bg:#EEF0F4;--card:#fff;--c1:#A3ABCE;--c2:#7F88B8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px 7px}
+.top .row{display:flex;gap:5px}.top button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 0;font-weight:800;font-size:15px}
+.top button.on{background:var(--o);border-color:var(--o);color:#fff}
+.top p{margin:6px 0 0;font-size:12.5px;color:#5E6773;line-height:1.3}.top p b{color:#1E252C}
+.wrap{max-width:440px;margin:0 auto;padding:14px 14px 40px}
+.srch{display:flex;align-items:center;gap:10px;border:1.6px solid #2B323A;border-radius:999px;background:#fff;padding:12px 16px;color:var(--mut);font-size:16px;margin-bottom:16px}
+.srch svg{width:20px;height:20px;stroke:var(--o);fill:none;stroke-width:2.4}
+.sec{font:800 12.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#5A6270;margin:18px 6px 9px;text-transform:uppercase}
+.grp{background:var(--card);border:1.6px solid #2B323A;border-radius:22px;overflow:hidden}
+.it{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.it:last-child{border-bottom:0}.it:active{background:#F6F7FA}
+.ic{position:relative;flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center}
+.ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic i{position:absolute;right:-6px;bottom:-5px;width:26px;height:26px;border-radius:50%;background:var(--o);border:3px solid #fff;display:grid;place-items:center;color:#fff;font:900 13px/1 system-ui;font-style:normal}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.2px}.tx small{display:block;font-size:14px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{flex:none;width:40px;height:40px;border-radius:50%;background:#E6E8EC;display:grid;place-items:center;color:var(--o);font:900 18px/1 system-ui}
+.it.on{background:#FFF6EA}.it.on .tx b{color:var(--o2)}
+.cnt{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--o);color:#fff;font:800 13px/26px system-ui;text-align:center}
+/* 2 compact */
+.v2 .it{padding:8px 12px 8px 10px;gap:12px}.v2 .ic{width:42px;height:42px}.v2 .ic svg{width:19px;height:19px}.v2 .ic i{width:20px;height:20px;font-size:11px;border-width:2px;right:-5px;bottom:-4px}
+.v2 .tx b{font-size:15.5px}.v2 .tx small{font-size:12.5px;margin-top:1px}.v2 .go{width:32px;height:32px;font-size:15px}.v2 .grp{border-radius:18px}
+/* 3 orange */
+.v3{--c1:#FFB45C;--c2:#E8892B}.v3 .ic i{background:#2B323A}
+/* 4 plat */
+.v4 .grp{border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}.v4 .ic{background:#fff;border:1.8px solid #C9CEDD;width:48px;height:48px}.v4 .ic svg{stroke:var(--o)}.v4 .ic i{display:none}.v4 .go{background:none;width:24px;color:#9AA1AE}
+/* 5 nuit */
+.v5{--ink:#F2F4F7;--mut:#B5BCC7;--line:#3A414B;--card:#2B323A;--c1:#8F98C4;--c2:#5F689C}.v5 .grp{border-color:#4A525D}.v5 .srch{background:#2B323A;border-color:#4A525D}.v5 .ic i{border-color:#2B323A}.v5 .go{background:#3A414B}.v5 .sec{color:#AEB5C1}.v5 .it.on{background:#3A3F46}.v5 .it:active{background:#353B43}
+/* 6 grille */
+.v6 .grp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.v6 .it{flex-direction:column;align-items:flex-start;gap:9px;border:0;background:var(--card);padding:14px 12px;position:relative}
+.v6 .ic{width:46px;height:46px}.v6 .ic svg{width:20px;height:20px}.v6 .ic i{width:20px;height:20px;font-size:11px;border-width:2px}.v6 .tx b{font-size:15.5px}.v6 .tx small{font-size:12.5px;white-space:normal}.v6 .go{display:none}
+.v6 .it.on{background:#FFF6EA}.v6 .it:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}.v6 .cnt{position:absolute;right:10px;top:12px}
+.drawer-note{font-size:12.5px;color:var(--mut);margin:14px 6px 0;line-height:1.4}
+</style></head><body>
+<div class="top"><div class="row" id="pk"></div><p id="cap"></p></div>
+<div class="wrap" id="app"></div>
+<script>
+var CAP={1:'<b>1 · Comme le dessin</b> — rond dégradé + pastille orange, titre + ligne, flèche ronde.',2:'<b>2 · Compact</b> — même dessin en plus petit : on voit presque tout le menu sans défiler.',3:'<b>3 · Orange</b> — ronds orange (couleur LUSSOLIGHT), pastille foncée, compteur sur Devis / Relances.',4:'<b>4 · Plat</b> — ronds blancs à contour, icône orange, flèche fine, sans pastille.',5:'<b>5 · Nuit</b> — le même dessin en mode nuit.',6:'<b>6 · Grille</b> — 2 colonnes de tuiles, idéal pour tout voir d\'un coup.'};
+var IC={home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.6c1.6.9 2.6 2.7 3 5.4"/>',file:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',inv:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',truck:'<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',back:'<path d="M9 7H4v5"/><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',stock:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h3"/>',bars:'<path d="M6 20V12M12 20V5M18 20v-9"/>',hr:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M18 8v6M15 11h6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',man:'<path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/>'};
+var M=[['Accueil',[['home','Tableau de bord','Chiffres du jour · à faire',0,1]]],
+ ['Ventes',[['users','Clients','Fiches · numéros CL',0],['file','Devis','Créer · suivre · envoyer',1],['inv','Factures','Avoirs · règlements · avances',0],['truck','Livraisons','Bons de livraison',0],['back','Bons de retour','Retours clients',0],['bell','Relances','Impayés à relancer',3]]],
+ ['Marchés publics',[['pin','Marchés publics','Appels d\'offres · soumissions',0]]],
+ ['Achats & stock',[['box','Produits','Catalogue · prix',0],['stock','Stock','Entrepôts · mouvements',0],['cart','Fournisseurs & achats','Commandes · réceptions',0],['shield','Parc installé & garanties','Matériel posé',0]]],
+ ['Projets',[['book','Projets','Chantiers · avancement',0],['cal','Agenda','Rendez-vous · tâches',0]]],
+ ['Finances',[['bank','Trésorerie','Banque · caisse · 90 jours',0],['grid','Comptabilité','Écritures · balance',0],['doc','Fiscalité','TVA · IS · déclarations',0],['bars','Rapports','Ventes · marges',0]]],
+ ['Équipe',[['hr','RH & Paie','Salariés · bulletins',0],['doc','Documents','Modèles · coffre-fort',0],['gear','Paramètres','Société · en-tête · TVA',0],['man','Manuel d\'utilisation','Pas à pas',0]]]];
+var V=1;
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+function row(r){var cnt=r[3]&&(V===3||V===6)?'<span class="cnt">'+r[3]+'</span>':'';return '<a class="it'+(r[4]?' on':'')+'" href="#"><span class="ic">'+svg(r[0])+'<i>›</i></span><span class="tx"><b>'+r[1]+'</b><small>'+r[2]+'</small></span>'+(cnt||'<span class="go">›</span>')+'</a>'}
+function draw(){document.getElementById('pk').innerHTML=[1,2,3,4,5,6].map(function(i){return '<button data-v="'+i+'" class="'+(i===V?'on':'')+'">'+i+'</button>'}).join('');
+ document.getElementById('cap').innerHTML=CAP[V];document.body.className='v'+V;document.body.style.background=V===5?'#1F242A':'';
+ document.getElementById('app').innerHTML='<div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher un client, un devis…</div>'
+ +M.map(function(g){return '<div class="sec">'+g[0]+'</div><div class="grp">'+g[1].map(row).join('')+'</div>'}).join('')
+ +'<div class="drawer-note">Sur téléphone, ce menu s\'ouvre avec ☰ et prend presque toute la largeur ; le bas (Sauvegarde, Mon compte, Déconnexion) reste en dessous.</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b){V=+b.dataset.v;draw();scrollTo(0,0)}var a=e.target.closest('a.it');if(a)e.preventDefault()});
+draw();
+</script></body></html>

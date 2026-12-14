@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoom toujours élastique</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ln:#e4e0d6;--red:#c0392b;--grn:#1f8a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c1f;--tx:#f2f2f2;--mu:#a0a0a6;--ln:#2c2c30;--red:#ef6b5b;--grn:#4cc07f}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c1f;--tx:#f2f2f2;--mu:#a0a0a6;--ln:#2c2c30;--red:#ef6b5b;--grn:#4cc07f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:20px 16px 40px}
+main{max-width:680px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}p.mu{color:var(--mu);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mu);font-weight:600}
+.r{color:var(--red)}.g{color:var(--grn)}.n{margin-top:16px;font-size:14px;color:var(--mu)}
+</style></head><body><main>
+<h1>Zoom toujours élastique</h1>
+<p class="mu">Toutes les pages du site. À valider. Ensuite, écrire « lance » dans la session serveur.</p>
+<table>
+<tr><th>Situation</th><th>Avant</th><th>Après</th></tr>
+<tr><td>Le téléphone perd le relâché des doigts</td><td class="r">page agrandie 4 s ou plus</td><td class="g">retour en moins de 2 s</td></tr>
+<tr><td>Nouveau pincement juste après</td><td class="r">compté 3 doigts → zoom de l'iPhone bloqué</td><td class="g">doigt perdu oublié après 1,5 s</td></tr>
+<tr><td>Zoom de l'iPhone lui-même</td><td class="r">revient seulement si le relâché arrive</td><td class="g">revient seul, même sans relâché</td></tr>
+<tr><td>Animations de l'accueil pendant le zoom</td><td class="r">continuent, la page peut figer</td><td class="g">en pause, reprennent au relâché</td></tr>
+</table>
+<p class="n">Testé en simulation iPhone sur l'animation de l'accueil : le zoom suit les doigts et revient. Pas testé sur un vrai iPhone.</p>
+</main></body></html>
